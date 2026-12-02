@@ -7,7 +7,7 @@ from pathlib import Path
 
 PDF_DIR = Path("data/raw/pdfs")
 ZOTERO_PATH = Path("data/raw/zotero/zotero_corpus.csv")
-# Same namespace as the GROBID parse step, so doc_ids match across all parsers.
+# Fixed namespace, so a PDF keeps the same doc_id across runs.
 DOC_ID_NAMESPACE = uuid.uuid5(uuid.NAMESPACE_URL, "https://github.com/marius-fischmann/scientific-rag-pipeline")
 
 DOI_PREFIX = re.compile(r"^(https?://(dx\.)?doi\.org/|doi:)", re.IGNORECASE)
@@ -26,10 +26,9 @@ def heading_level(title):
     numbered = NUMBERED_HEADING.match(title)
     if numbered:
         return numbered.group(1).count(".") + 1
-    if LETTER_HEADING.match(title):
+    if LETTER_HEADING.match(title) and not ROMAN_HEADING.match(title):
         return 2
     return 1
-
 
 
 def normalize_whitespace(text):
@@ -95,7 +94,7 @@ class DocumentBuilder:
             return
         if not self.sections:
             return
-        self.target["paragraphs"].append({"paragraph_id": None, "type": paragraph_type, "text": text, "citations": []})
+        self.target["paragraphs"].append({"paragraph_id": None, "type": paragraph_type, "text": text})
 
     def build(self, doc_id, source_file):
         paragraph_index = 0
@@ -110,7 +109,6 @@ class DocumentBuilder:
             "parser_metadata": self.parser_metadata,
             "abstract": " ".join(self.abstract_parts),
             "sections": self.sections,
-            "references": [],
         }
 
 
@@ -228,7 +226,6 @@ def merge_corpus(documents_path, output_path):
             "abstract": zotero_abstract or document["abstract"],
             "abstract_source": "zotero" if zotero_abstract else "parser",
             "sections": document["sections"],
-            "references": document["references"],
         })
 
     write_jsonl(output_path, corpus)

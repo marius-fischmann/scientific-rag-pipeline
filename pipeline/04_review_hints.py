@@ -113,7 +113,7 @@ def check_duplicate_subsections(document):
 
 
 def check_empty_section(document):
-    # Empty sections appear when GROBID detects a heading without body text.
+    # Empty sections appear when a parser detects a heading without body text.
     return [
         ("empty_section", section["section_id"], section["title"] or "")
         for section in document["sections"]

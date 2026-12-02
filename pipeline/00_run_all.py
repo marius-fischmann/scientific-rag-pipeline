@@ -5,9 +5,9 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PIPELINE_DIR = Path(__file__).resolve().parent
 STEPS = [
-    "01_extract_grobid.py",
-    "02_parse_documents.py",
-    "03_merge_zotero.py",
+    "01_extract_docling.py",
+    "02_parse_docling.py",
+    "03_merge_docling.py",
     "04_review_hints.py",
 ]
 

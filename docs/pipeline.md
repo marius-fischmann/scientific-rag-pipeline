@@ -7,17 +7,17 @@ flowchart LR
     subgraph raw["data/raw (input)"]
         pdfs["pdfs/*.pdf"]
         zot["zotero/zotero_corpus.csv"]
+        manual["manual/docling_fixes.json"]
     end
 
-    grobid["GROBID server<br/>(docker/compose.yaml)"]
-    s1["01_extract_grobid.py"]
-    s2["02_parse_documents.py"]
-    s3["03_merge_zotero.py"]
+    s1["01_extract_docling.py"]
+    s2["02_parse_docling.py"]
+    s3["03_merge_docling.py"]
     s4["04_review_hints.py"]
 
     subgraph interim["data/interim (intermediate)"]
-        tei["grobid/*.json<br/>(raw GROBID output)"]
-        docs["parsed_documents.jsonl<br/>(cleaned text, GROBID references)"]
+        raw_json["docling/*.json<br/>(raw Docling document)"]
+        docs["docling/parsed_documents.jsonl<br/>(cleaned text and structure)"]
     end
 
     subgraph processed["data/processed (result)"]
@@ -26,11 +26,8 @@ flowchart LR
 
     hints["Log: review_hints.log<br/>(do not change data)"]
 
-    pdfs --> s1
-    s1 -->|HTTP| grobid
-    grobid --> s1
-    s1 --> tei
-    tei --> s2 --> docs
+    pdfs --> s1 --> raw_json --> s2 --> docs
+    manual --> s2
     docs --> s3
     zot --> s3
     s3 --> corpus
@@ -41,18 +38,17 @@ flowchart LR
 
 | Script | Input | Output | Purpose |
 |---|---|---|---|
-| `pipeline/01_extract_grobid.py` | `data/raw/pdfs/` | `data/interim/grobid/` | Convert PDFs into structured JSON via GROBID. GROBID only performs text and structure extraction. |
-| `pipeline/02_parse_documents.py` | `data/interim/grobid/` | `data/interim/parsed_documents.jsonl` | Clean the text, derive the section hierarchy, assign stable `paragraph_id`s. Each paragraph has a `type` of `text`, `formula`, or `caption`. Bullet markers and empty residues are removed. Bibliography entries are stored as `references`. Body `[n]` markers are linked to them through `citations` (`ref_id` is null when GROBID could not link the marker). Figure and table captions from GROBID's `figures_and_tables` are inserted after the first body paragraph that mentions them (`Figure n` or `Table n`). Captions not mentioned in the text are appended at the end of the document. |
-| `pipeline/03_merge_zotero.py` | `data/interim/parsed_documents.jsonl`, `data/raw/zotero/zotero_corpus.csv` | `data/processed/canonical_corpus.jsonl` | Take abstracts and metadata from Zotero, with GROBID filling only missing title, authors, year, or DOI. Matching by DOI, otherwise by normalized title. Whitespace in author names is collapsed. GROBID DOI placeholders (e.g. `10.1145/nnnnnnn.nnnnnnn`) are ignored. |
+| `pipeline/01_extract_docling.py` | `data/raw/pdfs/` | `data/interim/docling/*.json` | Convert PDFs into Docling documents. Formula enrichment (formulas as LaTeX), code enrichment, and table structure recognition are enabled. |
+| `pipeline/02_parse_docling.py` | `data/interim/docling/*.json`, `data/raw/manual/docling_fixes.json` | `data/interim/docling/parsed_documents.jsonl` | Build the section hierarchy, assign stable `paragraph_id`s, and clean the text. Captions are placed at the figure or table position. Manual corrections are applied at the end. The details are listed below. |
+| `pipeline/03_merge_docling.py` | `data/interim/docling/parsed_documents.jsonl`, `data/raw/zotero/zotero_corpus.csv` | `data/processed/canonical_corpus.jsonl` | Take abstracts and metadata from Zotero, with the parser filling only missing title or DOI. Matching by DOI, otherwise by normalized title. |
 | `pipeline/04_review_hints.py` | `data/processed/canonical_corpus.jsonl` | `data/interim/logs/review_hints.log` | Flag spots that should be checked manually. The data stays unchanged. |
 | `pipeline/00_run_all.py` | - | - | Runs steps 01 to 04 in order and stops on the first error. |
 
-The scripts run from the repository root because the paths are relative.
+The scripts run from the repository root because the paths are relative. Shared logic (doc_id, document structure, Zotero matching and merge) lives in `pipeline/corpus_common.py`.
 
 ## Execution
 
 ```bash
-docker compose -f docker/compose.yaml up -d
 uv sync
 uv run python pipeline/00_run_all.py
 ```
@@ -60,22 +56,20 @@ uv run python pipeline/00_run_all.py
 To run the steps individually:
 
 ```bash
-uv run python pipeline/01_extract_grobid.py
-uv run python pipeline/02_parse_documents.py
-uv run python pipeline/03_merge_zotero.py
+uv run python pipeline/01_extract_docling.py
+uv run python pipeline/02_parse_docling.py
+uv run python pipeline/03_merge_docling.py
 uv run python pipeline/04_review_hints.py
 ```
 
-## Parser comparison
+Step 01 takes about 60 to 70 minutes on CPU for 10 PDFs. Its output is reused, so run it again only when the PDFs change or the Docling options change.
 
-Alternative parsers run as independent pipelines. Each has the same three steps (`extract`, `parse`, `merge`) and writes the same `canonical_corpus.jsonl` schema, so the outputs can be compared directly. The shared logic (doc_id, document structure, Zotero matching and merge) lives in `pipeline/corpus_common.py`. The GROBID pipeline is unchanged.
+## Parse step details
 
-| Parser | Scripts | Output |
-|---|---|---|
-| Docling | `pipeline/docling_01_extract.py`, `docling_02_parse.py`, `docling_03_merge.py` | `data/interim/docling/`, `data/processed/docling/canonical_corpus.jsonl` |
-| PyMuPDF4LLM | `pipeline/pymupdf4llm_01_extract.py`, `pymupdf4llm_02_parse.py`, `pymupdf4llm_03_merge.py` | `data/interim/pymupdf4llm/`, `data/processed/pymupdf4llm/canonical_corpus.jsonl` |
+The Docling parse builds the subsection hierarchy from the heading levels and writes tables as text rows separated by ` | `. Roman-numbered headings such as `I. INTRODUCTION` are top-level sections. Front matter before the first body heading is dropped, because title, authors, and abstract come from Zotero. Sections named as junk (ACM reference format, CCS concepts, HAL citation notice, acknowledgements, biographies, references) are skipped until the next section heading. Text that repeats on at least three pages (running headers) and paragraphs that only hold a URL are removed. Line-break hyphenation such as `Real- Time` is joined. Formulas stay as LaTeX.
 
-The Docling extraction enables formula enrichment (formulas as LaTeX), code enrichment, and table structure recognition. Its parse step builds the subsection hierarchy from the heading levels, places captions at the figure position, and writes tables as text rows separated by ` | `. Parsers without a reference extraction produce `references: []`. Their literature sections are kept as paragraphs. `pipeline/compare_parsers.py` prints the metrics for all parsers and writes `data/interim/logs/parser_comparison.json`. The metrics compare only documents that matched Zotero.
+Manual corrections are read from `data/raw/manual/docling_fixes.json`, keyed by PDF file name, with `replace` (substring to correction) and `drop` (exact paragraph text) lists. They are applied at the end of the parse step. After changing this file, run steps 02 to 04 again.
+
 
 ## Data folder
 
