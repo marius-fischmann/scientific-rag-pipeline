@@ -41,7 +41,7 @@ flowchart LR
 | `pipeline/01_extract_docling.py` | `data/raw/pdfs/` | `data/interim/docling/*.json` | Convert PDFs into Docling documents. Formula enrichment (formulas as LaTeX), code enrichment, and table structure recognition are enabled. |
 | `pipeline/02_parse_docling.py` | `data/interim/docling/*.json`, `data/raw/manual/docling_fixes.json` | `data/interim/docling/parsed_documents.jsonl` | Build the section hierarchy, assign stable `paragraph_id`s, and clean the text. Captions are placed at the figure or table position. Manual corrections are applied at the end. The details are listed below. |
 | `pipeline/03_merge_docling.py` | `data/interim/docling/parsed_documents.jsonl`, `data/raw/zotero/zotero_corpus.csv` | `data/processed/canonical_corpus.jsonl` | Take abstracts and metadata from Zotero, with the parser filling only missing title or DOI. Matching by DOI, otherwise by normalized title. |
-| `pipeline/04_review_hints.py` | `data/processed/canonical_corpus.jsonl` | `data/interim/logs/review_hints.log` | Flag spots that should be checked manually. The data stays unchanged. |
+| `pipeline/04_review_hints.py` | `data/processed/canonical_corpus.jsonl` | `data/interim/logs/review_hints.log` | Flag spots that should be checked manually, including words split by a space (`T HE`, `Inferen ce`) detected with the `pyspellchecker` word list. The data stays unchanged. |
 | `pipeline/00_run_all.py` | - | - | Runs steps 01 to 04 in order and stops on the first error. |
 
 The scripts run from the repository root because the paths are relative. Shared logic (doc_id, document structure, Zotero matching and merge) lives in `pipeline/corpus_common.py`.

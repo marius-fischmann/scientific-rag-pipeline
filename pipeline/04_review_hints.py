@@ -3,6 +3,8 @@ import re
 from collections import Counter
 from pathlib import Path
 
+from spellchecker import SpellChecker
+
 DOCUMENTS_PATH = Path("data/processed/canonical_corpus.jsonl")
 LOG_PATH = Path("data/interim/logs/review_hints.log")
 
@@ -56,6 +58,8 @@ COMMON_HEADINGS = {
 ARTIFACT = re.compile(r"foot_\d|\s\d+\s\)|\(\s|\s\)")
 SYMBOL_IN_HEADING = re.compile(r"[%:]")
 SHORT_PARAGRAPH_WORDS = 6
+SPLIT_PAIR = re.compile(r"(?=\b([A-Za-z]+) ([A-Za-z]+)\b)")
+SPELL = SpellChecker()
 
 
 def all_paragraphs(section):
@@ -152,8 +156,26 @@ def check_residual_artifacts(document):
     return hints
 
 
+def is_unknown_part(part):
+    # Single letters other than "a" and "i" are fragments, even though the word list contains them.
+    return part.lower() not in SPELL or (len(part) == 1 and part.lower() not in {"a", "i"})
+
+
+def check_split_words(document):
+    # A word split by a space ("T HE", "Inferen ce") is a known word once joined, while one of its parts is not.
+    hints = []
+    for section in document["sections"]:
+        for paragraph in all_paragraphs(section):
+            for match in SPLIT_PAIR.finditer(paragraph["text"]):
+                first, second = match.group(1), match.group(2)
+                if (first + second).lower() in SPELL and (is_unknown_part(first) or is_unknown_part(second)):
+                    hints.append(("split_word", paragraph["paragraph_id"], f"{first} {second}"))
+    return hints
+
+
 CHECKS = [
     check_missing_metadata,
+    check_split_words,
     check_unnumbered_section,
     check_heading_symbols,
     check_duplicate_subsections,

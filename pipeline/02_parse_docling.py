@@ -166,6 +166,9 @@ def apply_manual_fixes(document, fixes):
     applied, errors = [], []
     to_drop = set()
     for fix in fixes:
+        # Only reviewed fixes are applied; proposed or rejected entries must never change the corpus.
+        if fix.get("status") != "accepted":
+            continue
         target = paragraphs_by_id.get(fix["paragraph_id"])
         if target is None:
             errors.append(f"{fix['paragraph_id']}: paragraph not found")

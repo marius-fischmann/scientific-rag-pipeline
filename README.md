@@ -44,7 +44,7 @@ uv run python pipeline/04_review_hints.py
 | `01_extract_docling.py` | `data/interim/docling/*.json` (raw Docling documents) |
 | `02_parse_docling.py` | `data/interim/docling/parsed_documents.jsonl` |
 | `03_merge_docling.py` | `data/processed/canonical_corpus.jsonl` |
-| `04_review_hints.py` | `data/interim/logs/review_hints.log` (hints to check manually) |
+| `04_review_hints.py` | `data/interim/logs/review_hints.log` (hints to check manually, incl. split words) |
 
 Inputs: PDFs in `data/raw/pdfs/`, the Zotero export `data/raw/zotero/zotero_corpus.csv` (CSV export including `Abstract Note`), and the manual corrections `data/raw/manual/docling_fixes.json`.
 
