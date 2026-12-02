@@ -8,6 +8,8 @@ ZOTERO_PATH = Path("data/raw/zotero/zotero_corpus.csv")
 OUTPUT_PATH = Path("data/processed/canonical_corpus.jsonl")
 
 DOI_PREFIX = re.compile(r"^(https?://(dx\.)?doi\.org/|doi:)", re.IGNORECASE)
+# GROBID writes "nnnn" in place of digits it could not read, e.g. "10.1145/nnnnnnn.nnnnnnn".
+GROBID_DOI_PLACEHOLDER = re.compile(r"n{4,}")
 
 
 def normalize_doi(doi):
@@ -24,9 +26,14 @@ def normalize_title(title):
     return re.sub(r"[^a-z0-9]+", "", title.lower()) or None
 
 
+def clean_name(name):
+    return " ".join(name.split())
+
+
 def format_author(author):
     # The Zotero CSV writes "Last, First"; corporate authors have no comma.
     family, _, given = author.partition(", ")
+    family, given = clean_name(family), clean_name(given)
     return f"{given} {family}" if given else family
 
 
@@ -45,6 +52,27 @@ def zotero_metadata(row):
         "venue": row["Publication Title"] or None,
         "type": row["Item Type"],
     }
+
+
+def usable_grobid_doi(doi):
+    if not doi or GROBID_DOI_PLACEHOLDER.search(doi):
+        return None
+    return doi
+
+
+def merged_metadata(row, grobid):
+    # Zotero is the source; GROBID only fills the fields that Zotero leaves empty.
+    metadata = zotero_metadata(row)
+    fallback = {
+        "title": grobid.get("title") or None,
+        "authors": [clean_name(author) for author in grobid.get("authors") or [] if author.strip()],
+        "year": grobid.get("year"),
+        "doi": usable_grobid_doi(grobid.get("doi")),
+    }
+    for key, value in fallback.items():
+        if not metadata[key]:
+            metadata[key] = value
+    return metadata
 
 
 def build_indexes(rows):
@@ -95,11 +123,11 @@ def main():
         zotero_abstract = row["Abstract Note"].strip()
         corpus.append({
             "doc_id": document["doc_id"],
-            "metadata": zotero_metadata(row),
+            "metadata": merged_metadata(row, document["grobid_metadata"]),
             "abstract": zotero_abstract or document["abstract"],
             "abstract_source": "zotero" if zotero_abstract else "grobid",
             "sections": document["sections"],
-            "grobid_metadata": document["grobid_metadata"],
+            "references": document["references"],
         })
 
     with OUTPUT_PATH.open("w", encoding="utf-8") as f:

@@ -20,7 +20,9 @@ LETTER_HEADING = re.compile(r"^[A-Z]\.\s")
 # Captions are "Table 2." or "Figure 3:" followed by text; running sentences like "Figure 1 illustrates" do not match.
 CAPTION_START = re.compile(r"^(Table|Figure|Fig\.)\s*\d+[.:]\s")
 LIST_MARKER = re.compile(r"^(?:[•▪■–-]|o)\s+")
+FIGURE_MENTION = re.compile(r"\b(Figure|Fig\.|Table)\s*(\d+)\b")
 OPENING_BRACKET_SPACE = re.compile(r"\(\s+")
+BIBLIOGRAPHY_REF_TYPE = "bibr"
 
 
 def remove_footnote_tokens(text):
@@ -71,6 +73,32 @@ def open_heading(sections, heading):
         sections.append(new_section(heading))
 
 
+def figure_key(kind, number):
+    return ("table" if kind == "Table" else "figure", number)
+
+
+def build_pending_captions(figures):
+    # GROBID's figures_and_tables holds the captions; they are placed in the body where the figure is first mentioned.
+    pending = {}
+    for entry in figures:
+        text = normalize_whitespace(entry.get("desc") or "")
+        label = str(entry.get("label") or "")
+        if text and label:
+            pending[(entry["type"], label)] = {"paragraph_id": entry["id"], "text": text}
+    return pending
+
+
+def caption_paragraph(entry):
+    return {"paragraph_id": entry["paragraph_id"], "type": "caption", "text": entry["text"], "citations": []}
+
+
+def place_mentioned_captions(sections, text, pending):
+    for match in FIGURE_MENTION.finditer(text):
+        entry = pending.pop(figure_key(match.group(1), match.group(2)), None)
+        if entry:
+            append_paragraph(sections, caption_paragraph(entry))
+
+
 def append_paragraph(sections, paragraph):
     if not sections:
         sections.append(new_section(None))
@@ -89,10 +117,45 @@ def doc_id_for_pdf(pdf_path):
     return str(uuid.uuid5(DOC_ID_NAMESPACE, content_hash))
 
 
+def normalize_authors(authors):
+    if isinstance(authors, str):
+        authors = [authors]
+    return [" ".join(author.split()) for author in authors or [] if author.strip()]
+
+
+def build_references(data):
+    references = []
+    for entry in data.get("references", []):
+        references.append({
+            # GROBID's "target" is the bibliography id that body citations point to ("#b1").
+            "ref_id": entry.get("target") or None,
+            "raw_reference": entry.get("raw_reference"),
+            "title": entry.get("title"),
+            "authors": normalize_authors(entry.get("authors")),
+            "year": entry.get("year"),
+            "doi": entry.get("doi"),
+        })
+    return references
+
+
+def build_citations(block, known_ref_ids):
+    citations = []
+    for ref in block.get("refs", []):
+        if ref.get("type") != BIBLIOGRAPHY_REF_TYPE:
+            continue
+        # GROBID leaves the target empty when it could not link a marker, so the marker text is kept without an id.
+        target = ref.get("target", "").lstrip("#")
+        citations.append({"text": ref["text"], "ref_id": target if target in known_ref_ids else None})
+    return citations
+
+
 def build_document(data, doc_id, source_file):
     biblio = data.get("biblio", {})
     sections = []
     abstract_parts = []
+    references = build_references(data)
+    known_ref_ids = {reference["ref_id"] for reference in references if reference["ref_id"]}
+    pending = build_pending_captions(data.get("figures_and_tables", []))
 
     blocks = [(block, True) for block in biblio.get("abstract", [])]
     blocks += [(block, False) for block in data.get("body_text", [])]
@@ -121,7 +184,23 @@ def build_document(data, doc_id, source_file):
         if head != current_head:
             open_heading(sections, head)
             current_head = head
-        append_paragraph(sections, {"paragraph_id": block["id"], "type": paragraph_type(block, text), "text": text})
+        paragraph = {
+            "paragraph_id": block["id"],
+            "type": paragraph_type(block, text),
+            "text": text,
+            "citations": build_citations(block, known_ref_ids),
+        }
+        append_paragraph(sections, paragraph)
+        # A caption already in the body must not be emitted a second time from figures_and_tables.
+        if paragraph["type"] == "caption":
+            first_mention = FIGURE_MENTION.match(text)
+            if first_mention:
+                pending.pop(figure_key(first_mention.group(1), first_mention.group(2)), None)
+        else:
+            place_mentioned_captions(sections, text, pending)
+
+    for entry in pending.values():
+        append_paragraph(sections, caption_paragraph(entry))
 
     assign_section_ids(sections)
     return {
@@ -135,6 +214,7 @@ def build_document(data, doc_id, source_file):
         },
         "abstract": " ".join(abstract_parts),
         "sections": sections,
+        "references": references,
     }
 
 

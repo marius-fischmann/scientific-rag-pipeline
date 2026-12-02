@@ -69,4 +69,6 @@ uv run python pipeline/04_review_hints.py
 
 Inputs: PDFs in `data/raw/pdfs/` and the Zotero export `data/raw/zotero/zotero_corpus.csv` (CSV export including `Abstract Note`).
 
+Alternative parsers (`docling_*.py`, `pymupdf4llm_*.py`) run as independent pipelines with the same output schema. Compare them with `uv run python pipeline/compare_parsers.py` after running their steps 01 to 03.
+
 Details, the flow diagram, and the data policy are in [docs/pipeline.md](docs/pipeline.md). Coding rules are in [AGENTS.md](AGENTS.md).
