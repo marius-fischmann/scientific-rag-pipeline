@@ -5,7 +5,7 @@ from grobid_client.grobid_client import GrobidClient
 
 CONFIG_PATH = Path("corpus_creation_pipeline/grobid/grobid_config.json")
 GROBID_SERVER = os.environ.get("GROBID_SERVER", "http://localhost:8070")
-PDF_DIR = Path("data/raw/pdfs")
+PDF_DIR = Path("data/raw/korpus_paper_pdfs_full")
 RESULTS_DIR = Path("data/interim/grobid")
 # Low concurrency: with 10 parallel requests GROBID exceeded the client timeout.
 CONCURRENCY = 2

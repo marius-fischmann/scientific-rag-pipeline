@@ -8,6 +8,7 @@ Builds the canonical corpus for a RAG benchmark on scientific full-text papers. 
 corpus_creation_pipeline/
   docling/               Docling variant: numbered scripts, shared helpers
   grobid/                GROBID variant: numbered scripts, shared helpers
+benchmark_creation/      Later benchmark step: links between corpus documents (separate from the corpus pipeline)
 docker/compose.yaml      GROBID server (needed for the grobid variant only)
 docs/pipeline.md         pipeline diagram, steps, and run commands
 data/                    raw input, intermediate and final results (git-ignored)
@@ -61,7 +62,15 @@ uv run python corpus_creation_pipeline/docling/04_review_hints.py
 | `03_merge_*.py` | `data/processed/docling/canonical_corpus.jsonl` | `data/processed/grobid/canonical_corpus.jsonl` |
 | `04_review_hints.py` | `data/interim/docling/logs/review_hints.log` | `data/interim/grobid/logs/review_hints.log` |
 
-Inputs: PDFs in `data/raw/pdfs/`, the Zotero export `data/raw/zotero/zotero_corpus.csv` (CSV export including `Abstract Note`), and the manual corrections `data/raw/manual/docling_fixes.json` or `data/raw/manual/grobid_fixes.json`.
+Inputs: PDFs in `data/raw/pdfs/` (GROBID variant: `data/raw/korpus_paper_pdfs_full/`), the Zotero export `data/raw/zotero/zotero_corpus.csv` (CSV export including `Abstract Note`), and the manual corrections `data/raw/manual/docling_fixes.json` or `data/raw/manual/grobid_fixes.json`.
+
+Document links (which corpus papers cite each other) are built from the GROBID canonical corpus after the pipeline has run:
+
+```bash
+uv run python benchmark_creation/01_link_documents.py
+```
+
+The output is `data/processed/benchmark_creation/document_links.jsonl`.
 
 Details, the flow diagram, and the data policy are in [docs/pipeline.md](docs/pipeline.md). Coding rules are in [AGENTS.md](AGENTS.md).
 

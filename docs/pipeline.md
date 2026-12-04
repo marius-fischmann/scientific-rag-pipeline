@@ -89,6 +89,12 @@ Manual corrections are read from `data/raw/manual/docling_fixes.json`, keyed by 
 The GROBID parse uses the same junk section list, heading levels from the numbering, and manual corrections. Running headers are not removed, because the GROBID JSON has no page coordinates.
 
 
+## Document links (benchmark_creation)
+
+`benchmark_creation/01_link_documents.py` is not part of the corpus pipeline. It is the first step of the later benchmark creation and is kept separate on purpose. It reads `data/processed/grobid/canonical_corpus.jsonl` and writes `data/processed/benchmark_creation/document_links.jsonl`, one row per (source, target) pair. A reference of a source document is matched to a corpus document by DOI first, then by normalized title. Self-links are skipped. `citation_count` counts the in-text citations of that reference (recursive over all sections). A link with `citation_count` 0 is listed in the bibliography but not cited in the text.
+
+Corpus documents without a Zotero match are not in the canonical corpus and therefore cannot be a link target.
+
 ## Data folder
 
 `data/` is fully listed in `.gitignore`. The files contain full text and metadata from third-party publications. The scripts regenerate everything, so nothing of your own is lost. The exception is the Zotero export: it has to be exported again from Zotero manually.

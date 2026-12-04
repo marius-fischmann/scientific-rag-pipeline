@@ -5,7 +5,7 @@ import re
 import uuid
 from pathlib import Path
 
-PDF_DIR = Path("data/raw/pdfs")
+PDF_DIR = Path("data/raw/korpus_paper_pdfs_full")
 ZOTERO_PATH = Path("data/raw/zotero/zotero_corpus.csv")
 # Same namespace as the Docling variant, so a PDF gets the same doc_id in both variants.
 DOC_ID_NAMESPACE = uuid.uuid5(uuid.NAMESPACE_URL, "https://github.com/marius-fischmann/scientific-rag-pipeline")
