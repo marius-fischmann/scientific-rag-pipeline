@@ -7,6 +7,7 @@ from pathlib import Path
 CORPUS_PATH = Path("data/processed/grobid/canonical_corpus.jsonl")
 OUTPUT_PATH = Path("data/processed/benchmark_creation/document_links.jsonl")
 COUPLING_OUTPUT_PATH = Path("data/processed/benchmark_creation/bibliographic_coupling.jsonl")
+THRESHOLD_LISTS_PATH = Path("data/processed/benchmark_creation/bibliographic_coupling_by_threshold.txt")
 
 
 def normalize_title(title):
@@ -104,6 +105,15 @@ def reference_key(reference):
     return normalize_doi(reference.get("doi")) or normalize_title(reference.get("title"))
 
 
+def format_reference(reference):
+    authors = reference.get("authors") or []
+    if not authors or not reference.get("year") or not reference.get("title"):
+        return reference.get("raw_reference")
+    surname = authors[0].split()[-1]
+    etal = " et al." if len(authors) > 1 else ""
+    return f"{surname}{etal} ({reference['year']}): {reference['title']}"
+
+
 def build_coupling(documents):
     # Bibliographic coupling: two papers that cite the same reference are related, even without a direct link.
     cited_by = {}
@@ -113,9 +123,9 @@ def build_coupling(documents):
         for reference in document.get("references", []):
             key = reference_key(reference)
             if key:
-                cited_by.setdefault(key, {})[document["doc_id"]] = reference.get("title")
+                cited_by.setdefault(key, {})[document["doc_id"]] = reference
     pairs = {}
-    for key, citing in cited_by.items():
+    for citing in cited_by.values():
         if len(citing) < 2:
             continue
         for first, second in combinations(sorted(citing), 2):
@@ -126,11 +136,38 @@ def build_coupling(documents):
                 "title_b": titles[second],
                 "shared_references": [],
             })
-            pair["shared_references"].append(citing[first] or key)
+            reference = citing[first]
+            pair["shared_references"].append({
+                "label": format_reference(reference),
+                "title": reference.get("title"),
+                "authors": reference.get("authors"),
+                "year": reference.get("year"),
+                "doi": reference.get("doi"),
+                "raw_reference": reference.get("raw_reference"),
+            })
     rows = sorted(pairs.values(), key=lambda row: (-len(row["shared_references"]), row["doc_id_a"], row["doc_id_b"]))
     for row in rows:
         row["shared_count"] = len(row["shared_references"])
     return rows
+
+
+def build_threshold_lists(rows):
+    lines = []
+    max_count = max((row["shared_count"] for row in rows), default=0)
+    for threshold in range(1, max_count + 1):
+        selected = [row for row in rows if row["shared_count"] >= threshold]
+        lines.append(f"=== Mindestens {threshold} gemeinsame Referenz(en): {len(selected)} Paare ===")
+        for row in selected:
+            lines.append(f"[{row['shared_count']}] {row['title_a']}  <->  {row['title_b']}")
+            for reference in row["shared_references"]:
+                lines.append(f"      - {reference['label']}")
+        lines.append("")
+    return lines
+
+
+def write_text(path, lines):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def main():
@@ -141,6 +178,8 @@ def main():
     coupling = build_coupling(documents)
     write_jsonl(COUPLING_OUTPUT_PATH, coupling)
     print(f"{len(coupling)} bibliographic coupling pairs written to {COUPLING_OUTPUT_PATH}")
+    write_text(THRESHOLD_LISTS_PATH, build_threshold_lists(coupling))
+    print(f"Threshold lists written to {THRESHOLD_LISTS_PATH}")
 
 
 if __name__ == "__main__":
