@@ -154,9 +154,11 @@ def build_coupling(documents):
 def build_threshold_lists(rows):
     lines = []
     max_count = max((row["shared_count"] for row in rows), default=0)
-    for threshold in range(1, max_count + 1):
-        selected = [row for row in rows if row["shared_count"] >= threshold]
-        lines.append(f"=== Mindestens {threshold} gemeinsame Referenz(en): {len(selected)} Paare ===")
+    for count in range(1, max_count + 1):
+        selected = [row for row in rows if row["shared_count"] == count]
+        if not selected:
+            continue
+        lines.append(f"=== Genau {count} gemeinsame Referenz(en): {len(selected)} Paare ===")
         for row in selected:
             lines.append(f"[{row['shared_count']}] {row['title_a']}  <->  {row['title_b']}")
             for reference in row["shared_references"]:
