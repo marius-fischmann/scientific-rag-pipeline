@@ -25,7 +25,7 @@ This repository builds the canonical corpus for a RAG benchmark: PDF → Docling
 - `data/raw/` is the unchanged input and is never overwritten.
 - `data/interim/` contains intermediate results.
 - `data/processed/` contains final results.
-- `data/` is fully listed in `.gitignore`. Data is not committed.
+- `data/` is ignored in `.gitignore`. Only the hand-made `data/raw/manual/grobid_fixes.json` and the small link results in `data/processed/benchmark_creation/` (`document_links.jsonl`, `bibliographic_coupling.jsonl`) are committed as exceptions. Everything else is not committed.
 - Output files get descriptive names (`canonical_corpus.jsonl`, `parsed_documents.jsonl`), not generic ones like `output.json`.
 
 ## Language

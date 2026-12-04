@@ -1,3 +1,16 @@
 .venv/
-data/
 __pycache__/
+
+# Data is ignored by default. Only small hand-made inputs and link results are committed.
+data/*
+!data/raw/
+data/raw/*
+!data/raw/manual/
+data/raw/manual/*
+!data/raw/manual/grobid_fixes.json
+!data/processed/
+data/processed/*
+!data/processed/benchmark_creation/
+data/processed/benchmark_creation/*
+!data/processed/benchmark_creation/document_links.jsonl
+!data/processed/benchmark_creation/bibliographic_coupling.jsonl

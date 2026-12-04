@@ -11,7 +11,7 @@ corpus_creation_pipeline/
 benchmark_creation/      Later benchmark step: links between corpus documents (separate from the corpus pipeline)
 docker/compose.yaml      GROBID server (needed for the grobid variant only)
 docs/pipeline.md         pipeline diagram, steps, and run commands
-data/                    raw input, intermediate and final results (git-ignored)
+data/                    raw input, intermediate and final results (git-ignored, except the small files listed in docs/pipeline.md)
 AGENTS.md                coding and structure rules for this repository
 ```
 
@@ -70,7 +70,7 @@ Document links (which corpus papers cite each other) are built from the GROBID c
 uv run python benchmark_creation/01_link_documents.py
 ```
 
-The output is `data/processed/benchmark_creation/document_links.jsonl`.
+The outputs are `data/processed/benchmark_creation/document_links.jsonl` (direct citations) and `data/processed/benchmark_creation/bibliographic_coupling.jsonl` (pairs of papers that cite the same reference).
 
 Details, the flow diagram, and the data policy are in [docs/pipeline.md](docs/pipeline.md). Coding rules are in [AGENTS.md](AGENTS.md).
 

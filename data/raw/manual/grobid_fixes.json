@@ -1,0 +1,44 @@
+{
+  "Wen et al. - 2020 - Active Hazard Observation via Human in the Loop Social Media Analytics System.pdf": [
+    {"paragraph_id": "p_8c98302d", "action": "replace", "old": "o b s e r v a t i o n", "new": "observation", "status": "accepted", "source": "review_hints split_word", "reason": "word split by PDF text extraction"},
+    {"paragraph_id": "p_8c98302d", "action": "replace", "old": "l a n d s l i d e", "new": "landslide", "status": "accepted", "source": "review_hints split_word", "reason": "word split by PDF text extraction"},
+    {"paragraph_id": "f_fdcb1337", "action": "replace", "old": "h a z a r d", "new": "hazard", "status": "accepted", "source": "review_hints split_word", "reason": "word split by PDF text extraction"},
+    {"paragraph_id": "f_fdcb1337", "action": "replace", "old": "R a i n f a l l", "new": "Rainfall", "status": "accepted", "source": "review_hints split_word", "reason": "word split by PDF text extraction"},
+    {"paragraph_id": "f_fdcb1337", "action": "replace", "old": "h a z a r d", "new": "hazard", "status": "accepted", "source": "review_hints split_word", "reason": "word split by PDF text extraction"},
+    {"paragraph_id": "p_20e39fba", "action": "replace", "old": "F l o o d", "new": "Flood", "status": "accepted", "source": "review_hints split_word", "reason": "word split by PDF text extraction"},
+    {"paragraph_id": "p_20e39fba", "action": "replace", "old": "t r i g g e r s", "new": "triggers", "status": "accepted", "source": "review_hints split_word", "reason": "word split by PDF text extraction"},
+    {"paragraph_id": "p_20e39fba", "action": "replace", "old": "l a n d s l i d e", "new": "landslide", "status": "accepted", "source": "review_hints split_word", "reason": "word split by PDF text extraction"},
+    {"paragraph_id": "p_20e39fba", "action": "replace", "old": "R o c k f a l l", "new": "Rockfall", "status": "accepted", "source": "review_hints split_word", "reason": "word split by PDF text extraction"},
+    {"paragraph_id": "p_20e39fba", "action": "replace", "old": "t r i g g e r s", "new": "triggers", "status": "accepted", "source": "review_hints split_word", "reason": "word split by PDF text extraction"},
+    {"paragraph_id": "p_20e39fba", "action": "replace", "old": "l a n d s l i d e", "new": "landslide", "status": "accepted", "source": "review_hints split_word", "reason": "word split by PDF text extraction"}
+  ],
+  "Wong_2023_MLGuard Defend Your Machine Learning Model!.pdf": [
+    {"paragraph_id": "p_4b2a4cbf", "action": "replace", "old": "C o n t r a c t", "new": "Contract", "status": "accepted", "source": "review_hints split_word", "reason": "word split by PDF text extraction"},
+    {"paragraph_id": "fig_0", "action": "replace", "old": "L o c a t i o n", "new": "Location", "status": "accepted", "source": "review_hints split_word", "reason": "word split by PDF text extraction"},
+    {"paragraph_id": "fig_0", "action": "replace", "old": "D o c u m e n t a t i o n", "new": "Documentation", "status": "accepted", "source": "review_hints split_word", "reason": "word split by PDF text extraction"},
+    {"paragraph_id": "fig_0", "action": "replace", "old": "P r e c o n d i t i o n s", "new": "Preconditions", "status": "accepted", "source": "review_hints split_word", "reason": "word split by PDF text extraction"},
+    {"paragraph_id": "fig_0", "action": "replace", "old": "e x c e p t i o n", "new": "exception", "status": "accepted", "source": "review_hints split_word", "reason": "word split by PDF text extraction"}
+  ],
+  "Alang et al. - 2025 - Real-Time ML and LLM Optimization Orchestrating Scalable Workflows in Distributed Commerce Environm.pdf": [
+    {"paragraph_id": "p_244a3aed", "action": "replace", "old": "Integr ation", "new": "Integration", "status": "accepted", "source": "review_hints split_word", "reason": "word split by PDF text extraction"},
+    {"paragraph_id": "p_244a3aed", "action": "replace", "old": "Inferen ce", "new": "Inference", "status": "accepted", "source": "review_hints split_word", "reason": "word split by PDF text extraction"},
+    {"paragraph_id": "p_244a3aed", "action": "replace", "old": "Optimizati on", "new": "Optimization", "status": "accepted", "source": "review_hints split_word", "reason": "word split by PDF text extraction"},
+    {"paragraph_id": "p_244a3aed", "action": "replace", "old": "Referen ce", "new": "Reference", "status": "accepted", "source": "review_hints split_word", "reason": "word split by PDF text extraction"}
+  ],
+  "Marko und Stuchlý - 2025 - Design and Evaluation of a Modular AI System for Court Decision Analysis.pdf": [
+    {"paragraph_id": "p_381cce0b", "action": "replace", "old": "Keyw ord", "new": "Keyword", "status": "accepted", "source": "review_hints split_word", "reason": "word split by PDF text extraction"},
+    {"paragraph_id": "p_381cce0b", "action": "replace", "old": "Param eters", "new": "Parameters", "status": "accepted", "source": "review_hints split_word", "reason": "word split by PDF text extraction"},
+    {"paragraph_id": "p_381cce0b", "action": "replace", "old": "Docum ents", "new": "Documents", "status": "accepted", "source": "review_hints split_word", "reason": "word split by PDF text extraction"},
+    {"paragraph_id": "p_381cce0b", "action": "replace", "old": "D atabases", "new": "Databases", "status": "accepted", "source": "review_hints split_word", "reason": "word split by PDF text extraction"},
+    {"paragraph_id": "p_381cce0b", "action": "replace", "old": "M odel", "new": "Model", "status": "accepted", "source": "review_hints split_word", "reason": "word split by PDF text extraction"},
+    {"paragraph_id": "p_381cce0b", "action": "replace", "old": "M odel", "new": "Model", "status": "accepted", "source": "review_hints split_word", "reason": "word split by PDF text extraction"},
+    {"paragraph_id": "p_381cce0b", "action": "replace", "old": "ye s re p e a t", "new": "yes repeat", "status": "accepted", "source": "review_hints split_word", "reason": "word split by PDF text extraction"}
+  ],
+  "Lu_2024_Responsible AI Pattern Catalogue A Collection of Best Practices for AI G.pdf": [
+    {"paragraph_id": "p_366455a6", "action": "replace", "old": "gro up", "new": "group", "status": "accepted", "source": "review_hints split_word", "reason": "word split by PDF text extraction"},
+    {"paragraph_id": "p_64497610", "action": "replace", "old": "machi ne", "new": "machine", "status": "accepted", "source": "review_hints split_word", "reason": "word split by PDF text extraction"}
+  ],
+  "Moreschini_2023_MLOps Pipeline Development.pdf": [
+    {"paragraph_id": "p_3c74dca4", "action": "replace", "old": "alg orithm", "new": "algorithm", "status": "accepted", "source": "review_hints split_word", "reason": "word split by PDF text extraction"}
+  ]
+}

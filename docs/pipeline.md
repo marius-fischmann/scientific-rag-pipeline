@@ -95,6 +95,8 @@ The GROBID parse uses the same junk section list, heading levels from the number
 
 Corpus documents without a Zotero match are not in the canonical corpus and therefore cannot be a link target.
 
+Bibliographic coupling is written to `data/processed/benchmark_creation/bibliographic_coupling.jsonl`, one row per unordered pair of corpus documents. Two documents are paired if they cite the same reference, identified by the same key as above (DOI, then normalized title). `shared_references` lists the reference titles and `shared_count` is their number. Coupling is independent of the direct links, so a pair can appear in one file, the other, or both. Because the reference lists are extracted automatically, a long list (for example 123 references for one paper) can include noise, so the shared references should be checked before they are used as benchmark evidence.
+
 ## Data folder
 
-`data/` is fully listed in `.gitignore`. The files contain full text and metadata from third-party publications. The scripts regenerate everything, so nothing of your own is lost. The exception is the Zotero export: it has to be exported again from Zotero manually.
+`data/` is ignored in `.gitignore`, with exceptions for `data/raw/manual/grobid_fixes.json` and the two link results in `data/processed/benchmark_creation/`. The files contain full text and metadata from third-party publications, so everything else stays out of git. The scripts regenerate everything, so nothing of your own is lost. The exception is the Zotero export: it has to be exported again from Zotero manually.

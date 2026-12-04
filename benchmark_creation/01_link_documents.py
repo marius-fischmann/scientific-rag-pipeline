@@ -1,10 +1,12 @@
 import json
 import re
+from itertools import combinations
 from pathlib import Path
 
 
 CORPUS_PATH = Path("data/processed/grobid/canonical_corpus.jsonl")
 OUTPUT_PATH = Path("data/processed/benchmark_creation/document_links.jsonl")
+COUPLING_OUTPUT_PATH = Path("data/processed/benchmark_creation/bibliographic_coupling.jsonl")
 
 
 def normalize_title(title):
@@ -97,11 +99,48 @@ def build_links(documents):
     return sorted(links.values(), key=lambda link: (link["source_doc_id"], link["target_doc_id"]))
 
 
+def reference_key(reference):
+    # Same identity rule as match_reference: DOI first, then normalized title.
+    return normalize_doi(reference.get("doi")) or normalize_title(reference.get("title"))
+
+
+def build_coupling(documents):
+    # Bibliographic coupling: two papers that cite the same reference are related, even without a direct link.
+    cited_by = {}
+    titles = {}
+    for document in documents:
+        titles[document["doc_id"]] = document["metadata"].get("title")
+        for reference in document.get("references", []):
+            key = reference_key(reference)
+            if key:
+                cited_by.setdefault(key, {})[document["doc_id"]] = reference.get("title")
+    pairs = {}
+    for key, citing in cited_by.items():
+        if len(citing) < 2:
+            continue
+        for first, second in combinations(sorted(citing), 2):
+            pair = pairs.setdefault((first, second), {
+                "doc_id_a": first,
+                "title_a": titles[first],
+                "doc_id_b": second,
+                "title_b": titles[second],
+                "shared_references": [],
+            })
+            pair["shared_references"].append(citing[first] or key)
+    rows = sorted(pairs.values(), key=lambda row: (-len(row["shared_references"]), row["doc_id_a"], row["doc_id_b"]))
+    for row in rows:
+        row["shared_count"] = len(row["shared_references"])
+    return rows
+
+
 def main():
     documents = read_jsonl(CORPUS_PATH)
     links = build_links(documents)
     write_jsonl(OUTPUT_PATH, links)
     print(f"{len(links)} document links between {len(documents)} documents written to {OUTPUT_PATH}")
+    coupling = build_coupling(documents)
+    write_jsonl(COUPLING_OUTPUT_PATH, coupling)
+    print(f"{len(coupling)} bibliographic coupling pairs written to {COUPLING_OUTPUT_PATH}")
 
 
 if __name__ == "__main__":
