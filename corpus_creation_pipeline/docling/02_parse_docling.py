@@ -8,7 +8,7 @@ from corpus_common import DocumentBuilder, PDF_DIR, doc_id_for_pdf, find_doi, he
 RESULTS_DIR = Path("data/interim/docling")
 OUTPUT_PATH = Path("data/interim/docling/parsed_documents.jsonl")
 MANUAL_FIXES_PATH = Path("data/raw/manual/docling_fixes.json")
-MANUAL_FIXES_LOG_PATH = Path("data/interim/logs/manual_fixes.log")
+MANUAL_FIXES_LOG_PATH = Path("data/interim/docling/logs/manual_fixes.log")
 TEXT_LABELS = {"caption": "caption", "formula": "formula", "code": "code"}
 # Front matter (title, authors, affiliations, abstract) ends at the first numbered, roman, or "Introduction" heading.
 BODY_HEADING = re.compile(r"^(\d+(\.\d+)*\.?|[IVX]+\.)\s|^introduction\b", re.IGNORECASE)

@@ -1,6 +1,6 @@
 # Process overview
 
-This document gives a compact view of the corpus pipeline: each step, the rules it applies or checks, and what it writes. For commands and file layout see [pipeline.md](./pipeline.md).
+This document gives a compact view of the Docling variant of the corpus pipeline: each step, the rules it applies or checks, and what it writes. The GROBID variant uses the same step layout. For commands and file layout see [pipeline.md](./pipeline.md).
 
 ## TODO (later)
 
@@ -11,8 +11,8 @@ This document gives a compact view of the corpus pipeline: each step, the rules 
 - [ ] Decide whether to review text the rules cannot see: letter-space splits such as `T HE`, missing apostrophes such as `Let s`, and garbled table cells.
 - [ ] Check formula and table content against the PDF for a sample of documents.
 - [ ] Commit the cleanup and the documentation once the corpus is final.
-- [ ] Remove `data/interim/logs/docling_extract_v2.log` once it is no longer needed as evidence.
-- [ ] Delete `pipeline/__pycache__` before committing.
+- [ ] Remove `data/interim/docling/logs/docling_extract_v2.log` once it is no longer needed as evidence.
+- [ ] Delete `corpus_creation_pipeline/docling/__pycache__` and `corpus_creation_pipeline/grobid/__pycache__` before committing.
 
 ## Diagram
 
@@ -24,11 +24,11 @@ flowchart TD
     S3["03 Merge with Zotero<br/>match, metadata, abstract"]
     S4["04 Review hints<br/>metadata, text, structure<br/>(log only)"]
     AG["Agent review in Copilot chat<br/>(manual, per document)"]
-    PROP["data/interim/review/proposals.json<br/>status: proposed"]
+    PROP["data/interim/docling/review/proposals.json<br/>status: proposed"]
     HUMAN["Manual review<br/>accepted / rejected"]
     FIX["data/raw/manual/docling_fixes.json<br/>accepted fixes only"]
-    CORPUS["data/processed/canonical_corpus.jsonl"]
-    LOGS["data/interim/logs/<br/>manual_fixes.log, review_hints.log"]
+    CORPUS["data/processed/docling/canonical_corpus.jsonl"]
+    LOGS["data/interim/docling/logs/<br/>manual_fixes.log, review_hints.log"]
 
     PDF --> S1
     S1 -->|"data/interim/docling/*.json"| S2
@@ -47,7 +47,7 @@ flowchart TD
 
 ## Steps and rules
 
-### Step 01: Extraction ([01_extract_docling.py](../pipeline/01_extract_docling.py))
+### Step 01: Extraction ([01_extract_docling.py](../corpus_creation_pipeline/docling/01_extract_docling.py))
 
 Docling converts each PDF to JSON.
 
@@ -55,7 +55,7 @@ Docling converts each PDF to JSON.
 - Runtime is about 60 to 70 minutes for 10 PDFs on CPU.
 - Output is raw Docling JSON in `data/interim/docling/`.
 
-### Step 02: Parse and clean ([02_parse_docling.py](../pipeline/02_parse_docling.py))
+### Step 02: Parse and clean ([02_parse_docling.py](../corpus_creation_pipeline/docling/02_parse_docling.py))
 
 Three kinds of processing, applied in this order.
 
@@ -83,7 +83,7 @@ Each fix addresses a paragraph by `paragraph_id` and either replaces `old` with 
 
 Output: `data/interim/docling/parsed_documents.jsonl`.
 
-### Step 03: Merge with Zotero ([03_merge_docling.py](../pipeline/03_merge_docling.py), [corpus_common.py](../pipeline/corpus_common.py))
+### Step 03: Merge with Zotero ([03_merge_docling.py](../corpus_creation_pipeline/docling/03_merge_docling.py), [corpus_common.py](../corpus_creation_pipeline/docling/corpus_common.py))
 
 | Group | Rule |
 |---|---|
@@ -91,11 +91,11 @@ Output: `data/interim/docling/parsed_documents.jsonl`.
 | Metadata | Title, authors, year, DOI, and venue come from Zotero. PDF title and DOI fill in only empty Zotero fields. |
 | Abstract | Zotero abstract first, parsed abstract as fallback. `abstract_source` records which was used. |
 
-Output: `data/processed/canonical_corpus.jsonl`. Document IDs are UUIDv5 from the content hash. Paragraph IDs are derived from the document ID and paragraph position, so reruns give identical IDs.
+Output: `data/processed/docling/canonical_corpus.jsonl`. Document IDs are UUIDv5 from the content hash. Paragraph IDs are derived from the document ID and paragraph position, so reruns give identical IDs.
 
-### Step 04: Review hints ([04_review_hints.py](../pipeline/04_review_hints.py))
+### Step 04: Review hints ([04_review_hints.py](../corpus_creation_pipeline/docling/04_review_hints.py))
 
-This step does not change the corpus. It only writes `data/interim/logs/review_hints.log`. Each hint is a candidate for a manual check.
+This step does not change the corpus. It only writes `data/interim/docling/logs/review_hints.log`. Each hint is a candidate for a manual check.
 
 | Group | Flags |
 |---|---|
@@ -110,7 +110,7 @@ The agent review is done by hand in Copilot chat, not by a script. Nothing in th
 1. **Hints**: Step 04 writes `review_hints.log`. Only paragraphs with hints are reviewed.
 2. **Agent proposals**: For each document, the hinted paragraphs (with `paragraph_id` and text) and the relevant PDF pages go into the chat. The agent answers only with proposals in the fix format, `status: proposed`, and does not change data.
 3. **Decision**: Each proposal is checked against the PDF and marked `accepted` or `rejected`. Hints that are not real errors are rejected here.
-4. **Store**: The proposals go to `data/interim/review/proposals.json` as a record. Accepted entries are copied into `data/raw/manual/docling_fixes.json`. Manual corrections use `source: manual`.
-5. **Rerun**: Run `uv run python pipeline/02_parse_docling.py` and `uv run python pipeline/03_merge_docling.py`. Step 01 is not needed, because the raw Docling JSON is reused. Running `00_run_all.py` would repeat the 60 to 70 minute extraction.
+4. **Store**: The proposals go to `data/interim/docling/review/proposals.json` as a record. Accepted entries are copied into `data/raw/manual/docling_fixes.json`. Manual corrections use `source: manual`.
+5. **Rerun**: Run `uv run python corpus_creation_pipeline/docling/02_parse_docling.py` and `uv run python corpus_creation_pipeline/docling/03_merge_docling.py`. Step 01 is not needed, because the raw Docling JSON is reused. Running `corpus_creation_pipeline/docling/00_run_all.py` would repeat the 60 to 70 minute extraction.
 6. **Verify**: Check `manual_fixes.log` to confirm every accepted fix was applied, and rerun 04 to confirm the hints are gone.
 

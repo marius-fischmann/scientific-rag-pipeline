@@ -5,8 +5,8 @@ from pathlib import Path
 
 from spellchecker import SpellChecker
 
-DOCUMENTS_PATH = Path("data/processed/canonical_corpus.jsonl")
-LOG_PATH = Path("data/interim/logs/review_hints.log")
+DOCUMENTS_PATH = Path("data/processed/grobid/canonical_corpus.jsonl")
+LOG_PATH = Path("data/interim/grobid/logs/review_hints.log")
 
 NUMBERED_HEADING = re.compile(r"^([IVX]+|[A-Z])\.\s")
 COMMON_HEADINGS = {

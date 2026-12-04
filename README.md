@@ -5,7 +5,10 @@ Builds the canonical corpus for a RAG benchmark on scientific full-text papers. 
 ## Repository layout
 
 ```
-pipeline/                numbered pipeline scripts and shared helpers
+corpus_creation_pipeline/
+  docling/               Docling variant: numbered scripts, shared helpers
+  grobid/                GROBID variant: numbered scripts, shared helpers
+docker/compose.yaml      GROBID server (needed for the grobid variant only)
 docs/pipeline.md         pipeline diagram, steps, and run commands
 data/                    raw input, intermediate and final results (git-ignored)
 AGENTS.md                coding and structure rules for this repository
@@ -19,34 +22,46 @@ The project uses [uv](https://docs.astral.sh/uv/) to manage Python and its depen
 uv sync
 ```
 
+The two variants are independent. Each has its own scripts, its own interim and processed folders, and its own manual corrections file.
+
 Docling downloads its layout and formula models on first use. Extraction runs on the CPU and takes about 60 to 70 minutes for 10 PDFs.
+
+The GROBID variant needs a running GROBID server. Start it with Docker from the repository root:
+
+```bash
+docker compose -f docker/compose.yaml up -d grobid
+curl http://localhost:8070/api/isalive
+```
+
+The server address can be changed with the environment variable `GROBID_SERVER` (default `http://localhost:8070`).
 
 ## Pipeline
 
-Run the whole chain from the repository root:
+Run a whole variant from the repository root:
 
 ```bash
-uv run python pipeline/00_run_all.py
+uv run python corpus_creation_pipeline/docling/00_run_all.py
+uv run python corpus_creation_pipeline/grobid/00_run_all.py
 ```
 
-Or run the steps individually, in this order:
+Or run the steps individually, in this order (shown for Docling; GROBID uses the same step names with `grobid`):
 
 ```bash
-uv run python pipeline/01_extract_docling.py
-uv run python pipeline/02_parse_docling.py
-uv run python pipeline/03_merge_docling.py
-uv run python pipeline/04_review_hints.py
+uv run python corpus_creation_pipeline/docling/01_extract_docling.py
+uv run python corpus_creation_pipeline/docling/02_parse_docling.py
+uv run python corpus_creation_pipeline/docling/03_merge_docling.py
+uv run python corpus_creation_pipeline/docling/04_review_hints.py
 ```
 
-| Script | Output |
-|---|---|
-| `00_run_all.py` | runs steps 01 to 04 in order, stops on the first error |
-| `01_extract_docling.py` | `data/interim/docling/*.json` (raw Docling documents) |
-| `02_parse_docling.py` | `data/interim/docling/parsed_documents.jsonl` |
-| `03_merge_docling.py` | `data/processed/canonical_corpus.jsonl` |
-| `04_review_hints.py` | `data/interim/logs/review_hints.log` (hints to check manually, incl. split words) |
+| Script | Docling output | GROBID output |
+|---|---|---|
+| `00_run_all.py` | runs steps 01 to 04 in order, stops on the first error | same |
+| `01_extract_*.py` | `data/interim/docling/*.json` (raw Docling documents) | `data/interim/grobid/*.json` and `*.grobid.tei.xml` |
+| `02_parse_*.py` | `data/interim/docling/parsed_documents.jsonl` | `data/interim/grobid/parsed_documents.jsonl` |
+| `03_merge_*.py` | `data/processed/docling/canonical_corpus.jsonl` | `data/processed/grobid/canonical_corpus.jsonl` |
+| `04_review_hints.py` | `data/interim/docling/logs/review_hints.log` | `data/interim/grobid/logs/review_hints.log` |
 
-Inputs: PDFs in `data/raw/pdfs/`, the Zotero export `data/raw/zotero/zotero_corpus.csv` (CSV export including `Abstract Note`), and the manual corrections `data/raw/manual/docling_fixes.json`.
+Inputs: PDFs in `data/raw/pdfs/`, the Zotero export `data/raw/zotero/zotero_corpus.csv` (CSV export including `Abstract Note`), and the manual corrections `data/raw/manual/docling_fixes.json` or `data/raw/manual/grobid_fixes.json`.
 
 Details, the flow diagram, and the data policy are in [docs/pipeline.md](docs/pipeline.md). Coding rules are in [AGENTS.md](AGENTS.md).
 

@@ -4,14 +4,14 @@ Rules for changes in this repository. The goal is a uniform codebase with clear 
 
 ## Scope
 
-This repository builds the canonical corpus for a RAG benchmark: PDF → Docling → parsing → Zotero merge → `canonical_corpus.jsonl`. Chunking, retrieval, and evaluation do not belong here.
+This repository builds the canonical corpus for a RAG benchmark: PDF → Docling or GROBID → parsing → Zotero merge → `canonical_corpus.jsonl`. Chunking, retrieval, and evaluation do not belong here.
 
 ## Execution
 
 - Always run scripts from the repository root, because all paths are relative to it.
 - Install dependencies with `uv sync` and add new ones with `uv add <package>`. Dependencies are declared in `pyproject.toml` and pinned in `uv.lock`. Only add a dependency after consulting the user.
 - Run Python via `uv run python <script>` or `.venv/bin/python`. System pip is blocked by PEP 668.
-- Run the pipeline steps in this order: `01_extract_docling.py`, `02_parse_docling.py`, `03_merge_docling.py`, `04_review_hints.py`. `00_run_all.py` runs all four in this order.
+- Run the pipeline steps of a variant in this order: `01_extract_*.py`, `02_parse_*.py`, `03_merge_*.py`, `04_review_hints.py`. `00_run_all.py` in `corpus_creation_pipeline/docling/` or `corpus_creation_pipeline/grobid/` runs all four in this order. The two variants are independent and keep their own data folders.
 
 ## Structure of a pipeline script
 

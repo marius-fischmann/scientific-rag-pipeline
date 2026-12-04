@@ -1,26 +1,28 @@
 # Corpus Pipeline
 
-The pipeline turns the PDFs into the canonical representation of the corpus (`data/processed/canonical_corpus.jsonl`). It does not perform any RAG steps.
+# Corpus Pipeline
+
+The pipeline turns the PDFs into the canonical representation of the corpus. It does not perform any RAG steps. Two variants exist side by side: [docling/](../corpus_creation_pipeline/docling/) and [grobid/](../corpus_creation_pipeline/grobid/). They share the input data, but each has its own scripts, its own `corpus_common.py`, and its own folders `data/interim/<variant>/` and `data/processed/<variant>/`.
 
 ```mermaid
 flowchart LR
     subgraph raw["data/raw (input)"]
         pdfs["pdfs/*.pdf"]
         zot["zotero/zotero_corpus.csv"]
-        manual["manual/docling_fixes.json"]
+        manual["manual/{docling,grobid}_fixes.json"]
     end
 
-    s1["01_extract_docling.py"]
-    s2["02_parse_docling.py"]
-    s3["03_merge_docling.py"]
+    s1["01_extract_*.py"]
+    s2["02_parse_*.py"]
+    s3["03_merge_*.py"]
     s4["04_review_hints.py"]
 
-    subgraph interim["data/interim (intermediate)"]
-        raw_json["docling/*.json<br/>(raw Docling document)"]
-        docs["docling/parsed_documents.jsonl<br/>(cleaned text and structure)"]
+    subgraph interim["data/interim/<variant> (intermediate)"]
+        raw_json["*.json<br/>(raw parser output)"]
+        docs["parsed_documents.jsonl<br/>(cleaned text and structure)"]
     end
 
-    subgraph processed["data/processed (result)"]
+    subgraph processed["data/processed/<variant> (result)"]
         corpus["canonical_corpus.jsonl<br/>(text + merged metadata)"]
     end
 
@@ -34,41 +36,57 @@ flowchart LR
     corpus --> s4 --> hints
 ```
 
-## Steps
+## Steps (Docling variant)
 
 | Script | Input | Output | Purpose |
 |---|---|---|---|
-| `pipeline/01_extract_docling.py` | `data/raw/pdfs/` | `data/interim/docling/*.json` | Convert PDFs into Docling documents. Formula enrichment (formulas as LaTeX), code enrichment, and table structure recognition are enabled. |
-| `pipeline/02_parse_docling.py` | `data/interim/docling/*.json`, `data/raw/manual/docling_fixes.json` | `data/interim/docling/parsed_documents.jsonl` | Build the section hierarchy, assign stable `paragraph_id`s, and clean the text. Captions are placed at the figure or table position. Manual corrections are applied at the end. The details are listed below. |
-| `pipeline/03_merge_docling.py` | `data/interim/docling/parsed_documents.jsonl`, `data/raw/zotero/zotero_corpus.csv` | `data/processed/canonical_corpus.jsonl` | Take abstracts and metadata from Zotero, with the parser filling only missing title or DOI. Matching by DOI, otherwise by normalized title. |
-| `pipeline/04_review_hints.py` | `data/processed/canonical_corpus.jsonl` | `data/interim/logs/review_hints.log` | Flag spots that should be checked manually, including words split by a space (`T HE`, `Inferen ce`) detected with the `pyspellchecker` word list. The data stays unchanged. |
-| `pipeline/00_run_all.py` | - | - | Runs steps 01 to 04 in order and stops on the first error. |
+| `corpus_creation_pipeline/docling/01_extract_docling.py` | `data/raw/pdfs/` | `data/interim/docling/*.json` | Convert PDFs into Docling documents. Formula enrichment (formulas as LaTeX), code enrichment, and table structure recognition are enabled. |
+| `corpus_creation_pipeline/docling/02_parse_docling.py` | `data/interim/docling/*.json`, `data/raw/manual/docling_fixes.json` | `data/interim/docling/parsed_documents.jsonl` | Build the section hierarchy, assign stable `paragraph_id`s, and clean the text. Captions are placed at the figure or table position. Manual corrections are applied at the end. The details are listed below. |
+| `corpus_creation_pipeline/docling/03_merge_docling.py` | `data/interim/docling/parsed_documents.jsonl`, `data/raw/zotero/zotero_corpus.csv` | `data/processed/docling/canonical_corpus.jsonl` | Take abstracts and metadata from Zotero, with the parser filling only missing title or DOI. Matching by DOI, otherwise by normalized title. |
+| `corpus_creation_pipeline/docling/04_review_hints.py` | `data/processed/docling/canonical_corpus.jsonl` | `data/interim/docling/logs/review_hints.log` | Flag spots that should be checked manually, including words split by a space (`T HE`, `Inferen ce`) detected with the `pyspellchecker` word list. The data stays unchanged. |
+| `corpus_creation_pipeline/docling/00_run_all.py` | - | - | Runs steps 01 to 04 in order and stops on the first error. |
 
-The scripts run from the repository root because the paths are relative. Shared logic (doc_id, document structure, Zotero matching and merge) lives in `pipeline/corpus_common.py`.
+The scripts run from the repository root because the paths are relative. Shared logic (doc_id, document structure, Zotero matching and merge) lives in `corpus_common.py` of each variant.
+
+## Steps (GROBID variant)
+
+The GROBID variant uses the same step layout with `grobid` in the file names. Step 01 sends each PDF to a GROBID server (`processFulltextDocument`, consolidation off, raw citations on) and stores the returned JSON under `data/interim/grobid/`. The server runs from `docker/compose.yaml` (image `grobid/grobid:0.9.1-crf`, port 8070). Its address can be set with `GROBID_SERVER`. Step 02 builds the same section hierarchy and cleaning as the Docling parse. It also links citations to the bibliography entries by their `b<n>` target, and the references list is written to the corpus.
+
+Manual corrections for this variant are read from `data/raw/manual/grobid_fixes.json`, with the same format as the Docling file.
 
 ## Execution
 
 ```bash
 uv sync
-uv run python pipeline/00_run_all.py
+uv run python corpus_creation_pipeline/docling/00_run_all.py
 ```
 
-To run the steps individually:
+For GROBID, start the server first and then run:
 
 ```bash
-uv run python pipeline/01_extract_docling.py
-uv run python pipeline/02_parse_docling.py
-uv run python pipeline/03_merge_docling.py
-uv run python pipeline/04_review_hints.py
+docker compose -f docker/compose.yaml up -d grobid
+uv run python corpus_creation_pipeline/grobid/00_run_all.py
 ```
 
-Step 01 takes about 60 to 70 minutes on CPU for 10 PDFs. Its output is reused, so run it again only when the PDFs change or the Docling options change.
+To run the Docling steps individually:
+
+```bash
+uv run python corpus_creation_pipeline/docling/01_extract_docling.py
+uv run python corpus_creation_pipeline/docling/02_parse_docling.py
+uv run python corpus_creation_pipeline/docling/03_merge_docling.py
+uv run python corpus_creation_pipeline/docling/04_review_hints.py
+```
+
+Step 01 takes about 60 to 70 minutes on CPU for 10 PDFs in the Docling variant. Its output is reused, so run it again only when the PDFs change or the Docling options change.
+
 
 ## Parse step details
 
 The Docling parse builds the subsection hierarchy from the heading levels and writes tables as text rows separated by ` | `. Roman-numbered headings such as `I. INTRODUCTION` are top-level sections. Front matter before the first body heading is dropped, because title, authors, and abstract come from Zotero. Sections named as junk (ACM reference format, CCS concepts, HAL citation notice, acknowledgements, biographies, references) are skipped until the next section heading. Text that repeats on at least three pages (running headers) and paragraphs that only hold a URL are removed. Line-break hyphenation such as `Real- Time` is joined. Formulas stay as LaTeX.
 
 Manual corrections are read from `data/raw/manual/docling_fixes.json`, keyed by PDF file name, with `replace` (substring to correction) and `drop` (exact paragraph text) lists. They are applied at the end of the parse step. After changing this file, run steps 02 to 04 again.
+
+The GROBID parse uses the same junk section list, heading levels from the numbering, and manual corrections. Running headers are not removed, because the GROBID JSON has no page coordinates.
 
 
 ## Data folder
