@@ -14,6 +14,17 @@ uv run python rag_retrieval/00_run_all.py
 uv run python rag_retrieval/03_search.py "How is concept drift detected in MLOps systems?" --top-k 5
 ```
 
+The retrieved chunks are also saved to
+`data/interim/rag_retrieval/last_retrieval.json`, including the query, score,
+paper metadata, section, paragraph IDs, and full chunk text. Use `--output` to
+choose another path:
+
+```bash
+uv run python rag_retrieval/03_search.py "Which papers discuss feature stores?" \
+  --top-k 10 \
+  --output data/interim/rag_retrieval/feature_store_retrieval.json
+```
+
 The first index build downloads
 `sentence-transformers/all-MiniLM-L6-v2`. The model then runs locally on CPU.
 Generated files stay in `data/`, so the full-text corpus and embeddings are not

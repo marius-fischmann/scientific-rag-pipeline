@@ -1,4 +1,5 @@
 import argparse
+import json
 from pathlib import Path
 
 import lancedb
@@ -11,6 +12,7 @@ VECTOR_DB_PATH = Path("data/processed/rag_retrieval/vector_db")
 TABLE_NAME = "paper_chunks"
 MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 DEFAULT_TOP_K = 5
+OUTPUT_PATH = Path("data/interim/rag_retrieval/last_retrieval.json")
 
 
 def parse_args():
@@ -23,6 +25,12 @@ def parse_args():
         type=int,
         default=DEFAULT_TOP_K,
         help=f"Number of results to return (default: {DEFAULT_TOP_K})",
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=OUTPUT_PATH,
+        help=f"Path for the retrieved chunks (default: {OUTPUT_PATH})",
     )
     return parser.parse_args()
 
@@ -65,6 +73,37 @@ def print_results(results):
         print(preview)
 
 
+def save_results(path, query, top_k, results):
+    retrieved = []
+    for rank, result in enumerate(results, start=1):
+        retrieved.append(
+            {
+                "rank": rank,
+                "score": 1.0 - float(result["_distance"]),
+                "chunk_id": result["chunk_id"],
+                "doc_id": result["doc_id"],
+                "paper_title": result["paper_title"],
+                "paper_year": result["paper_year"],
+                "paper_doi": result["paper_doi"],
+                "section_path": result["section_path"],
+                "paragraph_ids": result["paragraph_ids"],
+                "text": result["text"],
+            }
+        )
+
+    output = {
+        "query": query,
+        "top_k": top_k,
+        "model": MODEL_NAME,
+        "result_count": len(retrieved),
+        "results": retrieved,
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8") as handle:
+        json.dump(output, handle, ensure_ascii=False, indent=2)
+        handle.write("\n")
+
+
 def main():
     args = parse_args()
     query = args.query.strip()
@@ -72,6 +111,8 @@ def main():
         raise ValueError("Query must not be empty")
     results = search(query, args.top_k)
     print_results(results)
+    save_results(args.output, query, args.top_k, results)
+    print(f"\nSaved {len(results)} retrieved chunks to: {args.output}")
 
 
 if __name__ == "__main__":

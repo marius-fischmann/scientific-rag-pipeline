@@ -84,6 +84,9 @@ uv run python rag_retrieval/00_run_all.py
 uv run python rag_retrieval/03_search.py "What approaches reduce GPU memory usage during training?"
 ```
 
+Search results are printed to the terminal and saved as readable JSON under
+`data/interim/rag_retrieval/last_retrieval.json`.
+
 See [rag_retrieval/README.md](rag_retrieval/README.md) for the chunking model,
 outputs, and practical considerations.
 
