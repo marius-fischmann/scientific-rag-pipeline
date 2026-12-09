@@ -97,6 +97,33 @@ Corpus documents without a Zotero match are not in the canonical corpus and ther
 
 Bibliographic coupling is written to `data/processed/benchmark_creation/bibliographic_coupling.jsonl`, one row per unordered pair of corpus documents. Two documents are paired if they cite the same reference, identified by the same key as above (DOI, then normalized title). `shared_references` lists the reference titles and `shared_count` is their number. Coupling is independent of the direct links, so a pair can appear in one file, the other, or both. Because the reference lists are extracted automatically, a long list (for example 123 references for one paper) can include noise, so the shared references should be checked before they are used as benchmark evidence.
 
+## Optional retrieval pipeline
+
+`rag_retrieval/` consumes the canonical GROBID corpus after corpus creation. It
+is a separate indexing layer and does not change the canonical corpus:
+
+```mermaid
+flowchart LR
+    corpus["canonical_corpus.jsonl"] --> chunk["01_chunk_corpus.py"]
+    chunk --> chunks["retrieval_chunks.jsonl"]
+    chunks --> embed["02_build_index.py"]
+    embed --> db["LanceDB vector index"]
+    query["03_search.py + query"] --> db
+```
+
+Run the index build and a search from the repository root:
+
+```bash
+uv run python rag_retrieval/00_run_all.py
+uv run python rag_retrieval/03_search.py "Which papers evaluate concept drift detection?"
+```
+
+The complete pipeline must be rerun after the canonical corpus changes. Papers
+are chunked rather than embedded as whole documents, because whole-paper
+embeddings lose topic specificity and exceed the practical context length of a
+small CPU embedding model. See [rag_retrieval/README.md](../rag_retrieval/README.md)
+for details.
+
 ## Data folder
 
-`data/` is ignored in `.gitignore`, with exceptions for `data/raw/manual/grobid_fixes.json` and the two link results in `data/processed/benchmark_creation/`. The files contain full text and metadata from third-party publications, so everything else stays out of git. The scripts regenerate everything, so nothing of your own is lost. The exception is the Zotero export: it has to be exported again from Zotero manually.
+`data/` is ignored in `.gitignore`, with exceptions for `data/raw/manual/grobid_fixes.json` and the two link results in `data/processed/benchmark_creation/`. The files contain full text and metadata from third-party publications, so everything else, including retrieval chunks and vector data, stays out of git. The scripts regenerate everything, so nothing of your own is lost. The exception is the Zotero export: it has to be exported again from Zotero manually.

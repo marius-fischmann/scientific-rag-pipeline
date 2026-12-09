@@ -9,6 +9,7 @@ corpus_creation_pipeline/
   docling/               Docling variant: numbered scripts, shared helpers
   grobid/                GROBID variant: numbered scripts, shared helpers
 benchmark_creation/      Later benchmark step: links between corpus documents (separate from the corpus pipeline)
+rag_retrieval/           Optional local CPU retrieval over the canonical corpus
 docker/compose.yaml      GROBID server (needed for the grobid variant only)
 docs/pipeline.md         pipeline diagram, steps, and run commands
 data/                    raw input, intermediate and final results (git-ignored, except the small files listed in docs/pipeline.md)
@@ -71,6 +72,20 @@ uv run python benchmark_creation/01_link_documents.py
 ```
 
 The outputs are `data/processed/benchmark_creation/document_links.jsonl` (direct citations) and `data/processed/benchmark_creation/bibliographic_coupling.jsonl` (pairs of papers that cite the same reference).
+
+## Optional retrieval
+
+The separate `rag_retrieval/` pipeline chunks the canonical GROBID corpus, builds
+a local CPU embedding index with LanceDB, and supports semantic search. It is not
+part of corpus creation or benchmark construction:
+
+```bash
+uv run python rag_retrieval/00_run_all.py
+uv run python rag_retrieval/03_search.py "What approaches reduce GPU memory usage during training?"
+```
+
+See [rag_retrieval/README.md](rag_retrieval/README.md) for the chunking model,
+outputs, and practical considerations.
 
 Details, the flow diagram, and the data policy are in [docs/pipeline.md](docs/pipeline.md). Coding rules are in [AGENTS.md](AGENTS.md).
 
