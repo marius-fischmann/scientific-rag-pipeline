@@ -14,7 +14,11 @@ sys.path.insert(
 
 from evidence_extraction.corpus import CorpusError, select_documents  # pyright: ignore[reportMissingImports]
 from evidence_extraction.copilot_cli import CopilotRun  # pyright: ignore[reportMissingImports]
-from evidence_extraction.extraction import extract_document, parse_response  # pyright: ignore[reportMissingImports]
+from evidence_extraction.extraction import (  # pyright: ignore[reportMissingImports]
+    aggregate_usage,
+    extract_document,
+    parse_response,
+)
 from evidence_extraction.models import EvidenceCandidate  # pyright: ignore[reportMissingImports]
 from evidence_extraction.validation import validate_candidate  # pyright: ignore[reportMissingImports]
 
@@ -42,6 +46,24 @@ PAPER = {
         }
     ],
     "references": [],
+}
+USAGE = {
+    "totalPremiumRequestCost": 1,
+    "totalNanoAiu": 100_000_000,
+    "aiCreditsStatus": "complete",
+    "totalApiDurationMs": 10,
+    "modelMetrics": {
+        "test-model": {
+            "requests": {"count": 1},
+            "usage": {
+                "inputTokens": 10,
+                "outputTokens": 2,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 8,
+                "reasoningTokens": 0,
+            },
+        },
+    },
 }
 
 
@@ -112,8 +134,18 @@ class ExtractionTests(unittest.TestCase):
             "evidence_candidates": [candidate().model_dump(mode="json")]
         })
         cli = FakeCli([
-            CopilotRun(stdout="not-json", stderr="", returncode=0),
-            CopilotRun(stdout=valid_response, stderr="", returncode=0),
+            CopilotRun(
+                stdout="not-json",
+                stderr="",
+                returncode=0,
+                usage=USAGE,
+            ),
+            CopilotRun(
+                stdout=valid_response,
+                stderr="",
+                returncode=0,
+                usage=USAGE,
+            ),
         ])
         with tempfile.TemporaryDirectory() as directory:
             result, catalog_rows = extract_document(
@@ -131,8 +163,64 @@ class ExtractionTests(unittest.TestCase):
         self.assertEqual(result.processing.status, "completed")
         self.assertEqual(result.processing.request_count, 2)
         self.assertEqual(result.processing.retry_count, 1)
+        self.assertIsNotNone(result.processing.usage)
+        assert result.processing.usage is not None
+        self.assertEqual(result.processing.usage.request_count, 2)
+        self.assertEqual(result.processing.usage.input_tokens, 20)
+        self.assertEqual(result.processing.usage.output_tokens, 4)
         self.assertEqual(len(catalog_rows), 1)
         self.assertTrue(result.evidence_candidates[0].validation.passed)
+
+    def test_usage_is_aggregated_across_attempts(self):
+        first = {
+            "totalPremiumRequestCost": 1,
+            "totalNanoAiu": 100,
+            "aiCreditsStatus": "complete",
+            "totalApiDurationMs": 20,
+            "modelMetrics": {
+                "test-model": {
+                    "requests": {"count": 1},
+                    "usage": {
+                        "inputTokens": 30,
+                        "outputTokens": 5,
+                        "cacheReadTokens": 20,
+                        "cacheWriteTokens": 10,
+                        "reasoningTokens": 2,
+                    },
+                },
+            },
+        }
+        second = {
+            **first,
+            "totalNanoAiu": 200,
+            "totalApiDurationMs": 30,
+            "modelMetrics": {
+                "test-model": {
+                    "requests": {"count": 1},
+                    "usage": {
+                        "inputTokens": 40,
+                        "outputTokens": 10,
+                        "cacheReadTokens": 25,
+                        "cacheWriteTokens": 15,
+                        "reasoningTokens": 3,
+                    },
+                },
+            },
+        }
+        usage = aggregate_usage([first, second])
+
+        self.assertIsNotNone(usage)
+        assert usage is not None
+        self.assertEqual(usage.request_count, 2)
+        self.assertEqual(usage.input_tokens, 70)
+        self.assertEqual(usage.output_tokens, 15)
+        self.assertEqual(usage.total_tokens, 85)
+        self.assertEqual(usage.cache_read_tokens, 45)
+        self.assertEqual(usage.cache_write_tokens, 25)
+        self.assertEqual(usage.reasoning_tokens, 5)
+        self.assertEqual(usage.total_nano_aiu, 300)
+        self.assertEqual(usage.ai_credits, 0.0000003)
+        self.assertEqual(usage.api_duration_ms, 50)
 
 
 class ValidationTests(unittest.TestCase):

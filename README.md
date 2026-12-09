@@ -99,8 +99,12 @@ Each document result is written below
 `data/processed/evidence_extraction/documents/`. Validated candidates are also
 flattened into `data/processed/evidence_extraction/evidence_catalog.jsonl`.
 Raw CLI responses, prompts, errors, and logs remain under
-`data/interim/evidence_extraction/`. Existing outputs are used as cache entries
-unless `--force` is supplied.
+`data/interim/evidence_extraction/`. Each raw attempt includes the Copilot CLI
+usage report. Per-document results aggregate token counts, cache usage, API
+duration, premium request cost, and AI credits across all attempts. Existing
+outputs are used as cache entries unless `--force` is supplied. Re-run with
+`--force` to add usage metrics to results created before usage tracking was
+introduced.
 
 ## Optional retrieval
 

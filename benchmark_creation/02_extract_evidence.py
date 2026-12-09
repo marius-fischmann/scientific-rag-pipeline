@@ -25,8 +25,8 @@ RAW_DIR = Path("data/interim/evidence_extraction/raw")
 LOG_PATH = Path("data/interim/evidence_extraction/logs/evidence_extraction.log")
 DEFAULT_DOCUMENT_IDS = [
     "4c7b9add-9a20-5363-8c76-a1adb425f60c",
-    "a1a0bf6e-1441-5752-8f26-6b328fbf2b7a",
-    "ba005953-3170-59bf-9c03-f4df8511e8a8",
+    # "a1a0bf6e-1441-5752-8f26-6b328fbf2b7a",
+    # "ba005953-3170-59bf-9c03-f4df8511e8a8",
 ]
 DEFAULT_MODEL = "claude-haiku-5.5"
 DEFAULT_TIMEOUT_SECONDS = 300

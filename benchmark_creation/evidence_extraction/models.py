@@ -63,6 +63,21 @@ class ValidatedEvidenceCandidate(BaseModel):
     validation: EvidenceValidation
 
 
+class UsageInfo(BaseModel):
+    request_count: int = 0
+    input_tokens: int = 0
+    output_tokens: int = 0
+    total_tokens: int = 0
+    cache_read_tokens: int = 0
+    cache_write_tokens: int = 0
+    reasoning_tokens: int = 0
+    premium_request_cost: float = 0
+    total_nano_aiu: int = 0
+    ai_credits: float = 0
+    api_duration_ms: int = 0
+    ai_credits_status: str | None = None
+
+
 class ProcessingInfo(BaseModel):
     copilot_cli_version: str | None
     model: str
@@ -73,6 +88,7 @@ class ProcessingInfo(BaseModel):
     document_sha256: str
     request_count: int
     retry_count: int
+    usage: UsageInfo | None = None
     status: str
     chunking_strategy: str
     errors: list[str] = Field(default_factory=list)

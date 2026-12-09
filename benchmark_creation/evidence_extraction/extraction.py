@@ -12,6 +12,7 @@ from evidence_extraction.models import (
     DocumentResult,
     ExtractionResponse,
     ProcessingInfo,
+    UsageInfo,
     ValidatedEvidenceCandidate,
 )
 from evidence_extraction.validation import (
@@ -49,8 +50,108 @@ def write_raw_response(path: Path, prompt: str, stdout: str, stderr: str, run):
         "stderr": stderr,
         "returncode": run.returncode,
         "timed_out": run.timed_out,
+        "usage": run.usage,
+        "usage_error": run.usage_error,
     }
     write_json(path, payload)
+
+
+def summarize_usage(payload: dict) -> UsageInfo:
+    model_metrics = payload.get("modelMetrics")
+    if not isinstance(model_metrics, dict):
+        model_metrics = {}
+
+    input_tokens = 0
+    output_tokens = 0
+    cache_read_tokens = 0
+    cache_write_tokens = 0
+    reasoning_tokens = 0
+    request_count = 0
+    for metrics in model_metrics.values():
+        if not isinstance(metrics, dict):
+            continue
+        requests = metrics.get("requests", {})
+        usage = metrics.get("usage", {})
+        if isinstance(requests, dict):
+            request_count += int(requests.get("count", 0))
+        if isinstance(usage, dict):
+            input_tokens += int(usage.get("inputTokens", 0))
+            output_tokens += int(usage.get("outputTokens", 0))
+            cache_read_tokens += int(usage.get("cacheReadTokens", 0))
+            cache_write_tokens += int(usage.get("cacheWriteTokens", 0))
+            reasoning_tokens += int(usage.get("reasoningTokens", 0))
+
+    if not model_metrics:
+        request_count = int(payload.get("totalUserRequests", 0))
+        token_details = payload.get("tokenDetails", {})
+        if isinstance(token_details, dict):
+            input_tokens = int(
+                token_details.get("input", {}).get("tokenCount", 0)
+                + token_details.get("cache_read", {}).get("tokenCount", 0)
+                + token_details.get("cache_write", {}).get("tokenCount", 0)
+            )
+            output_tokens = int(
+                token_details.get("output", {}).get("tokenCount", 0)
+            )
+
+    ai_credits_status = payload.get("aiCreditsStatus")
+    return UsageInfo(
+        request_count=request_count,
+        input_tokens=input_tokens,
+        output_tokens=output_tokens,
+        total_tokens=input_tokens + output_tokens,
+        cache_read_tokens=cache_read_tokens,
+        cache_write_tokens=cache_write_tokens,
+        reasoning_tokens=reasoning_tokens,
+        premium_request_cost=float(payload.get("totalPremiumRequestCost", 0)),
+        total_nano_aiu=int(payload.get("totalNanoAiu", 0)),
+        ai_credits=int(payload.get("totalNanoAiu", 0)) / 1_000_000_000,
+        api_duration_ms=int(payload.get("totalApiDurationMs", 0)),
+        ai_credits_status=(
+            ai_credits_status if isinstance(ai_credits_status, str) else None
+        ),
+    )
+
+
+def aggregate_usage(payloads: list[dict]) -> UsageInfo | None:
+    if not payloads:
+        return None
+    attempts = [summarize_usage(payload) for payload in payloads]
+    statuses = {
+        attempt.ai_credits_status
+        for attempt in attempts
+        if attempt.ai_credits_status is not None
+    }
+    if not statuses:
+        ai_credits_status = None
+    elif statuses == {"complete"}:
+        ai_credits_status = "complete"
+    else:
+        ai_credits_status = "partial"
+    return UsageInfo(
+        request_count=sum(attempt.request_count for attempt in attempts),
+        input_tokens=sum(attempt.input_tokens for attempt in attempts),
+        output_tokens=sum(attempt.output_tokens for attempt in attempts),
+        total_tokens=sum(attempt.total_tokens for attempt in attempts),
+        cache_read_tokens=sum(
+            attempt.cache_read_tokens for attempt in attempts
+        ),
+        cache_write_tokens=sum(
+            attempt.cache_write_tokens for attempt in attempts
+        ),
+        reasoning_tokens=sum(
+            attempt.reasoning_tokens for attempt in attempts
+        ),
+        premium_request_cost=sum(
+            attempt.premium_request_cost for attempt in attempts
+        ),
+        total_nano_aiu=sum(attempt.total_nano_aiu for attempt in attempts),
+        ai_credits=sum(attempt.ai_credits for attempt in attempts),
+        api_duration_ms=sum(
+            attempt.api_duration_ms for attempt in attempts
+        ),
+        ai_credits_status=ai_credits_status,
+    )
 
 
 def parse_response(stdout: str) -> ExtractionResponse:
@@ -87,11 +188,18 @@ def extract_document(
     request_count = 0
     errors = []
     warnings = []
+    usage_payloads = []
     response = None
 
     for attempt in range(retries + 1):
         request_count += 1
         run = cli.run(prompt, model, timeout_seconds)
+        if run.usage is not None:
+            usage_payloads.append(run.usage)
+        elif run.returncode == 0:
+            warnings.append(
+                f"Attempt {attempt + 1}: {run.usage_error or 'usage data unavailable'}"
+            )
         raw_path = raw_dir / f"{document['doc_id']}.attempt-{attempt + 1}.json"
         write_raw_response(raw_path, prompt, run.stdout, run.stderr, run)
         if run.timed_out:
@@ -137,6 +245,7 @@ def extract_document(
                 document_sha256=document_hash(document),
                 request_count=request_count,
                 retry_count=max(0, request_count - 1),
+                usage=aggregate_usage(usage_payloads),
                 status="failed",
                 chunking_strategy="whole_document",
                 errors=errors,
@@ -196,6 +305,7 @@ def extract_document(
             document_sha256=document_hash(document),
             request_count=request_count,
             retry_count=max(0, request_count - 1),
+            usage=aggregate_usage(usage_payloads),
             status=status,
             chunking_strategy="whole_document",
             errors=errors,

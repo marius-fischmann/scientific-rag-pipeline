@@ -132,6 +132,14 @@ invalid responses or failed/timeout requests. Outputs are written to:
 | raw prompts and CLI responses | `data/interim/evidence_extraction/raw/` |
 | processing log | `data/interim/evidence_extraction/logs/evidence_extraction.log` |
 
+Every raw attempt includes the Copilot CLI usage report. The per-document
+`processing.usage` object aggregates input, output, cache-read, cache-write, and
+reasoning tokens as well as AI credits, premium-request cost, request count, and
+API duration across retries. `input_tokens` already includes cache-read and
+cache-write tokens; those fields should not be added again when interpreting
+total token usage. Results created before usage tracking can be regenerated with
+`--force`.
+
 The GROBID corpus has no page coordinates, so the `page` field remains `null`.
 Automated checks verify exact quotes, paper IDs, paragraph IDs, and section
 matches. Atomically scoped claims and semantic uncertainty are heuristics and
