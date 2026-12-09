@@ -73,6 +73,35 @@ uv run python benchmark_creation/01_link_documents.py
 
 The outputs are `data/processed/benchmark_creation/document_links.jsonl` (direct citations) and `data/processed/benchmark_creation/bibliographic_coupling.jsonl` (pairs of papers that cite the same reference).
 
+## Evidence extraction prototype
+
+`benchmark_creation/02_extract_evidence.py` extracts evidence candidates from
+individual papers in the GROBID canonical corpus. The default run processes
+exactly three explicitly selected papers and does not generate queries or combine
+evidence across documents.
+
+The prototype requires the official GitHub Copilot CLI and a completed CLI
+login. It uses `claude-haiku-5.5` explicitly by default and can be invoked with:
+
+```bash
+uv run python benchmark_creation/02_extract_evidence.py
+```
+
+Use another model or explicit paper IDs if needed:
+
+```bash
+uv run python benchmark_creation/02_extract_evidence.py \
+  --model claude-haiku-5.5 \
+  --doc-ids <paper-id-1> <paper-id-2> <paper-id-3>
+```
+
+Each document result is written below
+`data/processed/evidence_extraction/documents/`. Validated candidates are also
+flattened into `data/processed/evidence_extraction/evidence_catalog.jsonl`.
+Raw CLI responses, prompts, errors, and logs remain under
+`data/interim/evidence_extraction/`. Existing outputs are used as cache entries
+unless `--force` is supplied.
+
 ## Optional retrieval
 
 The separate `rag_retrieval/` pipeline chunks the canonical GROBID corpus, builds
@@ -92,3 +121,42 @@ outputs, and practical considerations.
 
 Details, the flow diagram, and the data policy are in [docs/pipeline.md](docs/pipeline.md). Coding rules are in [AGENTS.md](AGENTS.md).
 
+
+Tatsächliches JSON-Schema
+Alle Dokumente haben konsistent diese Top-Level-Struktur:
+{
+  "doc_id": "...",
+  "metadata": {
+    "zotero_id": "...",
+    "title": "...",
+    "authors": [],
+    "year": 2024,
+    "doi": "...",
+    "venue": "...",
+    "type": "..."
+  },
+  "abstract": "...",
+  "abstract_source": "zotero",
+  "sections": [
+    {
+      "section_id": "s1",
+      "title": "Introduction",
+      "paragraphs": [],
+      "subsections": [
+        {
+          "paragraph_id": "p_ecad528d",
+          "type": "text",
+          "text": "...",
+          "citations": [
+            {
+              "text": "[1]",
+              "ref_id": "b0"
+            }
+          ]
+        }
+      ]
+    },
+    ...
+  ],
+  "references": []
+}

@@ -97,6 +97,50 @@ Corpus documents without a Zotero match are not in the canonical corpus and ther
 
 Bibliographic coupling is written to `data/processed/benchmark_creation/bibliographic_coupling.jsonl`, one row per unordered pair of corpus documents. Two documents are paired if they cite the same reference, identified by the same key as above (DOI, then normalized title). `shared_references` lists the reference titles and `shared_count` is their number. Coupling is independent of the direct links, so a pair can appear in one file, the other, or both. Because the reference lists are extracted automatically, a long list (for example 123 references for one paper) can include noise, so the shared references should be checked before they are used as benchmark evidence.
 
+## Evidence extraction prototype
+
+`benchmark_creation/02_extract_evidence.py` is a separate benchmark-creation
+step for Level-3 evidence candidates. It reads
+`data/processed/grobid/canonical_corpus.jsonl` and processes each paper
+independently.
+
+```text
+canonical_corpus.jsonl
+  -> select three explicit doc_ids
+  -> preserve section and paragraph references
+  -> GitHub Copilot CLI (non-interactive, explicit model)
+  -> Pydantic schema validation
+  -> exact quote, section, paragraph and paper validation
+  -> per-document JSON + aggregate evidence JSONL
+```
+
+The default command is limited to the three prototype documents:
+
+```bash
+uv run python benchmark_creation/02_extract_evidence.py
+```
+
+The extractor requires the official `copilot` command to be installed and
+authenticated. It sends the complete structured document through standard input,
+does not grant tool permissions, pins the selected model, and retries only
+invalid responses or failed/timeout requests. Outputs are written to:
+
+| Data | Path |
+|---|---|
+| per-document results | `data/processed/evidence_extraction/documents/<doc_id>.json` |
+| flattened evidence catalog | `data/processed/evidence_extraction/evidence_catalog.jsonl` |
+| raw prompts and CLI responses | `data/interim/evidence_extraction/raw/` |
+| processing log | `data/interim/evidence_extraction/logs/evidence_extraction.log` |
+
+The GROBID corpus has no page coordinates, so the `page` field remains `null`.
+Automated checks verify exact quotes, paper IDs, paragraph IDs, and section
+matches. Atomically scoped claims and semantic uncertainty are heuristics and
+warnings; extracted evidence remains a candidate for later human review rather
+than benchmark ground truth.
+
+The three-paper prototype does not use cross-document chunking, combine evidence,
+generate queries, or run the full 92-row corpus.
+
 ## Optional retrieval pipeline
 
 `rag_retrieval/` consumes the canonical GROBID corpus after corpus creation. It

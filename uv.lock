@@ -2401,6 +2401,7 @@ dependencies = [
     { name = "docling" },
     { name = "grobid-client-python" },
     { name = "lancedb" },
+    { name = "pydantic" },
     { name = "pyspellchecker" },
     { name = "sentence-transformers" },
 ]
@@ -2410,6 +2411,7 @@ requires-dist = [
     { name = "docling", specifier = ">=2.156.0" },
     { name = "grobid-client-python", specifier = ">=0.2.2" },
     { name = "lancedb", specifier = ">=0.42.1" },
+    { name = "pydantic", specifier = ">=2.14.4" },
     { name = "pyspellchecker", specifier = ">=0.9.1" },
     { name = "sentence-transformers", specifier = ">=6.3.0" },
 ]
