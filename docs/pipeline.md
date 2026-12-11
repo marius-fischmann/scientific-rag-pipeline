@@ -140,6 +140,15 @@ cache-write tokens; those fields should not be added again when interpreting
 total token usage. Results created before usage tracking can be regenerated with
 `--force`.
 
+The prompt is selected with `--prompt <file>` and `--prompt-version <name>`.
+The version name is stored with each result and is part of the cache key, so
+changing the prompt recomputes the affected documents without `--force`. The
+`evidence_extraction_v2.txt` prompt caps each paper at five central candidates
+ordered by importance.
+
+Evidence IDs are assigned by the code as `<doc_id>:e<NNN>`. If the model returns
+a different ID, the code replaces it and records a warning.
+
 The GROBID corpus has no page coordinates, so the `page` field remains `null`.
 Automated checks verify exact quotes, paper IDs, paragraph IDs, and section
 matches. Atomically scoped claims and semantic uncertainty are heuristics and

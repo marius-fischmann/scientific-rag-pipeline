@@ -171,6 +171,36 @@ class ExtractionTests(unittest.TestCase):
         self.assertEqual(len(catalog_rows), 1)
         self.assertTrue(result.evidence_candidates[0].validation.passed)
 
+    def test_model_invented_evidence_id_is_replaced(self):
+        cli = FakeCli([
+            CopilotRun(
+                stdout=json.dumps({
+                    "evidence_candidates": [
+                        candidate(evidence_id="other-doc:e001").model_dump(mode="json")
+                    ]
+                }),
+                stderr="",
+                returncode=0,
+                usage=USAGE,
+            ),
+        ])
+        with tempfile.TemporaryDirectory() as directory:
+            result, catalog_rows = extract_document(
+                document=PAPER,
+                cli=cli,
+                cli_version="test-version",
+                model="test-model",
+                prompt_version="test-prompt",
+                prompt_template="{{DOCUMENT_JSON}}",
+                timeout_seconds=30,
+                retries=0,
+                raw_dir=Path(directory),
+            )
+
+        self.assertEqual(result.evidence_candidates[0].evidence.evidence_id, "paper-1:e001")
+        self.assertEqual(catalog_rows[0]["evidence_id"], "paper-1:e001")
+        self.assertTrue(any("other-doc:e001" in warning for warning in result.processing.warnings))
+
     def test_usage_is_aggregated_across_attempts(self):
         first = {
             "totalPremiumRequestCost": 1,

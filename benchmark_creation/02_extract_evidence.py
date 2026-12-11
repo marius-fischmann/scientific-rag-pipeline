@@ -31,7 +31,7 @@ DEFAULT_DOCUMENT_IDS = [
 DEFAULT_MODEL = "claude-haiku-5.5"
 DEFAULT_TIMEOUT_SECONDS = 300
 DEFAULT_RETRIES = 1
-PROMPT_VERSION = "evidence-extraction-v1"
+DEFAULT_PROMPT_VERSION = "evidence-extraction-v1"
 
 
 def parse_args():
@@ -45,6 +45,8 @@ def parse_args():
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SECONDS)
     parser.add_argument("--retries", type=int, default=DEFAULT_RETRIES)
+    parser.add_argument("--prompt", type=Path, default=PROMPT_PATH)
+    parser.add_argument("--prompt-version", default=DEFAULT_PROMPT_VERSION)
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--copilot-command", default="copilot")
     return parser.parse_args()
@@ -80,7 +82,7 @@ def main():
         raise FileNotFoundError(f"Corpus not found: {args.corpus}")
 
     documents = select_documents(read_corpus(args.corpus), args.doc_ids)
-    prompt_template = read_prompt(PROMPT_PATH)
+    prompt_template = read_prompt(args.prompt)
     cli = CopilotCli(args.copilot_command)
     try:
         cli_version = prepare_cli(cli)
@@ -102,7 +104,7 @@ def main():
                 == document_hash(document)
                 and cached.get("processing", {}).get("model") == args.model
                 and cached.get("processing", {}).get("prompt_version")
-                == PROMPT_VERSION
+                == args.prompt_version
                 and cached.get("processing", {}).get("status") != "failed"
             )
         if cache_is_usable and cached is not None:
@@ -130,7 +132,7 @@ def main():
             cli=cli,
             cli_version=cli_version,
             model=args.model,
-            prompt_version=PROMPT_VERSION,
+            prompt_version=args.prompt_version,
             prompt_template=prompt_template,
             timeout_seconds=args.timeout,
             retries=args.retries,

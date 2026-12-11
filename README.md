@@ -106,6 +106,16 @@ outputs are used as cache entries unless `--force` is supplied. Re-run with
 `--force` to add usage metrics to results created before usage tracking was
 introduced.
 
+Use `--prompt` and `--prompt-version` to try another prompt, for example the
+capped v2 prompt:
+
+```bash
+uv run python benchmark_creation/02_extract_evidence.py \
+  --prompt benchmark_creation/evidence_extraction/prompts/evidence_extraction_v2.txt \
+  --prompt-version evidence-extraction-v2 \
+  --doc-ids <paper-id-1> <paper-id-2>
+```
+
 ## Optional retrieval
 
 The separate `rag_retrieval/` pipeline chunks the canonical GROBID corpus, builds

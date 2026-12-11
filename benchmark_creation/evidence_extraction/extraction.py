@@ -9,6 +9,7 @@ from pydantic import ValidationError
 from evidence_extraction.copilot_cli import CopilotCli, CopilotCliError
 from evidence_extraction.corpus import build_prompt_document, document_hash
 from evidence_extraction.models import (
+    EvidenceCandidate,
     DocumentResult,
     ExtractionResponse,
     ProcessingInfo,
@@ -167,6 +168,22 @@ def parse_response(stdout: str) -> ExtractionResponse:
     return ExtractionResponse.model_validate(payload)
 
 
+def assign_evidence_id(
+    doc_id: str,
+    index: int,
+    candidate: EvidenceCandidate,
+    warnings: list[str],
+) -> EvidenceCandidate:
+    # The model sometimes invents a different paper prefix, so IDs are set in code.
+    expected = f"{doc_id}:e{index:03d}"
+    if candidate.evidence_id == expected:
+        return candidate
+    warnings.append(
+        f"Evidence ID {candidate.evidence_id} was replaced with {expected}."
+    )
+    return candidate.model_copy(update={"evidence_id": expected})
+
+
 def extract_document(
     document: dict,
     cli: CopilotCli,
@@ -255,6 +272,10 @@ def extract_document(
         )
         return result, catalog_rows
 
+    response.evidence_candidates = [
+        assign_evidence_id(document["doc_id"], index, candidate, warnings)
+        for index, candidate in enumerate(response.evidence_candidates, start=1)
+    ]
     validations = [
         validate_candidate(document, candidate)
         for candidate in response.evidence_candidates
