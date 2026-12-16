@@ -190,6 +190,21 @@ uv run python benchmark_creation/03_compose_queries.py --model claude-sonnet-5.5
   --prompt-version query-composition-v2 --output data/interim/benchmark_creation/composed_queries_v2_sonnet55.jsonl
 ```
 
+## Single-source test prototype
+
+`benchmark_creation/04_single_source_test.py` runs the query through `shared/retrieval.py`
+(top 10 chunks, full index). A paper covers a sub-need when one of its retrieved chunks
+contains the claim's `paragraph_id` or its verbatim `supporting_quote`. The verdicts are:
+
+- `pass`: both sub-needs are covered, and no single paper covers both.
+- `discard_single_source`: one paper covers both sub-needs.
+- `missing_aspect`: a sub-need is not in the top-k chunks. This is a retrieval-difficulty
+  signal, not a failed query.
+
+```bash
+uv run python benchmark_creation/04_single_source_test.py
+```
+
 ## Optional retrieval pipeline
 
 `rag_retrieval/` consumes the canonical GROBID corpus after corpus creation. It

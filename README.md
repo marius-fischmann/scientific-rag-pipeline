@@ -126,8 +126,15 @@ the two claims go to the Copilot CLI. The output is
 `--model`, `--prompt-version` and `--output` select other runs). The queries have not
 been checked by the single-source test yet.
 
+## Single-source test prototype
+
+`benchmark_creation/04_single_source_test.py` checks each composed query against the
+chunk index (top 10). A query is `discard_single_source` if one paper covers both
+sub-needs, `missing_aspect` if a sub-need is not retrieved, and `pass` otherwise.
+Results go to `data/interim/benchmark_creation/single_source_test.jsonl`.
+
 ```bash
-uv run python benchmark_creation/03_compose_queries.py
+uv run python benchmark_creation/04_single_source_test.py
 ```
 
 ## Optional retrieval
