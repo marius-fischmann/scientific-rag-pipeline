@@ -12,7 +12,7 @@ sys.path.insert(
     str(Path(__file__).resolve().parents[1] / "benchmark_creation"),
 )
 
-from evidence_extraction.corpus import CorpusError, select_documents  # pyright: ignore[reportMissingImports]
+from evidence_extraction.corpus import CorpusError, count_entity_documents, select_documents  # pyright: ignore[reportMissingImports]
 from evidence_extraction.copilot_cli import CopilotRun  # pyright: ignore[reportMissingImports]
 from evidence_extraction.extraction import (  # pyright: ignore[reportMissingImports]
     aggregate_usage,
@@ -300,6 +300,15 @@ class ValidationTests(unittest.TestCase):
         )
         validation = validate_candidate(PAPER, abstract_candidate)
         self.assertTrue(validation.passed)
+
+
+class CountEntityDocumentsTest(unittest.TestCase):
+    def test_counts_whole_words_case_insensitively(self):
+        counts = count_entity_documents(
+            ["RDP", "quality trade-offs"],
+            ["RDP is used here.", "A xrdpy and RDPs.", "Quality Trade-offs."],
+        )
+        self.assertEqual(counts, {"RDP": 1, "quality trade-offs": 1})
 
 
 if __name__ == "__main__":

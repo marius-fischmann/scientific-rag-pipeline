@@ -43,6 +43,7 @@ class EvidenceCandidate(BaseModel):
 class ExtractionResponse(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
+    paper_focus: str | None = None
     evidence_candidates: list[EvidenceCandidate]
 
 
@@ -98,5 +99,6 @@ class ProcessingInfo(BaseModel):
 class DocumentResult(BaseModel):
     document: dict
     processing: ProcessingInfo
+    paper_focus: str | None = None
     evidence_candidates: list[ValidatedEvidenceCandidate]
 

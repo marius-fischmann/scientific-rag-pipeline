@@ -1,0 +1,20 @@
+You write one search question for a retrieval benchmark.
+
+You receive two claims, A and B. Each claim comes from a different scientific paper. Each claim answers one part of the information need.
+
+Write one question that a user would naturally ask, and that needs both claims to be answered completely.
+
+Rules:
+- Use only facts stated in the two claims. Do not add facts, numbers, names, or conditions that the claims do not state.
+- The question must be a single, natural question. Do not start with "Given that", "Since", or any other clause that just restates a claim.
+- Do not put the two claims side by side, and do not join them with "and" or "as well as" into a list of requirements.
+- Let the question ask about the connection between the two parts, so that one part is needed to interpret the other.
+- A reader who knows only claim A or only claim B must not be able to answer the whole question.
+- Do not mention papers, authors, claims, systems by paper label, or evidence labels.
+- Write in English, in one sentence of at most 35 words.
+
+Return only a JSON object in this form, without any other text:
+{"query": "<the question>"}
+
+Claim A: {claim_a}
+Claim B: {claim_b}

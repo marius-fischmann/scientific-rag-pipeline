@@ -294,6 +294,7 @@ def extract_document(
         catalog_rows.append({
             **candidate.model_dump(mode="json"),
             "validation": validation.model_dump(mode="json"),
+            "paper_focus": response.paper_focus,
             "document_hash": document_hash(document),
             "model": model,
             "prompt_version": prompt_version,
@@ -332,6 +333,7 @@ def extract_document(
             errors=errors,
             warnings=warnings,
         ),
+        paper_focus=response.paper_focus,
         evidence_candidates=validated_candidates,
     )
     return result, catalog_rows

@@ -1,7 +1,8 @@
 import hashlib
 import json
+import re
 from pathlib import Path
-from typing import Iterator
+from typing import Iterable, Iterator
 
 
 class CorpusError(ValueError):
@@ -97,4 +98,26 @@ def build_prompt_document(document: dict) -> dict:
             for section, paragraphs in sections.items()
         ],
     }
+
+
+def document_full_text(document: dict) -> str:
+    return " ".join(
+        paragraph["text"] or ""
+        for paragraph in iter_source_paragraphs(document)
+    )
+
+
+def count_entity_documents(
+    entities: Iterable[str],
+    corpus_texts: list[str],
+) -> dict[str, int]:
+    # Word boundaries stop short anchors such as "RDP" from matching inside other words.
+    counts = {}
+    for entity in set(entities):
+        pattern = re.compile(
+            r"(?<!\w)" + re.escape(entity) + r"(?!\w)",
+            re.IGNORECASE,
+        )
+        counts[entity] = sum(1 for text in corpus_texts if pattern.search(text))
+    return counts
 

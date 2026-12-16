@@ -10,6 +10,7 @@ corpus_creation_pipeline/
   grobid/                GROBID variant: numbered scripts, shared helpers
 benchmark_creation/      Later benchmark step: links between corpus documents (separate from the corpus pipeline)
 rag_retrieval/           Optional local CPU retrieval over the canonical corpus
+shared/                  Code used by more than one use case (vector search in retrieval.py)
 docker/compose.yaml      GROBID server (needed for the grobid variant only)
 docs/pipeline.md         pipeline diagram, steps, and run commands
 data/                    raw input, intermediate and final results (git-ignored, except the small files listed in docs/pipeline.md)
@@ -114,6 +115,18 @@ uv run python benchmark_creation/02_extract_evidence.py \
   --prompt benchmark_creation/evidence_extraction/prompts/evidence_extraction_v2.txt \
   --prompt-version evidence-extraction-v2 \
   --doc-ids <paper-id-1> <paper-id-2>
+```
+
+## Query composition prototype
+
+`benchmark_creation/03_compose_queries.py` turns the pilot bridge pairs in
+`data/interim/benchmark_creation/bridge_candidates.tsv` into one query each. Only
+the two claims go to the Copilot CLI. The output is
+`data/interim/benchmark_creation/composed_queries.jsonl`, which has not been
+checked by the single-source test yet.
+
+```bash
+uv run python benchmark_creation/03_compose_queries.py
 ```
 
 ## Optional retrieval

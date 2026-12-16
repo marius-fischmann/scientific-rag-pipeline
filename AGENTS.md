@@ -4,7 +4,7 @@ Rules for changes in this repository. The goal is a uniform codebase with clear 
 
 ## Scope
 
-This repository builds the canonical corpus for a RAG benchmark: PDF → Docling or GROBID → parsing → Zotero merge → `canonical_corpus.jsonl`. Chunking, retrieval, and evaluation do not belong here.
+This repository builds the canonical corpus for a RAG benchmark: PDF → Docling or GROBID → parsing → Zotero merge → `canonical_corpus.jsonl`. It also contains the steps that build and check the benchmark itself: evidence extraction, multi-document query creation, and the retrieval used for the single-source test. Keep these steps grouped by use case in separate folders (`corpus_creation_pipeline/`, `benchmark_creation/`, `rag_retrieval/`), so each folder has one purpose. Code for one use case must not import from another. The exception is `shared/`, which holds only code that several use cases need (currently the vector search in `shared/retrieval.py`). It must not depend on any use-case folder.
 
 ## Execution
 

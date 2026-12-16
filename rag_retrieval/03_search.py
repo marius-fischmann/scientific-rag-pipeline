@@ -1,16 +1,16 @@
 import argparse
 import json
+import sys
 from pathlib import Path
 
-import lancedb
-from sentence_transformers import SentenceTransformer
+REPO_ROOT = Path(__file__).resolve().parents[1]
+# The script runs from its own folder, so the repo root must be added for the shared package.
+sys.path.insert(0, str(REPO_ROOT))
 
 from rag_common import MAX_CHUNK_WORDS
+from shared.retrieval import MODEL_NAME, search
 
 
-VECTOR_DB_PATH = Path("data/processed/rag_retrieval/vector_db")
-TABLE_NAME = "paper_chunks"
-MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 DEFAULT_TOP_K = 5
 OUTPUT_PATH = Path("data/interim/rag_retrieval/last_retrieval.json")
 
@@ -33,31 +33,6 @@ def parse_args():
         help=f"Path for the retrieved chunks (default: {OUTPUT_PATH})",
     )
     return parser.parse_args()
-
-
-def search(query, top_k):
-    if top_k < 1:
-        raise ValueError("--top-k must be at least 1")
-    if not VECTOR_DB_PATH.exists():
-        raise FileNotFoundError(
-            f"Vector database not found: {VECTOR_DB_PATH}. "
-            "Run 02_build_index.py first."
-        )
-
-    model = SentenceTransformer(MODEL_NAME, device="cpu")
-    query_vector = model.encode(
-        query,
-        normalize_embeddings=True,
-        convert_to_numpy=True,
-    )
-    database = lancedb.connect(str(VECTOR_DB_PATH))
-    table = database.open_table(TABLE_NAME)
-    return (
-        table.search(query_vector.tolist(), vector_column_name="vector")
-        .metric("cosine")
-        .limit(top_k)
-        .to_list()
-    )
 
 
 def print_results(results):

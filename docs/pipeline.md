@@ -129,8 +129,15 @@ invalid responses or failed/timeout requests. Outputs are written to:
 |---|---|
 | per-document results | `data/processed/evidence_extraction/documents/<doc_id>.json` |
 | flattened evidence catalog | `data/processed/evidence_extraction/evidence_catalog.jsonl` |
-| raw prompts and CLI responses | `data/interim/evidence_extraction/raw/` |
+| per-paper summary (status, focus, counts, AI credits, errors) | `data/processed/evidence_extraction/paper_summary.jsonl` |
+| raw prompts and CLI responses | `data/interim/evidence_extraction/raw/<prompt-version>/` |
 | processing log | `data/interim/evidence_extraction/logs/evidence_extraction.log` |
+
+Every catalog row carries `entity_corpus_doc_counts`: for each entity string,
+the number of corpus papers in which it occurs as a whole, case-insensitive
+phrase. A count of `0` means the entity is not a verbatim phrase anywhere in the
+corpus (often a paraphrase), so it cannot anchor a query. Counts of `1` or `2`
+are the useful range for multi-document queries.
 
 Every raw attempt includes the Copilot CLI usage report. The per-document
 `processing.usage` object aggregates input, output, cache-read, cache-write, and
@@ -144,7 +151,14 @@ The prompt is selected with `--prompt <file>` and `--prompt-version <name>`.
 The version name is stored with each result and is part of the cache key, so
 changing the prompt recomputes the affected documents without `--force`. The
 `evidence_extraction_v2.txt` prompt caps each paper at five central candidates
-ordered by importance.
+ordered by importance. `evidence_extraction_v3.txt` allows up to eight candidates
+and requires each claim to name a paper-specific anchor (system, dataset, study
+population, number, or table), so the same information is less likely to match
+other papers. `evidence_extraction_v4.txt` first derives the paper's specialisation
+from the title and abstract and returns it as the top-level `paper_focus` field.
+Claims are then limited to that focus, and anchors must use the paper's own terms.
+`paper_focus` is stored on each document result and repeated in every catalog row
+of that paper.
 
 Evidence IDs are assigned by the code as `<doc_id>:e<NNN>`. If the model returns
 a different ID, the code replaces it and records a warning.
@@ -158,6 +172,20 @@ than benchmark ground truth.
 The three-paper prototype does not use cross-document chunking, combine evidence,
 generate queries, or run the full 92-row corpus.
 
+## Query composition prototype
+
+`benchmark_creation/03_compose_queries.py` composes one multi-document query per
+bridge pair. It reads the bridges with `manual_status` `pilot` from
+`data/interim/benchmark_creation/bridge_candidates.tsv`, looks up the two claims
+in the v4 evidence catalog, and sends only these two claims to the Copilot CLI
+with `benchmark_creation/query_composition/prompts/query_composition_v1.txt`.
+Results are written to `data/interim/benchmark_creation/composed_queries.jsonl`.
+The queries are not yet checked against the retrieval index or reviewed by hand.
+
+```bash
+uv run python benchmark_creation/03_compose_queries.py
+```
+
 ## Optional retrieval pipeline
 
 `rag_retrieval/` consumes the canonical GROBID corpus after corpus creation. It
@@ -169,8 +197,12 @@ flowchart LR
     chunk --> chunks["retrieval_chunks.jsonl"]
     chunks --> embed["02_build_index.py"]
     embed --> db["LanceDB vector index"]
-    query["03_search.py + query"] --> db
+    query["03_search.py + query"] --> search["shared/retrieval.py search()"]
+    search --> db
 ```
+
+The vector search itself lives in `shared/retrieval.py`, because the benchmark
+creation step also needs it. `03_search.py` only adds the command line interface.
 
 Run the index build and a search from the repository root:
 

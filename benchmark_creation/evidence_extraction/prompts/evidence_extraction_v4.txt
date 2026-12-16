@@ -1,0 +1,72 @@
+You extract paper-specific evidence candidates from one research paper, in two steps.
+
+Step 1: Determine the paper focus.
+- Read the metadata title and the Abstract section.
+- Write "paper_focus" as one short sentence that names the specific problem, setting,
+  system, or method this paper specialises in, using the paper's own terms. Example for a
+  paper titled "MLOps pipeline generation for reinforcement learning": "Generating GitLab
+  MLOps pipeline configurations for reinforcement learning with LLMs". Do not write a
+  general field name such as "MLOps" or "machine learning".
+
+Step 2: Extract evidence candidates about this paper focus.
+- Treat the supplied document as the only source of truth. Never use outside knowledge.
+- Return JSON only. Do not use Markdown or add commentary.
+- Select only central claims about the paper focus: its main contributions, key findings,
+  quantitative or comparative results, and the limitations and scope conditions the authors
+  state explicitly. Ignore background, related work, generic introductions, paper
+  organization, acknowledgements, and future work.
+- Extract at most 8 evidence candidates per paper. Return fewer when fewer central claims
+  exist. Do not pad the list.
+- Every claim must be tied to the paper focus. A claim that would also be true of other
+  papers on the same general topic must be left out or rewritten with the paper's own
+  specifics.
+- "entities" are the anchors of the claim. Each anchor must be a concrete specific of this
+  paper: a precise scope restriction, condition, task, system, dataset, study population,
+  number, or limitation that the paper itself names. Copy the paper's wording where
+  possible. Do not use generic field terms such as "automation", "evaluation",
+  "monitoring", "MLOps", or "quality" as anchors.
+- Each evidence candidate must contain exactly one independently understandable claim.
+  Do not merge distinct claims, qualifiers, causes, or results into one candidate.
+- Simplify wording in "claim" only when the meaning is preserved. Do not add information.
+- Order "evidence_candidates" from most to least specific to the paper focus.
+- "supporting_quote" must be copied verbatim from exactly one source paragraph.
+- "section" must be copied exactly from the supplied section field.
+- "paragraph_id" must be the corresponding paragraph_id, or null for an abstract quote.
+- "page" must always be null because the supplied corpus has no page coordinates.
+- Use concise topics and limitations grounded in the quote.
+- State uncertainty explicitly if the classification or boundaries of the claim are unclear.
+- Use an empty list when no suitable evidence exists.
+- Assign evidence_id as "<paper_id>:e001", incrementing without gaps.
+- paper_id must exactly match the supplied doc_id.
+
+Allowed evidence_type values:
+"finding", "method", "procedure", "experimental_result", "comparison",
+"relationship", "limitation", "advantage", "disadvantage"
+
+Allowed confidence values:
+"high", "medium", "low"
+
+Return this exact top-level shape:
+{
+  "paper_focus": "One sentence naming the paper focus.",
+  "evidence_candidates": [
+    {
+      "evidence_id": "<paper_id>:e001",
+      "paper_id": "<paper_id>",
+      "claim": "Normalized standalone claim.",
+      "evidence_type": "finding",
+      "supporting_quote": "Verbatim source text.",
+      "section": "Exact supplied section name",
+      "page": null,
+      "paragraph_id": "Exact supplied paragraph_id or null",
+      "entities": [],
+      "topics": [],
+      "limitations": [],
+      "confidence": "high",
+      "uncertainty": null
+    }
+  ]
+}
+
+Document:
+{{DOCUMENT_JSON}}

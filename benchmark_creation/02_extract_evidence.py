@@ -5,6 +5,8 @@ from pathlib import Path
 
 from evidence_extraction.copilot_cli import CopilotCli, CopilotCliError
 from evidence_extraction.corpus import (
+    count_entity_documents,
+    document_full_text,
     document_hash,
     read_corpus,
     select_documents,
@@ -23,6 +25,7 @@ OUTPUT_DIR = Path("data/processed/evidence_extraction/documents")
 CATALOG_PATH = Path("data/processed/evidence_extraction/evidence_catalog.jsonl")
 RAW_DIR = Path("data/interim/evidence_extraction/raw")
 LOG_PATH = Path("data/interim/evidence_extraction/logs/evidence_extraction.log")
+SUMMARY_FILE_NAME = "paper_summary.jsonl"
 DEFAULT_DOCUMENT_IDS = [
     "4c7b9add-9a20-5363-8c76-a1adb425f60c",
     # "a1a0bf6e-1441-5752-8f26-6b328fbf2b7a",
@@ -64,11 +67,42 @@ def configure_logging():
     )
 
 
-def write_catalog(path: Path, rows: list[dict]):
+def write_jsonl(path: Path, rows: list[dict]):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8") as handle:
         for row in rows:
             handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+def add_corpus_entity_counts(rows: list[dict], corpus_texts: list[str]):
+    for row in rows:
+        row["entity_corpus_doc_counts"] = count_entity_documents(
+            row.get("entities", []),
+            corpus_texts,
+        )
+
+
+def build_summary_row(
+    doc_id: str,
+    title: str | None,
+    status: str,
+    paper_focus: str | None,
+    candidates: list[dict],
+    ai_credits: float | None,
+    errors: list[str],
+) -> dict:
+    return {
+        "doc_id": doc_id,
+        "title": title,
+        "status": status,
+        "paper_focus": paper_focus,
+        "candidate_count": len(candidates),
+        "validation_error_count": sum(
+            not item["validation"]["passed"] for item in candidates
+        ),
+        "ai_credits": ai_credits,
+        "errors": errors,
+    }
 
 
 def main():
@@ -81,7 +115,9 @@ def main():
     if not args.corpus.exists():
         raise FileNotFoundError(f"Corpus not found: {args.corpus}")
 
-    documents = select_documents(read_corpus(args.corpus), args.doc_ids)
+    all_documents = read_corpus(args.corpus)
+    documents = select_documents(all_documents, args.doc_ids)
+    corpus_texts = [document_full_text(document) for document in all_documents]
     prompt_template = read_prompt(args.prompt)
     cli = CopilotCli(args.copilot_command)
     try:
@@ -91,6 +127,7 @@ def main():
         raise SystemExit(2) from error
 
     catalog_rows = []
+    summary_rows = []
     completed = 0
     failed = 0
     for document in documents:
@@ -109,14 +146,26 @@ def main():
             )
         if cache_is_usable and cached is not None:
             logging.info("Skipping cached result: %s", output_path)
+            processing = cached["processing"]
+            usage = processing.get("usage") or {}
             for item in cached.get("evidence_candidates", []):
                 catalog_rows.append({
                     **item["evidence"],
                     "validation": item["validation"],
+                    "paper_focus": cached.get("paper_focus"),
                     "document_hash": cached["document"]["document_hash"],
-                    "model": cached["processing"]["model"],
-                    "prompt_version": cached["processing"]["prompt_version"],
+                    "model": processing["model"],
+                    "prompt_version": processing["prompt_version"],
                 })
+            summary_rows.append(build_summary_row(
+                doc_id=document["doc_id"],
+                title=document["metadata"].get("title"),
+                status=processing["status"],
+                paper_focus=cached.get("paper_focus"),
+                candidates=cached.get("evidence_candidates", []),
+                ai_credits=usage.get("ai_credits"),
+                errors=processing.get("errors", []),
+            ))
             completed += 1
             continue
         if output_path.exists() and not args.force:
@@ -136,16 +185,33 @@ def main():
             prompt_template=prompt_template,
             timeout_seconds=args.timeout,
             retries=args.retries,
-            raw_dir=RAW_DIR,
+            raw_dir=RAW_DIR / args.prompt_version,
         )
         write_json(output_path, result.model_dump(mode="json"))
         catalog_rows.extend(rows)
+        usage = result.processing.usage
+        summary_rows.append(build_summary_row(
+            doc_id=document["doc_id"],
+            title=document["metadata"].get("title"),
+            status=result.processing.status,
+            paper_focus=result.paper_focus,
+            candidates=[
+                {
+                    "validation": candidate.validation.model_dump(mode="json"),
+                }
+                for candidate in result.evidence_candidates
+            ],
+            ai_credits=usage.ai_credits if usage else None,
+            errors=result.processing.errors,
+        ))
         if result.processing.status == "failed":
             failed += 1
         else:
             completed += 1
 
-    write_catalog(args.catalog, catalog_rows)
+    add_corpus_entity_counts(catalog_rows, corpus_texts)
+    write_jsonl(args.catalog, catalog_rows)
+    write_jsonl(args.catalog.parent / SUMMARY_FILE_NAME, summary_rows)
     logging.info(
         "Wrote %s candidates for %s completed and %s failed documents to %s",
         len(catalog_rows),
