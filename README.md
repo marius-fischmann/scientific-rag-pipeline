@@ -121,8 +121,11 @@ uv run python benchmark_pipeline/02_extract_evidence.py \
 ## Query composition prototype
 
 `benchmark_pipeline/03_compose_queries.py` turns the pilot bridge pairs in
-`data/raw/manual/bridge_candidates.tsv` into one query each. Only
-the two claims go to the Copilot CLI. The output is
+`data/raw/manual/bridge_candidates.tsv` into one query each. Before the LLM is called,
+the bridge must share an entity from its claims that occurs in both full papers
+(`rejected_no_shared_anchor` otherwise). Only the two claims go to the Copilot CLI for
+composition, and a second call checks whether the query can be answered from them
+(`not_answerable` otherwise). The output is
 `data/processed/benchmark_pipeline/composed_queries.jsonl` by default (prompt v2,
 `--model`, `--prompt-version` and `--output` select other runs). The queries have not
 been checked by the single-source test yet.

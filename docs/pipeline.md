@@ -177,12 +177,24 @@ generate queries, or run the full 92-row corpus.
 `benchmark_pipeline/03_compose_queries.py` composes one multi-document query per
 bridge pair. It reads the bridges with `manual_status` `pilot` from
 `data/raw/manual/bridge_candidates.tsv`, looks up the two claims
-in the v4 evidence catalog, and sends only these two claims to the Copilot CLI
-with `benchmark_pipeline/query_composition/prompts/query_composition_v2.txt`
-(default model `claude-haiku-5.5`). Results are written to
-`data/processed/benchmark_pipeline/composed_queries.jsonl` unless `--output` is set.
-Use `--prompt-version` and `--output` to keep runs with different prompts or models
-apart. The queries are not yet checked against the retrieval index or reviewed by hand.
+in the v4 evidence catalog and checks two things before a query is accepted:
+
+1. **Shared anchor (no LLM call):** at least one entity named by either claim must
+   occur verbatim (case-insensitive, whole words) in the full text of both papers in
+   `data/processed/corpus_pipeline/grobid/canonical_corpus.jsonl`. Otherwise the bridge
+   gets `status` `rejected_no_shared_anchor` and is not composed.
+2. **Answerability (LLM call):** the query is composed from the two claims with
+   `benchmark_pipeline/query_composition/prompts/query_composition_v2.txt`
+   (default model `claude-haiku-5.5`). A second call with
+   `benchmark_pipeline/query_composition/prompts/answerability_check_v1.txt` asks whether
+   the query can be answered from the two claims alone. A "no" gives `status`
+   `not_answerable`, with the reason in `answerability_explanation`. Only `composed`
+   rows go on to the single-source test.
+
+Results are written to `data/processed/benchmark_pipeline/composed_queries.jsonl`
+unless `--output` is set. Use `--prompt-version` and `--output` to keep runs with different
+prompts or models apart. The queries are not yet checked against the retrieval index or
+reviewed by hand.
 
 ```bash
 uv run python benchmark_pipeline/03_compose_queries.py

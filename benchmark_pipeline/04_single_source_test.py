@@ -77,7 +77,7 @@ def run_test(rows, catalog, top_k):
     results = []
     for row in rows:
         if row["status"] != "composed":
-            results.append({**row, "verdict": "skipped_failed_composition"})
+            results.append({**row, "verdict": f"skipped_{row['status']}"})
             continue
         chunks = search(row["query"], top_k)
         judgement = judge_query(

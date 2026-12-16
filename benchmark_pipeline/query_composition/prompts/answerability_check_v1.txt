@@ -1,0 +1,15 @@
+You check whether a search question can be answered with two claims alone.
+
+You receive one question and two claims, A and B. Each claim comes from a different scientific paper.
+
+Decide whether the question can be answered completely using only the information stated in claims A and B. Do not use outside knowledge.
+
+- If it cannot, set "answerable" to false. In "explanation", state in one or two sentences why the two claims and the question do not work together, for example which part of the question the claims do not support, or why the claims do not fit together.
+- If it can, set "answerable" to true. In "explanation", state in one or two sentences which information in the claims answers the question, and give the answer.
+
+Return only a JSON object in this form, without any other text:
+{"answerable": true or false, "explanation": "<one or two sentences>"}
+
+Question: {query}
+Claim A: {claim_a}
+Claim B: {claim_b}
