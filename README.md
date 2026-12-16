@@ -122,8 +122,9 @@ uv run python benchmark_creation/02_extract_evidence.py \
 `benchmark_creation/03_compose_queries.py` turns the pilot bridge pairs in
 `data/interim/benchmark_creation/bridge_candidates.tsv` into one query each. Only
 the two claims go to the Copilot CLI. The output is
-`data/interim/benchmark_creation/composed_queries.jsonl`, which has not been
-checked by the single-source test yet.
+`data/interim/benchmark_creation/composed_queries.jsonl` by default (prompt v2,
+`--model`, `--prompt-version` and `--output` select other runs). The queries have not
+been checked by the single-source test yet.
 
 ```bash
 uv run python benchmark_creation/03_compose_queries.py

@@ -178,12 +178,16 @@ generate queries, or run the full 92-row corpus.
 bridge pair. It reads the bridges with `manual_status` `pilot` from
 `data/interim/benchmark_creation/bridge_candidates.tsv`, looks up the two claims
 in the v4 evidence catalog, and sends only these two claims to the Copilot CLI
-with `benchmark_creation/query_composition/prompts/query_composition_v1.txt`.
-Results are written to `data/interim/benchmark_creation/composed_queries.jsonl`.
-The queries are not yet checked against the retrieval index or reviewed by hand.
+with `benchmark_creation/query_composition/prompts/query_composition_v2.txt`
+(default model `claude-haiku-5.5`). Results are written to
+`data/interim/benchmark_creation/composed_queries.jsonl` unless `--output` is set.
+Use `--prompt-version` and `--output` to keep runs with different prompts or models
+apart. The queries are not yet checked against the retrieval index or reviewed by hand.
 
 ```bash
 uv run python benchmark_creation/03_compose_queries.py
+uv run python benchmark_creation/03_compose_queries.py --model claude-sonnet-5.5 \
+  --prompt-version query-composition-v2 --output data/interim/benchmark_creation/composed_queries_v2_sonnet55.jsonl
 ```
 
 ## Optional retrieval pipeline
