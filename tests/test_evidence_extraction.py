@@ -9,11 +9,12 @@ from pydantic import ValidationError
 
 sys.path.insert(
     0,
-    str(Path(__file__).resolve().parents[1] / "benchmark_creation"),
+    str(Path(__file__).resolve().parents[1] / "benchmark_pipeline"),
 )
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from evidence_extraction.corpus import CorpusError, count_entity_documents, select_documents  # pyright: ignore[reportMissingImports]
-from evidence_extraction.copilot_cli import CopilotRun  # pyright: ignore[reportMissingImports]
+from shared.copilot_cli import CopilotRun  # pyright: ignore[reportMissingImports]
 from evidence_extraction.extraction import (  # pyright: ignore[reportMissingImports]
     aggregate_usage,
     extract_document,

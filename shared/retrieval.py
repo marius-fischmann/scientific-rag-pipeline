@@ -4,7 +4,7 @@ import lancedb
 from sentence_transformers import SentenceTransformer
 
 
-VECTOR_DB_PATH = Path("data/processed/rag_retrieval/vector_db")
+VECTOR_DB_PATH = Path("data/processed/retrieval_pipeline/vector_db")
 TABLE_NAME = "paper_chunks"
 MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 

@@ -1,0 +1,17 @@
+id	bridge_topic	evidence_a	evidence_b	first_impression	manual_status
+B01	containerization on edge devices	4acdd6d1-b05d-5c07-aa7e-c364a3b3297c:e001	ed6ba9e0-1eb5-5c8c-a68f-b96a48bab4af:e001	resources vs. throughput, complementary	pilot
+B02	dataset versioning	a1a0bf6e-1441-5752-8f26-6b328fbf2b7a:e005	d944295b-bf87-57a3-b69d-385b459fc849:e004	practice case vs. tool, different starting points	pilot
+B03	access control for models	72a34c70-2fe2-527c-9c29-3f897db188cf:e005	2025b4c6-2a02-53cb-9f35-336166b8e014:e007	two mechanisms, same goal	pilot
+B04	metadata management	(fa8d82 evidence ID open)	(d944295b evidence ID open)	both limitations, hard to combine into one answer	todo
+B05	microservices for ML pipelines	(e2a73c evidence ID open)	(1adf2b evidence ID open)	different domains, same pattern	todo
+B06	edge latency	(080df2 evidence ID open)	(ed6ba9 evidence ID open)	weak, mostly limitation vs. result	todo
+B07	inference latency	(c277df evidence ID open)	(8eeecd evidence ID open)	same metric, alternatives rather than complements	todo
+B08	memory footprint of data systems	(b44a56 evidence ID open)	(aac5ed evidence ID open)	different systems, no shared question	todo
+B09	explainability	(f43ffb evidence ID open)	(032b4a evidence ID open)	method vs. problem statement	todo
+B10	experiment tracking	(c162eb evidence ID open)	(1318a7 evidence ID open)	first claim is too generic	todo
+B11	cloud deployment	(11a031 evidence ID open)	(8eeecd evidence ID open)	two alternatives for the same purpose	discard
+B12	Kubernetes orchestration with GPUs	02620f03-829c-57a8-b6bd-4b1ea3a19946:e006	76c825ab-b536-5b79-aee9-a250895a96f2:e003	two mechanisms for the same problem, good	pilot
+B13	data-driven retraining	(fa8d82 evidence ID open)	(d1107b evidence ID open)	same system family, split risk	todo
+B14	model selection and overhead	(11a031 evidence ID open)	(1adf2b evidence ID open)	no shared question visible	todo
+B15	ML contracts	b4062135-e307-5761-9a6a-459e13f8582d:e001	bf585819-026d-57c9-84ee-c5dcafcb91de:e003	alternatives on different lifecycle stages, good	pilot
+B16	responsible AI requirements	(5c601a evidence ID open)	(ba0059 evidence ID open)	near duplicate	discard

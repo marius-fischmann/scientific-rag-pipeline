@@ -1,0 +1,1034 @@
+=== Genau 1 gemeinsame Referenz(en): 268 Paare ===
+[1] Multi-Tenant Machine Learning Platform Based on Kubernetes  <->  AGL: a scalable system for industrial-purpose graph machine learning
+      - Adam et al. (2017): Automatic differentiation in PyTorch
+[1] Multi-Tenant Machine Learning Platform Based on Kubernetes  <->  MLIoT: An End-to-End Machine Learning System for the Internet-of-Things
+      - Adam et al. (2017): Automatic differentiation in PyTorch
+[1] Engineering AI Systems: A Research Agenda  <->  Identifying Architectural Design Decisions for Achieving Green ML Serving
+      - Lwakatare et al. (2019): A taxonomy of software engineering challenges for machine learning systems: An empirical investigation
+[1] Engineering AI Systems: A Research Agenda  <->  Software engineering patterns for machine learning applications (SEP4MLA): part 2
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] Engineering AI Systems: A Research Agenda  <->  Software engineering for responsible AI: an empirical study and operationalised patterns
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] Engineering AI Systems: A Research Agenda  <->  Studying Software Engineering Patterns for Designing Machine Learning Systems
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] Engineering AI Systems: A Research Agenda  <->  Software Architecture Best Practices for Enterprise Artificial Intelligence
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] Engineering AI Systems: A Research Agenda  <->  A Joint Study of the Challenges, Opportunities, and Roadmap of MLOps and AIOps: A Systematic Survey
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+[1] Engineering AI Systems: A Research Agenda  <->  Towards a roadmap on software engineering for responsible AI
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+[1] Engineering AI Systems: A Research Agenda  <->  Responsible AI Pattern Catalogue: A Collection of Best Practices for AI Governance and Engineering
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+[1] Engineering AI Systems: A Research Agenda  <->  Contract-based Validation of Conceptual Design Bugs for Engineering Complex Machine Learning Software
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] Engineering AI Systems: A Research Agenda  <->  Artifact and reference models for generative machine learning frameworks and build systems
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] Engineering AI Systems: A Research Agenda  <->  Software Design Patterns for AI-Systems
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] Engineering AI Systems: A Research Agenda  <->  Real-Time ML and LLM Optimization: Orchestrating Scalable Workflows in Distributed Commerce Environments
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] MLCOps: a Platform to Support Cloud Continuum Machine Learning Operations  <->  MLOps for Medical Imaging: A Cloud-Edge architecture for Experiment Tracking and Model Evaluation
+      - Kreuzberger et al. (2023): Machine learning operations (mlops): Overview, definition, and architecture
+[1] MLCOps: a Platform to Support Cloud Continuum Machine Learning Operations  <->  XAIport: A Service Framework for the Early Adoption of XAI in AI Model Development
+      - Wolf (2020): Transformers: State-of-the-Art Natural Language Processing
+[1] MLCOps: a Platform to Support Cloud Continuum Machine Learning Operations  <->  A Joint Study of the Challenges, Opportunities, and Roadmap of MLOps and AIOps: A Systematic Survey
+      - Kreuzberger et al. (2023): Machine learning operations (mlops): Overview, definition, and architecture
+[1] MLCOps: a Platform to Support Cloud Continuum Machine Learning Operations  <->  A model-driven, metrics-based approach to assessing support for quality aspects in MLOps system architectures
+      - Kreuzberger et al. (2023): Machine learning operations (mlops): Overview, definition, and architecture
+[1] MLCOps: a Platform to Support Cloud Continuum Machine Learning Operations  <->  Operationalizing Machine Learning: An Interview Study
+      - Kreuzberger et al. (2023): Machine learning operations (mlops): Overview, definition, and architecture
+[1] MLCOps: a Platform to Support Cloud Continuum Machine Learning Operations  <->  Establishing a Robust LLMOps Framework for Intelligent Automation: Strategies and Best Practices
+      - Kreuzberger et al. (2023): Machine learning operations (mlops): Overview, definition, and architecture
+[1] Facilitating and Managing Machine Learning and Data Analysis Tasks in Big Data Environments using Web and Microservice Technologies  <->  Operationalizing Machine Learning: An Interview Study
+      - Vartak et al. (2016): Model DB: a system for machine learning model management
+[1] Facilitating and Managing Machine Learning and Data Analysis Tasks in Big Data Environments using Web and Microservice Technologies  <->  Anunnaki: A Modular Framework for Developing Trusted Artificial Intelligence
+      - Nadareishvili et al. (2016): Microservice architecture: aligning principles, practices, and culture
+[1] Marcelle: Composing Interactive Machine Learning Workflows and Interfaces  <->  Integrating MLOps for Scalable and Accurate US Visa Approval Prediction
+      - Pedregosa et al. (2011): Scikit-learn: Machine learning in Python
+[1] Marcelle: Composing Interactive Machine Learning Workflows and Interfaces  <->  Machine Learning System Architectural Pattern for Improving Operational Stability
+      - Abadi et al. (2016): TensorFlow: A System for Large-Scale Machine Learning
+[1] Marcelle: Composing Interactive Machine Learning Workflows and Interfaces  <->  On managing vulnerabilities in AI/ML systems
+      - Cathy et al. (2016): Weapons of Math Destruction: How Big Data Increases Inequality and Threatens Democracy
+[1] Marcelle: Composing Interactive Machine Learning Workflows and Interfaces  <->  Architecting ML-enabled systems: Challenges, best practices, and design decisions
+      - Abadi et al. (2016): TensorFlow: A System for Large-Scale Machine Learning
+[1] Marcelle: Composing Interactive Machine Learning Workflows and Interfaces  <->  Vineyard: Optimizing Data Sharing in Data-Intensive Analytics
+      - Paszke et al. (2019): PyTorch: An Imperative Style, High-Performance Deep Learning Library
+[1] Marcelle: Composing Interactive Machine Learning Workflows and Interfaces  <->  Engineering Carbon Emission-aware Machine Learning Pipelines
+      - Pedregosa et al. (2011): Scikit-learn: Machine learning in Python
+[1] Marcelle: Composing Interactive Machine Learning Workflows and Interfaces  <->  Artifact and reference models for generative machine learning frameworks and build systems
+      - Abadi et al. (2016): TensorFlow: A System for Large-Scale Machine Learning
+[1] Marcelle: Composing Interactive Machine Learning Workflows and Interfaces  <->  Looper: An End-to-End ML Platform for Product Decisions
+      - Abadi et al. (2016): TensorFlow: A System for Large-Scale Machine Learning
+[1] Marcelle: Composing Interactive Machine Learning Workflows and Interfaces  <->  Real-Time ML and LLM Optimization: Orchestrating Scalable Workflows in Distributed Commerce Environments
+      - Abadi et al. (2016): TensorFlow: A System for Large-Scale Machine Learning
+[1] Integrating MLOps for Scalable and Accurate US Visa Approval Prediction  <->  Engineering Carbon Emission-aware Machine Learning Pipelines
+      - Pedregosa (2011): Scikit-learn: Machine Learning in Python
+[1] Integrating MLOps for Scalable and Accurate US Visa Approval Prediction  <->  Operationalizing Machine Learning: An Interview Study
+      - D. Xin, H. Miao, A. Parameswaran, and N. Polyzotis, "Production Machine Learning Pipelines: Empirical Analysis and Optimization Op- portunities," SIGMOD '21, 2021, pp. 1-11.
+[1] Integrating MLOps for Scalable and Accurate US Visa Approval Prediction  <->  Architectural Design Decisions for Machine Learning Deployment
+      - Nascimento (2020): Software Engineering for Artificial Intelligence and Machine Learning Software: A Systematic Literature Review
+[1] Integrating MLOps for Scalable and Accurate US Visa Approval Prediction  <->  MLIoT: An End-to-End Machine Learning System for the Internet-of-Things
+      - Pedregosa (2011): Scikit-learn: Machine Learning in Python
+[1] Identifying Architectural Design Decisions for Achieving Green ML Serving  <->  Architecting ML-enabled systems: Challenges, best practices, and design decisions
+      - Daniela et al. (2011): Recommended steps for thematic synthesis in software engineering
+[1] Identifying Architectural Design Decisions for Achieving Green ML Serving  <->  Engineering Carbon Emission-aware Machine Learning Pipelines
+      - Wu et al. (2022): Sustainable ai: Environmental implications, challenges and opportunities
+[1] Identifying Architectural Design Decisions for Achieving Green ML Serving  <->  Quality trade-offs in ML-enabled systems: a multiple-case study
+      - Franch et al. (2022): Architectural decisions in AI-based systems: An ontological view
+[1] Identifying Architectural Design Decisions for Achieving Green ML Serving  <->  Operationalizing Machine Learning: An Interview Study
+      - Lwakatare et al. (2019): A taxonomy of software engineering challenges for machine learning systems: An empirical investigation
+[1] Identifying Architectural Design Decisions for Achieving Green ML Serving  <->  Looper: An End-to-End ML Platform for Product Decisions
+      - Wu et al. (2022): Sustainable ai: Environmental implications, challenges and opportunities
+[1] MLOps for Medical Imaging: A Cloud-Edge architecture for Experiment Tracking and Model Evaluation  <->  A Joint Study of the Challenges, Opportunities, and Roadmap of MLOps and AIOps: A Systematic Survey
+      - Kreuzberger et al. (2023): Machine learning operations (mlops): Overview, definition, and architecture
+[1] MLOps for Medical Imaging: A Cloud-Edge architecture for Experiment Tracking and Model Evaluation  <->  Artifact and reference models for generative machine learning frameworks and build systems
+      - Zaharia et al. (2018): Accelerating the machine learning lifecycle with mlflow
+[1] MLOps for Medical Imaging: A Cloud-Edge architecture for Experiment Tracking and Model Evaluation  <->  SEDAR: A Semantic Data Reservoir for Heterogeneous Datasets
+      - Zaharia et al. (2018): Accelerating the machine learning lifecycle with mlflow
+[1] MLOps for Medical Imaging: A Cloud-Edge architecture for Experiment Tracking and Model Evaluation  <->  Establishing a Robust LLMOps Framework for Intelligent Automation: Strategies and Best Practices
+      - Kreuzberger et al. (2023): Machine learning operations (mlops): Overview, definition, and architecture
+[1] MLOps for Medical Imaging: A Cloud-Edge architecture for Experiment Tracking and Model Evaluation  <->  MLIoT: An End-to-End Machine Learning System for the Internet-of-Things
+      - Zaharia et al. (2018): Accelerating the machine learning lifecycle with mlflow
+[1] MLOps for Medical Imaging: A Cloud-Edge architecture for Experiment Tracking and Model Evaluation  <->  Looper: An End-to-End ML Platform for Product Decisions
+      - Paleyes et al. (2022): Challenges in deploying machine learning: a survey of case studies
+[1] MLOps for Medical Imaging: A Cloud-Edge architecture for Experiment Tracking and Model Evaluation  <->  Security Patterns for Machine Learning: The Data-Oriented Stages
+      - Zaharia et al. (2018): Accelerating the machine learning lifecycle with mlflow
+[1] Machine Learning System Architectural Pattern for Improving Operational Stability  <->  Software Engineering Patterns for Machine Learning Applications (SEP4MLA) - Part 4 - ML Gateway Routing Architecture
+      - Fowler (2002): Patterns of Enterprise Application Architecture
+[1] Machine Learning System Architectural Pattern for Improving Operational Stability  <->  MLOps pipeline generation for reinforcement learning: A low-code approach using large language models
+      - Fowler (2002): Patterns of Enterprise Application Architecture
+[1] Machine Learning System Architectural Pattern for Improving Operational Stability  <->  The Hopsworks Feature Store for Machine Learning
+      - Sculley et al. (2014): Machine Learning: The High Interest Credit Card of Technical Debt
+[1] Machine Learning System Architectural Pattern for Improving Operational Stability  <->  Artifact and reference models for generative machine learning frameworks and build systems
+      - Abadi et al. (2016): TensorFlow: A System for Large-scale Machine Learning
+[1] Machine Learning System Architectural Pattern for Improving Operational Stability  <->  Building A Platform for Machine Learning Operations from Open Source Frameworks
+      - Miao et al. (2017): ModelHub: Deep Learning Lifecycle Management
+[1] Machine Learning System Architectural Pattern for Improving Operational Stability  <->  Real-Time ML and LLM Optimization: Orchestrating Scalable Workflows in Distributed Commerce Environments
+      - Abadi et al. (2016): TensorFlow: A System for Large-scale Machine Learning
+[1] Software engineering patterns for machine learning applications (SEP4MLA): part 2  <->  Towards a reference software architecture for human-AI teaming in smart manufacturing
+      - Amershi et al. (2019): Software engineering for machine learning: a case study
+[1] Software engineering patterns for machine learning applications (SEP4MLA): part 2  <->  Software engineering for responsible AI: an empirical study and operationalised patterns
+      - Sculley et al. (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Software engineering patterns for machine learning applications (SEP4MLA): part 2  <->  Architecting ML-enabled systems: Challenges, best practices, and design decisions
+      - Sculley et al. (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Software engineering patterns for machine learning applications (SEP4MLA): part 2  <->  Software Architecture Best Practices for Enterprise Artificial Intelligence
+      - Sculley et al. (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Software engineering patterns for machine learning applications (SEP4MLA): part 2  <->  Contract-based Validation of Conceptual Design Bugs for Engineering Complex Machine Learning Software
+      - Sculley et al. (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Software engineering patterns for machine learning applications (SEP4MLA): part 2  <->  Operationalizing Machine Learning: An Interview Study
+      - Sculley et al. (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Software engineering patterns for machine learning applications (SEP4MLA): part 2  <->  Automating machine learning: A meta-synthesis of MLOps tools, frameworks and architectures
+      - Amershi et al. (2019): Software engineering for machine learning: a case study
+[1] Software engineering patterns for machine learning applications (SEP4MLA): part 2  <->  Atomic Design for MLOps: A Modular Approach to Scalable and Reusable ML Pipelines
+      - Sculley et al. (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Software engineering patterns for machine learning applications (SEP4MLA): part 2  <->  Architectural Design Decisions for Machine Learning Deployment
+      - Sculley et al. (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Software engineering patterns for machine learning applications (SEP4MLA): part 2  <->  Modyn: Data-Centric Machine Learning Pipeline Orchestration
+      - Kim et al. (2018): Applied Machine Learning at Facebook: A Datacenter Infrastructure Perspective
+[1] Software engineering patterns for machine learning applications (SEP4MLA): part 2  <->  Artifact and reference models for generative machine learning frameworks and build systems
+      - Sculley et al. (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Software engineering patterns for machine learning applications (SEP4MLA): part 2  <->  Software Design Patterns for AI-Systems
+      - Sculley et al. (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Software engineering patterns for machine learning applications (SEP4MLA): part 2  <->  Looper: An End-to-End ML Platform for Product Decisions
+      - Sculley et al. (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Software engineering patterns for machine learning applications (SEP4MLA): part 2  <->  Towards A Platform and Benchmark Suite for Model Training on Dynamic Datasets
+      - Kim et al. (2018): Applied Machine Learning at Facebook: A Datacenter Infrastructure Perspective
+[1] Software engineering patterns for machine learning applications (SEP4MLA): part 2  <->  Real-Time ML and LLM Optimization: Orchestrating Scalable Workflows in Distributed Commerce Environments
+      - Sculley et al. (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Software engineering patterns for machine learning applications (SEP4MLA): part 2  <->  Security Patterns for Machine Learning: The Data-Oriented Stages
+      - Amershi et al. (2019): Software engineering for machine learning: a case study
+[1] Software Engineering Patterns for Machine Learning Applications (SEP4MLA) - Part 4 - ML Gateway Routing Architecture  <->  MLOps pipeline generation for reinforcement learning: A low-code approach using large language models
+      - Fowler (2002): Patterns of Enterprise Application Architecture
+[1] Software Engineering Patterns for Machine Learning Applications (SEP4MLA) - Part 4 - ML Gateway Routing Architecture  <->  Architecting ML-enabled systems: Challenges, best practices, and design decisions
+      - Yokoyama (2019): Machine Learning System Architectural Pattern for Improving Operational Stability
+[1] OMAI Platform Based on Machine Learning  <->  Agentic AI Implementation in Healthcare Insurance Industry: A Comprehensive Framework for Automated Claims Processing and Risk Assessment
+      - Chen et al. (2016): Xgboost: A scalable tree boosting system
+[1] Architecting Federated Learning Systems: A Requirement-Driven Approach  <->  Software engineering for responsible AI: an empirical study and operationalised patterns
+      - Lo et al. (2021): FLRA: A reference architecture for federated learning systems
+[1] Architecting Federated Learning Systems: A Requirement-Driven Approach  <->  Simplifying Federated Learning Deployment: Design and Implementation of the FLeeT Framework
+      - Kairouz et al. (2021): Advances and open problems in federated learning
+[1] Architecting Federated Learning Systems: A Requirement-Driven Approach  <->  iMagine: AI-Powered Image Data Analysis in Aquatic Science
+      - Mcmahan et al. (2017): Communication-efficient learning of deep networks from decentralized data
+[1] A Survey of Collaborative Reinforcement Learning: Interactive Methods and Design Patterns  <->  MLOps pipeline generation for reinforcement learning: A low-code approach using large language models
+      - Richard et al. (2018): Reinforcement learning: An introduction
+[1] A Survey of Collaborative Reinforcement Learning: Interactive Methods and Design Patterns  <->  XAIport: A Service Framework for the Early Adoption of XAI in AI Model Development
+      - Adadi et al. (2018): Peeking inside the black-box: A survey on Explainable Artificial Intelligence (XAI)
+[1] A Survey of Collaborative Reinforcement Learning: Interactive Methods and Design Patterns  <->  Towards a roadmap on software engineering for responsible AI
+      - Adadi et al. (2018): Peeking inside the black-box: A survey on Explainable Artificial Intelligence (XAI)
+[1] A Survey of Collaborative Reinforcement Learning: Interactive Methods and Design Patterns  <->  Smart manufacturing: MLOps-enabled event-driven architecture for enhanced control in steel production
+      - Richard et al. (2018): Reinforcement learning: An introduction
+[1] MLOps with Microservices: A Case Study on the Maritime Domain  <->  MLOps pipeline generation for reinforcement learning: A low-code approach using large language models
+      - Kreuzberger et al. (2023): Machine Learning Operations (MLOps): Overview, Definition, and Architecture
+[1] MLOps with Microservices: A Case Study on the Maritime Domain  <->  XAIport: A Service Framework for the Early Adoption of XAI in AI Model Development
+      - Kreuzberger et al. (2023): Machine Learning Operations (MLOps): Overview, Definition, and Architecture
+[1] MLOps with Microservices: A Case Study on the Maritime Domain  <->  e-SparX: A Graph-Based Artifact Exchange Platform to Accelerate Machine Learning Research in the Energy Systems Community
+      - Kreuzberger et al. (2023): Machine Learning Operations (MLOps): Overview, Definition, and Architecture
+[1] MLOps with Microservices: A Case Study on the Maritime Domain  <->  Automating machine learning: A meta-synthesis of MLOps tools, frameworks and architectures
+      - Kreuzberger et al. (2023): Machine Learning Operations (MLOps): Overview, Definition, and Architecture
+[1] MLOps with Microservices: A Case Study on the Maritime Domain  <->  Multi-Cluster MLOps Platform for Industry 5.0
+      - Kreuzberger et al. (2023): Machine Learning Operations (MLOps): Overview, Definition, and Architecture
+[1] Towards a reference software architecture for human-AI teaming in smart manufacturing  <->  Studying Software Engineering Patterns for Designing Machine Learning Systems
+      - Amershi et al. (2019): Software Engineering for Machine Learning: A Case Study
+[1] Towards a reference software architecture for human-AI teaming in smart manufacturing  <->  Engineering Carbon Emission-aware Machine Learning Pipelines
+      - Bosch et al. (2020): Engineering AI Systems: A Research Agenda
+[1] Towards a reference software architecture for human-AI teaming in smart manufacturing  <->  Automating machine learning: A meta-synthesis of MLOps tools, frameworks and architectures
+      - Amershi et al. (2019): Software Engineering for Machine Learning: A Case Study
+[1] Towards a reference software architecture for human-AI teaming in smart manufacturing  <->  Architectural Design Decisions for Machine Learning Deployment
+      - Bosch et al. (2020): Engineering AI Systems: A Research Agenda
+[1] Towards a reference software architecture for human-AI teaming in smart manufacturing  <->  Real-Time ML and LLM Optimization: Orchestrating Scalable Workflows in Distributed Commerce Environments
+      - Warren et al. (2015): Big Data: Principles and best practices of scalable realtime data systems
+[1] Towards a reference software architecture for human-AI teaming in smart manufacturing  <->  Security Patterns for Machine Learning: The Data-Oriented Stages
+      - Amershi et al. (2019): Software Engineering for Machine Learning: A Case Study
+[1] Real-Time Machine Learning Detection of Telegram-Based Pump-and-Dump Schemes  <->  LLM-Agent-UMF: LLM-based Agent Unified Modeling Framework for Seamless Design of Multi Active/Passive Core-Agent Architectures
+      - Chang et al. (2024): A Survey on Evaluation of Large Language Models
+[1] Software engineering for responsible AI: an empirical study and operationalised patterns  <->  Simplifying Federated Learning Deployment: Design and Implementation of the FLeeT Framework
+      - Caldas (2019): LEAF: A Benchmark for Federated Settings
+[1] Software engineering for responsible AI: an empirical study and operationalised patterns  <->  An Integrated Platform for Multi-Model Digital Twins
+      - Sato et al. (2019): Continuous Delivery for Machine Learning
+[1] Software engineering for responsible AI: an empirical study and operationalised patterns  <->  Studying Software Engineering Patterns for Designing Machine Learning Systems
+      - Sculley (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Software engineering for responsible AI: an empirical study and operationalised patterns  <->  Software Architecture Best Practices for Enterprise Artificial Intelligence
+      - Sculley (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Software engineering for responsible AI: an empirical study and operationalised patterns  <->  Component-based Approach to Software Engineering of Machine Learning-enabled Systems
+      - Sculley (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Software engineering for responsible AI: an empirical study and operationalised patterns  <->  MLGuard: Defend Your Machine Learning Model!
+      - Gebru (2020): Datasheets for Datasets
+[1] Software engineering for responsible AI: an empirical study and operationalised patterns  <->  A model-driven, metrics-based approach to assessing support for quality aspects in MLOps system architectures
+      - Sculley (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Software engineering for responsible AI: an empirical study and operationalised patterns  <->  Quality trade-offs in ML-enabled systems: a multiple-case study
+      - Muccini et al. (2021): Software Architecture for ML-based Systems: What Exists and What Lies Ahead
+[1] Software engineering for responsible AI: an empirical study and operationalised patterns  <->  Contract-based Validation of Conceptual Design Bugs for Engineering Complex Machine Learning Software
+      - Sculley (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Software engineering for responsible AI: an empirical study and operationalised patterns  <->  Atomic Design for MLOps: A Modular Approach to Scalable and Reusable ML Pipelines
+      - Sculley (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Software engineering for responsible AI: an empirical study and operationalised patterns  <->  Architectural Design Decisions for Machine Learning Deployment
+      - Sculley (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Software engineering for responsible AI: an empirical study and operationalised patterns  <->  Artifact and reference models for generative machine learning frameworks and build systems
+      - Sculley (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Software engineering for responsible AI: an empirical study and operationalised patterns  <->  Software Design Patterns for AI-Systems
+      - Sculley (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Software engineering for responsible AI: an empirical study and operationalised patterns  <->  Looper: An End-to-End ML Platform for Product Decisions
+      - Sculley (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Software engineering for responsible AI: an empirical study and operationalised patterns  <->  Real-Time ML and LLM Optimization: Orchestrating Scalable Workflows in Distributed Commerce Environments
+      - Sculley (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Simplifying Federated Learning Deployment: Design and Implementation of the FLeeT Framework  <->  Towards a roadmap on software engineering for responsible AI
+      - Caldas et al. (2019): LEAF: A Benchmark for Federated Settings
+[1] Simplifying Federated Learning Deployment: Design and Implementation of the FLeeT Framework  <->  Modyn: Data-Centric Machine Learning Pipeline Orchestration
+      - Krizhevsky (2009): Learning multiple layers of features from tiny images
+[1] Simplifying Federated Learning Deployment: Design and Implementation of the FLeeT Framework  <->  Towards A Platform and Benchmark Suite for Model Training on Dynamic Datasets
+      - Krizhevsky (2009): Learning multiple layers of features from tiny images
+[1] Magnus: A Holistic Approach to Data Management for Large-Scale Machine Learning Workloads  <->  Modyn: Data-Centric Machine Learning Pipeline Orchestration
+      - Zhao et al. (2022): Understanding Data Storage and Ingestion for Large-Scale Deep Recommendation Model Training: Industrial Product
+[1] Magnus: A Holistic Approach to Data Management for Large-Scale Machine Learning Workloads  <->  SEDAR: A Semantic Data Reservoir for Heterogeneous Datasets
+      - Armbrust et al. (2020): Delta Lake: High-Performance ACID Table Storage over Cloud Object Stores
+[1] Magnus: A Holistic Approach to Data Management for Large-Scale Machine Learning Workloads  <->  Towards A Platform and Benchmark Suite for Model Training on Dynamic Datasets
+      - Zhao et al. (2022): Understanding Data Storage and Ingestion for Large-Scale Deep Recommendation Model Training: Industrial Product
+[1] TENSAI - Practical and Responsible Observability for Data Quality-aware Large-scale Analytics  <->  Operationalizing Machine Learning: An Interview Study
+      - Polyzotis et al. (2019): Data validation for machine learning
+[1] On managing vulnerabilities in AI/ML systems  <->  Engineering Carbon Emission-aware Machine Learning Pipelines
+      - Horneman et al. (2019): AI Engineering: 11 Foundational Practices
+[1] On managing vulnerabilities in AI/ML systems  <->  Software Design Patterns for AI-Systems
+      - Zou et al. (2018): AI can be sexist and racist-it's time to make it fair
+[1] On managing vulnerabilities in AI/ML systems  <->  MLIoT: An End-to-End Machine Learning System for the Internet-of-Things
+      - Ren et al. (2016): Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks
+[1] MLOps pipeline generation for reinforcement learning: A low-code approach using large language models  <->  Architecting ML-enabled systems: Challenges, best practices, and design decisions
+      - Wohlin et al. (2012): Experimentation in Software Engineering
+[1] MLOps pipeline generation for reinforcement learning: A low-code approach using large language models  <->  Streamlining ML Training in Kubernetes: An MLOps Architecture with Kubeflow
+      - Liang et al. (2024): Automating the training and deployment of models in MLOps by integrating systems with machine learning
+[1] MLOps pipeline generation for reinforcement learning: A low-code approach using large language models  <->  XAIport: A Service Framework for the Early Adoption of XAI in AI Model Development
+      - Kreuzberger et al. (2023): Machine learning operations (MLOps): overview, definition, and architecture
+[1] MLOps pipeline generation for reinforcement learning: A low-code approach using large language models  <->  Component-based Approach to Software Engineering of Machine Learning-enabled Systems
+      - Warnett et al. (2022): Architectural design decisions for machine learning deployment
+[1] MLOps pipeline generation for reinforcement learning: A low-code approach using large language models  <->  e-SparX: A Graph-Based Artifact Exchange Platform to Accelerate Machine Learning Research in the Energy Systems Community
+      - Kreuzberger et al. (2023): Machine learning operations (MLOps): overview, definition, and architecture
+[1] MLOps pipeline generation for reinforcement learning: A low-code approach using large language models  <->  Automating machine learning: A meta-synthesis of MLOps tools, frameworks and architectures
+      - Kreuzberger et al. (2023): Machine learning operations (MLOps): overview, definition, and architecture
+[1] MLOps pipeline generation for reinforcement learning: A low-code approach using large language models  <->  Multi-Cluster MLOps Platform for Industry 5.0
+      - Kreuzberger et al. (2023): Machine learning operations (MLOps): overview, definition, and architecture
+[1] MLOps pipeline generation for reinforcement learning: A low-code approach using large language models  <->  Smart manufacturing: MLOps-enabled event-driven architecture for enhanced control in steel production
+      - Sutton et al. (2018): Reinforcement learning: An introduction
+[1] MLOps pipeline generation for reinforcement learning: A low-code approach using large language models  <->  LinkEdge: Open-sourced MLOps Integration with IoT Edge
+      - John et al. (2021): Towards MLOps: a framework and maturity model
+[1] Architecting ML-enabled systems: Challenges, best practices, and design decisions  <->  Software Architecture Best Practices for Enterprise Artificial Intelligence
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] Architecting ML-enabled systems: Challenges, best practices, and design decisions  <->  A Joint Study of the Challenges, Opportunities, and Roadmap of MLOps and AIOps: A Systematic Survey
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+[1] Architecting ML-enabled systems: Challenges, best practices, and design decisions  <->  MLGuard: Defend Your Machine Learning Model!
+      - Baylor et al. (2017): Tfx: A tensorflow-based production-scale machine learning platform
+[1] Architecting ML-enabled systems: Challenges, best practices, and design decisions  <->  Quality trade-offs in ML-enabled systems: a multiple-case study
+      - Muccini et al. (2021): Software architecture for ml-based systems: what exists and what lies ahead
+[1] Architecting ML-enabled systems: Challenges, best practices, and design decisions  <->  Contract-based Validation of Conceptual Design Bugs for Engineering Complex Machine Learning Software
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] Architecting ML-enabled systems: Challenges, best practices, and design decisions  <->  MLIoT: An End-to-End Machine Learning System for the Internet-of-Things
+      - Abadi et al. (2016): {TensorFlow}: a system for {large-scale} machine learning
+[1] Architecting ML-enabled systems: Challenges, best practices, and design decisions  <->  Towards A Platform and Benchmark Suite for Model Training on Dynamic Datasets
+      - Schelter et al. (2018): On challenges in machine learning model management
+[1] An Integrated Platform for Multi-Model Digital Twins  <->  Smart manufacturing: MLOps-enabled event-driven architecture for enhanced control in steel production
+      - Liu et al. (2021): Review of digital twin about concepts, technologies, and industrial applications
+[1] XAIport: A Service Framework for the Early Adoption of XAI in AI Model Development  <->  e-SparX: A Graph-Based Artifact Exchange Platform to Accelerate Machine Learning Research in the Energy Systems Community
+      - Kreuzberger et al. (2023): Machine Learning Operations (MLOps): Overview, Definition, and Architecture
+[1] XAIport: A Service Framework for the Early Adoption of XAI in AI Model Development  <->  Engineering Carbon Emission-aware Machine Learning Pipelines
+      - Scott et al. (2017): A Unified Approach to Interpreting Model Predictions
+[1] XAIport: A Service Framework for the Early Adoption of XAI in AI Model Development  <->  A model-driven, metrics-based approach to assessing support for quality aspects in MLOps system architectures
+      - Testi et al. (2022): MLOps: A taxonomy and a methodology
+[1] XAIport: A Service Framework for the Early Adoption of XAI in AI Model Development  <->  Towards a roadmap on software engineering for responsible AI
+      - Adadi et al. (2018): Peeking inside the black-box: a survey on explainable artificial intelligence (XAI)
+[1] XAIport: A Service Framework for the Early Adoption of XAI in AI Model Development  <->  Automating machine learning: A meta-synthesis of MLOps tools, frameworks and architectures
+      - Kreuzberger et al. (2023): Machine Learning Operations (MLOps): Overview, Definition, and Architecture
+[1] XAIport: A Service Framework for the Early Adoption of XAI in AI Model Development  <->  Multi-Cluster MLOps Platform for Industry 5.0
+      - Kreuzberger et al. (2023): Machine Learning Operations (MLOps): Overview, Definition, and Architecture
+[1] XAIport: A Service Framework for the Early Adoption of XAI in AI Model Development  <->  Agentic AI Implementation in Healthcare Insurance Industry: A Comprehensive Framework for Automated Claims Processing and Risk Assessment
+      - Rudin (2019): Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead
+[1] Studying Software Engineering Patterns for Designing Machine Learning Systems  <->  Software Architecture Best Practices for Enterprise Artificial Intelligence
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] Studying Software Engineering Patterns for Designing Machine Learning Systems  <->  Contract-based Validation of Conceptual Design Bugs for Engineering Complex Machine Learning Software
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] Studying Software Engineering Patterns for Designing Machine Learning Systems  <->  Operationalizing Machine Learning: An Interview Study
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] Studying Software Engineering Patterns for Designing Machine Learning Systems  <->  Automating machine learning: A meta-synthesis of MLOps tools, frameworks and architectures
+      - Amershi et al. (2019): Software engineering for machine learning: a case study
+[1] Studying Software Engineering Patterns for Designing Machine Learning Systems  <->  Atomic Design for MLOps: A Modular Approach to Scalable and Reusable ML Pipelines
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] Studying Software Engineering Patterns for Designing Machine Learning Systems  <->  Architectural Design Decisions for Machine Learning Deployment
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] Studying Software Engineering Patterns for Designing Machine Learning Systems  <->  Artifact and reference models for generative machine learning frameworks and build systems
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] Studying Software Engineering Patterns for Designing Machine Learning Systems  <->  Looper: An End-to-End ML Platform for Product Decisions
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] Studying Software Engineering Patterns for Designing Machine Learning Systems  <->  Real-Time ML and LLM Optimization: Orchestrating Scalable Workflows in Distributed Commerce Environments
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] Studying Software Engineering Patterns for Designing Machine Learning Systems  <->  Security Patterns for Machine Learning: The Data-Oriented Stages
+      - Amershi et al. (2019): Software engineering for machine learning: a case study
+[1] The Hopsworks Feature Store for Machine Learning  <->  Software Architecture Best Practices for Enterprise Artificial Intelligence
+      - Uber (2017): Meet Michelangelo: Uber's Machine Learning Platform
+[1] The Hopsworks Feature Store for Machine Learning  <->  Operationalizing Machine Learning: An Interview Study
+      - Rabanser et al. (2019): Failing Loudly: An Empirical Study of Methods for Detecting Dataset Shift
+[1] The Hopsworks Feature Store for Machine Learning  <->  Modyn: Data-Centric Machine Learning Pipeline Orchestration
+      - Rabanser et al. (2019): Failing Loudly: An Empirical Study of Methods for Detecting Dataset Shift
+[1] The Hopsworks Feature Store for Machine Learning  <->  MLIoT: An End-to-End Machine Learning System for the Internet-of-Things
+      - Uber (2017): Meet Michelangelo: Uber's Machine Learning Platform
+[1] The Hopsworks Feature Store for Machine Learning  <->  Looper: An End-to-End ML Platform for Product Decisions
+      - Uber (2017): Meet Michelangelo: Uber's Machine Learning Platform
+[1] The Hopsworks Feature Store for Machine Learning  <->  Towards A Platform and Benchmark Suite for Model Training on Dynamic Datasets
+      - Rabanser et al. (2019): Failing Loudly: An Empirical Study of Methods for Detecting Dataset Shift
+[1] SWITCH: An Exemplar for Evaluating Self-Adaptive ML-Enabled Systems  <->  Implementation of Artificial Intelligence for Multimodal Search in a Sales and Inventory System: A Case Study in a Peruvian Hardware Store
+      - Huang et al. (2017): Speed/Accuracy Trade-Offs for Modern Convolutional Object Detectors
+[1] SWITCH: An Exemplar for Evaluating Self-Adaptive ML-Enabled Systems  <->  Operationalizing Machine Learning: An Interview Study
+      - Ovadia et al. (2019): Can you trust your model's uncertainty? Evaluating predictive uncertainty under dataset shift
+[1] Design and Evaluation of a Modular AI System for Court Decision Analysis  <->  Real-Time ML and LLM Optimization: Orchestrating Scalable Workflows in Distributed Commerce Environments
+      - Bommasani et al. (2022): On the opportunities and risks of foundation models
+[1] MLOps Pipeline Development: The OSSARA Use Case  <->  A model-driven, metrics-based approach to assessing support for quality aspects in MLOps system architectures
+      - Moreschini et al. (2023): Toward End-to-End MLOps Tools Map: A Preliminary Study based on a Multivocal Literature Review
+[1] MLOps Pipeline Development: The OSSARA Use Case  <->  LinkEdge: Open-sourced MLOps Integration with IoT Edge
+      - Google Cloud Architecture Center. 2023. MLOps: Continuous delivery and automation pipelines in machine learning. https://cloud.google.com/architecture/ mlops-continuous-delivery-and-automation-pipelines-in-machine-learning. (2023).
+[1] Software Architecture Best Practices for Enterprise Artificial Intelligence  <->  Component-based Approach to Software Engineering of Machine Learning-enabled Systems
+      - Sculley et al. (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Software Architecture Best Practices for Enterprise Artificial Intelligence  <->  A model-driven, metrics-based approach to assessing support for quality aspects in MLOps system architectures
+      - Sculley et al. (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Software Architecture Best Practices for Enterprise Artificial Intelligence  <->  Contract-based Validation of Conceptual Design Bugs for Engineering Complex Machine Learning Software
+      - Sculley et al. (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Software Architecture Best Practices for Enterprise Artificial Intelligence  <->  Operationalizing Machine Learning: An Interview Study
+      - Sculley et al. (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Software Architecture Best Practices for Enterprise Artificial Intelligence  <->  Atomic Design for MLOps: A Modular Approach to Scalable and Reusable ML Pipelines
+      - Sculley et al. (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Software Architecture Best Practices for Enterprise Artificial Intelligence  <->  Architectural Design Decisions for Machine Learning Deployment
+      - Sculley et al. (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Software Architecture Best Practices for Enterprise Artificial Intelligence  <->  Artifact and reference models for generative machine learning frameworks and build systems
+      - Sculley et al. (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Software Architecture Best Practices for Enterprise Artificial Intelligence  <->  Software Design Patterns for AI-Systems
+      - Sculley et al. (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Software Architecture Best Practices for Enterprise Artificial Intelligence  <->  MLIoT: An End-to-End Machine Learning System for the Internet-of-Things
+      - Hermann et al. (2017): Meet Michelangeloȷ Uber's Machine learning platform
+[1] Software Architecture Best Practices for Enterprise Artificial Intelligence  <->  Real-Time ML and LLM Optimization: Orchestrating Scalable Workflows in Distributed Commerce Environments
+      - Sculley et al. (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Component-based Approach to Software Engineering of Machine Learning-enabled Systems  <->  Towards a roadmap on software engineering for responsible AI
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+[1] Component-based Approach to Software Engineering of Machine Learning-enabled Systems  <->  Responsible AI Pattern Catalogue: A Collection of Best Practices for AI Governance and Engineering
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+[1] Component-based Approach to Software Engineering of Machine Learning-enabled Systems  <->  Contract-based Validation of Conceptual Design Bugs for Engineering Complex Machine Learning Software
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] Component-based Approach to Software Engineering of Machine Learning-enabled Systems  <->  Artifact and reference models for generative machine learning frameworks and build systems
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] Component-based Approach to Software Engineering of Machine Learning-enabled Systems  <->  Software Design Patterns for AI-Systems
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] Component-based Approach to Software Engineering of Machine Learning-enabled Systems  <->  LinkEdge: Open-sourced MLOps Integration with IoT Edge
+      - Alla et al. (2021): What is MLOps? Beginning MLOps with MLFlow: Deploy Models in AWS Sage-Maker, Google Cloud, and Microsoft Azure
+[1] Component-based Approach to Software Engineering of Machine Learning-enabled Systems  <->  Real-Time ML and LLM Optimization: Orchestrating Scalable Workflows in Distributed Commerce Environments
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] iMagine: AI-Powered Image Data Analysis in Aquatic Science  <->  Towards A Platform and Benchmark Suite for Model Training on Dynamic Datasets
+      - Redmon et al. (2016): You Only Look Once: Unified, Real-Time Object Detection
+[1] AGL: a scalable system for industrial-purpose graph machine learning  <->  Vineyard: Optimizing Data Sharing in Data-Intensive Analytics
+      - Yang (2019): Aligraph: A comprehensive graph neural network platform
+[1] AGL: a scalable system for industrial-purpose graph machine learning  <->  MLIoT: An End-to-End Machine Learning System for the Internet-of-Things
+      - Paszke et al. (2017): Automatic differentiation in pytorch
+[1] A Joint Study of the Challenges, Opportunities, and Roadmap of MLOps and AIOps: A Systematic Survey  <->  Engineering Carbon Emission-aware Machine Learning Pipelines
+      - Polyzotis et al. (2018): Data lifecycle challenges in production machine learning: A survey
+[1] A Joint Study of the Challenges, Opportunities, and Roadmap of MLOps and AIOps: A Systematic Survey  <->  Quality trade-offs in ML-enabled systems: a multiple-case study
+      - Mäkinen et al. (2021): Who needs MLOps: What data scientists seek to accomplish and how can MLOps help?
+[1] A Joint Study of the Challenges, Opportunities, and Roadmap of MLOps and AIOps: A Systematic Survey  <->  Architectural Design Decisions for Machine Learning Deployment
+      - Mäkinen et al. (2021): Who needs MLOps: What data scientists seek to accomplish and how can MLOps help?
+[1] A Joint Study of the Challenges, Opportunities, and Roadmap of MLOps and AIOps: A Systematic Survey  <->  Establishing a Robust LLMOps Framework for Intelligent Automation: Strategies and Best Practices
+      - Kreuzberger et al. (2023): Machine learning operations (MLOps): Overview, definition, and architecture
+[1] A Joint Study of the Challenges, Opportunities, and Roadmap of MLOps and AIOps: A Systematic Survey  <->  Looper: An End-to-End ML Platform for Product Decisions
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+[1] e-SparX: A Graph-Based Artifact Exchange Platform to Accelerate Machine Learning Research in the Energy Systems Community  <->  SemML: Facilitating development of ML models for condition monitoring with semantics
+      - Hochreiter et al. (1997): Long short-term memory
+[1] e-SparX: A Graph-Based Artifact Exchange Platform to Accelerate Machine Learning Research in the Energy Systems Community  <->  Engineering Carbon Emission-aware Machine Learning Pipelines
+      - Hochreiter et al. (1997): Long short-term memory
+[1] e-SparX: A Graph-Based Artifact Exchange Platform to Accelerate Machine Learning Research in the Energy Systems Community  <->  Automating machine learning: A meta-synthesis of MLOps tools, frameworks and architectures
+      - Kreuzberger et al. (2023): Machine Learning Operations (MLOps): Overview, Definition, and Architecture
+[1] e-SparX: A Graph-Based Artifact Exchange Platform to Accelerate Machine Learning Research in the Energy Systems Community  <->  Multi-Cluster MLOps Platform for Industry 5.0
+      - Kreuzberger et al. (2023): Machine Learning Operations (MLOps): Overview, Definition, and Architecture
+[1] e-SparX: A Graph-Based Artifact Exchange Platform to Accelerate Machine Learning Research in the Energy Systems Community  <->  Agentic AI Implementation in Healthcare Insurance Industry: A Comprehensive Framework for Automated Claims Processing and Risk Assessment
+      - Devlin (2018): Bert: Pre-training of deep bidirectional transformers for language understanding
+[1] e-SparX: A Graph-Based Artifact Exchange Platform to Accelerate Machine Learning Research in the Energy Systems Community  <->  Smart manufacturing: MLOps-enabled event-driven architecture for enhanced control in steel production
+      - Schulman et al. (2017): Proximal Policy Optimization Algorithms
+[1] e-SparX: A Graph-Based Artifact Exchange Platform to Accelerate Machine Learning Research in the Energy Systems Community  <->  ML-enabled Service Discovery for Microservice Architecture: a QoS Approach
+      - Hochreiter et al. (1997): Long short-term memory
+[1] e-SparX: A Graph-Based Artifact Exchange Platform to Accelerate Machine Learning Research in the Energy Systems Community  <->  Real-Time ML and LLM Optimization: Orchestrating Scalable Workflows in Distributed Commerce Environments
+      - Schulman et al. (2017): Proximal Policy Optimization Algorithms
+[1] SemML: Facilitating development of ML models for condition monitoring with semantics  <->  Engineering Carbon Emission-aware Machine Learning Pipelines
+      - Hochreiter et al. (1997): Long short-term memory
+[1] SemML: Facilitating development of ML models for condition monitoring with semantics  <->  ML-enabled Service Discovery for Microservice Architecture: a QoS Approach
+      - Hochreiter et al. (1997): Long short-term memory
+[1] MLGuard: Defend Your Machine Learning Model!  <->  Operationalizing Machine Learning: An Interview Study
+      - Jose et al. (2012): A unifying view on dataset shift in classification
+[1] MLGuard: Defend Your Machine Learning Model!  <->  Architectural Design Decisions for Machine Learning Deployment
+      - Stol et al. (2016): Grounded theory in software engineering research: a critical review and guidelines
+[1] MLGuard: Defend Your Machine Learning Model!  <->  Looper: An End-to-End ML Platform for Product Decisions
+      - Breck et al. (2017): The ML Test Score: A Rubric for ML Production Readiness and Technical Debt Reduction
+[1] Vineyard: Optimizing Data Sharing in Data-Intensive Analytics  <->  Modyn: Data-Centric Machine Learning Pipeline Orchestration
+      - Zaharia et al. (2016): Apache Spark: A Unified Engine for Big Data Processing
+[1] Vineyard: Optimizing Data Sharing in Data-Intensive Analytics  <->  MLIoT: An End-to-End Machine Learning System for the Internet-of-Things
+      - Zaharia et al. (2012): Resilient distributed datasets: A fault-tolerant abstraction for in-memory cluster computing
+[1] Vineyard: Optimizing Data Sharing in Data-Intensive Analytics  <->  Towards A Platform and Benchmark Suite for Model Training on Dynamic Datasets
+      - Zaharia et al. (2016): Apache Spark: A Unified Engine for Big Data Processing
+[1] Engineering Carbon Emission-aware Machine Learning Pipelines  <->  Operationalizing Machine Learning: An Interview Study
+      - Polyzotis et al. (2018): Data lifecycle challenges in production machine learning: a survey
+[1] Engineering Carbon Emission-aware Machine Learning Pipelines  <->  Architectural Design Decisions for Machine Learning Deployment
+      - Bosch et al. (2021): Engineering AI systems: A research agenda
+[1] Engineering Carbon Emission-aware Machine Learning Pipelines  <->  ML-enabled Service Discovery for Microservice Architecture: a QoS Approach
+      - Hochreiter et al. (1997): Long short-term memory
+[1] Engineering Carbon Emission-aware Machine Learning Pipelines  <->  MLIoT: An End-to-End Machine Learning System for the Internet-of-Things
+      - Pedregosa et al. (2011): Scikit-learn: Machine Learning in Python
+[1] Engineering Carbon Emission-aware Machine Learning Pipelines  <->  Looper: An End-to-End ML Platform for Product Decisions
+      - Wu et al. (2022): Sustainable ai: Environmental implications, challenges and opportunities
+[1] A model-driven, metrics-based approach to assessing support for quality aspects in MLOps system architectures  <->  Towards a roadmap on software engineering for responsible AI
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+[1] A model-driven, metrics-based approach to assessing support for quality aspects in MLOps system architectures  <->  Responsible AI Pattern Catalogue: A Collection of Best Practices for AI Governance and Engineering
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+[1] A model-driven, metrics-based approach to assessing support for quality aspects in MLOps system architectures  <->  Contract-based Validation of Conceptual Design Bugs for Engineering Complex Machine Learning Software
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] A model-driven, metrics-based approach to assessing support for quality aspects in MLOps system architectures  <->  Artifact and reference models for generative machine learning frameworks and build systems
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] A model-driven, metrics-based approach to assessing support for quality aspects in MLOps system architectures  <->  Software Design Patterns for AI-Systems
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] A model-driven, metrics-based approach to assessing support for quality aspects in MLOps system architectures  <->  Establishing a Robust LLMOps Framework for Intelligent Automation: Strategies and Best Practices
+      - Kreuzberger et al. (2023): Machine learning operations (MLOps): Overview, definition, and architecture
+[1] A model-driven, metrics-based approach to assessing support for quality aspects in MLOps system architectures  <->  LinkEdge: Open-sourced MLOps Integration with IoT Edge
+      - Symeonidis et al. (2022): MLOps -definitions, tools and challenges
+[1] A model-driven, metrics-based approach to assessing support for quality aspects in MLOps system architectures  <->  Novel Contract-based Runtime Explainability Framework for End-to-End Ensemble Machine Learning Serving
+      - Zhou et al. (2021): Evaluating the quality of machine learning explanations: A survey on methods and metrics
+[1] A model-driven, metrics-based approach to assessing support for quality aspects in MLOps system architectures  <->  Real-Time ML and LLM Optimization: Orchestrating Scalable Workflows in Distributed Commerce Environments
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] Towards a roadmap on software engineering for responsible AI  <->  Quality trade-offs in ML-enabled systems: a multiple-case study
+      - Bass et al. (2003): Software architecture in practice
+[1] Towards a roadmap on software engineering for responsible AI  <->  Atomic Design for MLOps: A Modular Approach to Scalable and Reusable ML Pipelines
+      - Amershi (2019): Software engineering for machine learning: A case study
+[1] Towards a roadmap on software engineering for responsible AI  <->  Anunnaki: A Modular Framework for Developing Trusted Artificial Intelligence
+      - Bass et al. (2003): Software architecture in practice
+[1] Towards a roadmap on software engineering for responsible AI  <->  Looper: An End-to-End ML Platform for Product Decisions
+      - Amershi (2019): Software engineering for machine learning: A case study
+[1] Responsible AI Pattern Catalogue: A Collection of Best Practices for AI Governance and Engineering  <->  Quality trade-offs in ML-enabled systems: a multiple-case study
+      - Muccini et al. (2021): Software architecture for ml-based systems: what exists and what lies ahead
+[1] Responsible AI Pattern Catalogue: A Collection of Best Practices for AI Governance and Engineering  <->  Operationalizing Machine Learning: An Interview Study
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+[1] Responsible AI Pattern Catalogue: A Collection of Best Practices for AI Governance and Engineering  <->  Atomic Design for MLOps: A Modular Approach to Scalable and Reusable ML Pipelines
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+[1] Responsible AI Pattern Catalogue: A Collection of Best Practices for AI Governance and Engineering  <->  Architectural Design Decisions for Machine Learning Deployment
+      - Garousi et al. (2019): Guidelines for including grey literature and conducting multivocal literature reviews in software engineering
+[1] Responsible AI Pattern Catalogue: A Collection of Best Practices for AI Governance and Engineering  <->  Looper: An End-to-End ML Platform for Product Decisions
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+[1] Quality trade-offs in ML-enabled systems: a multiple-case study  <->  Operationalizing Machine Learning: An Interview Study
+      - Mäkinen et al. (2021): Who needs MLOps: What data scientists seek to accomplish and how can MLOps help?
+[1] Quality trade-offs in ML-enabled systems: a multiple-case study  <->  Architectural Design Decisions for Machine Learning Deployment
+      - Mäkinen et al. (2021): Who needs MLOps: What data scientists seek to accomplish and how can MLOps help?
+[1] Quality trade-offs in ML-enabled systems: a multiple-case study  <->  Anunnaki: A Modular Framework for Developing Trusted Artificial Intelligence
+      - Bass et al. (2003): Software architecture in practice
+[1] Contract-based Validation of Conceptual Design Bugs for Engineering Complex Machine Learning Software  <->  Operationalizing Machine Learning: An Interview Study
+      - Sculley et al. (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Contract-based Validation of Conceptual Design Bugs for Engineering Complex Machine Learning Software  <->  Atomic Design for MLOps: A Modular Approach to Scalable and Reusable ML Pipelines
+      - Sculley et al. (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Contract-based Validation of Conceptual Design Bugs for Engineering Complex Machine Learning Software  <->  Architectural Design Decisions for Machine Learning Deployment
+      - Sculley et al. (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Contract-based Validation of Conceptual Design Bugs for Engineering Complex Machine Learning Software  <->  Modyn: Data-Centric Machine Learning Pipeline Orchestration
+      - He et al. (2021): AutoML: A Survey of the Stateof-the-art
+[1] Contract-based Validation of Conceptual Design Bugs for Engineering Complex Machine Learning Software  <->  Artifact and reference models for generative machine learning frameworks and build systems
+      - Sculley et al. (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Contract-based Validation of Conceptual Design Bugs for Engineering Complex Machine Learning Software  <->  Software Design Patterns for AI-Systems
+      - Sculley et al. (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Contract-based Validation of Conceptual Design Bugs for Engineering Complex Machine Learning Software  <->  Looper: An End-to-End ML Platform for Product Decisions
+      - Sculley et al. (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Contract-based Validation of Conceptual Design Bugs for Engineering Complex Machine Learning Software  <->  Real-Time ML and LLM Optimization: Orchestrating Scalable Workflows in Distributed Commerce Environments
+      - Sculley et al. (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Operationalizing Machine Learning: An Interview Study  <->  Modyn: Data-Centric Machine Learning Pipeline Orchestration
+      - Rabanser et al. (2019): Failing loudly: An empirical study of methods for detecting dataset shift
+[1] Operationalizing Machine Learning: An Interview Study  <->  Software Design Patterns for AI-Systems
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] Operationalizing Machine Learning: An Interview Study  <->  Establishing a Robust LLMOps Framework for Intelligent Automation: Strategies and Best Practices
+      - Kreuzberger et al. (2022): Machine learning operations (mlops): Overview, definition, and architecture
+[1] Operationalizing Machine Learning: An Interview Study  <->  LinkEdge: Open-sourced MLOps Integration with IoT Edge
+      - Meenu et al. (2021): Towards mlops: A framework and maturity model
+[1] Operationalizing Machine Learning: An Interview Study  <->  Towards A Platform and Benchmark Suite for Model Training on Dynamic Datasets
+      - Rabanser et al. (2019): Failing loudly: An empirical study of methods for detecting dataset shift
+[1] Operationalizing Machine Learning: An Interview Study  <->  Real-Time ML and LLM Optimization: Orchestrating Scalable Workflows in Distributed Commerce Environments
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] Operationalizing Machine Learning: An Interview Study  <->  Security Patterns for Machine Learning: The Data-Oriented Stages
+      - Zaharia (2018): Accelerating the machine learning lifecycle with mlflow
+[1] Automating machine learning: A meta-synthesis of MLOps tools, frameworks and architectures  <->  Multi-Cluster MLOps Platform for Industry 5.0
+      - Kreuzberger et al. (2023): Machine Learning Operations (MLOps): Overview, Definition, and Architecture
+[1] Automating machine learning: A meta-synthesis of MLOps tools, frameworks and architectures  <->  Modyn: Data-Centric Machine Learning Pipeline Orchestration
+      - Steidl et al. (2023): The pipeline for the continuous development of artificial intelligence models-current state of research and practice
+[1] Automating machine learning: A meta-synthesis of MLOps tools, frameworks and architectures  <->  Security Patterns for Machine Learning: The Data-Oriented Stages
+      - Amershi et al. (2019): Software Engineering for Machine Learning: A Case Study
+[1] Atomic Design for MLOps: A Modular Approach to Scalable and Reusable ML Pipelines  <->  Architectural Design Decisions for Machine Learning Deployment
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] Atomic Design for MLOps: A Modular Approach to Scalable and Reusable ML Pipelines  <->  Artifact and reference models for generative machine learning frameworks and build systems
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] Atomic Design for MLOps: A Modular Approach to Scalable and Reusable ML Pipelines  <->  Software Design Patterns for AI-Systems
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] Atomic Design for MLOps: A Modular Approach to Scalable and Reusable ML Pipelines  <->  Real-Time ML and LLM Optimization: Orchestrating Scalable Workflows in Distributed Commerce Environments
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] Architectural Design Decisions for Machine Learning Deployment  <->  Artifact and reference models for generative machine learning frameworks and build systems
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] Architectural Design Decisions for Machine Learning Deployment  <->  Looper: An End-to-End ML Platform for Product Decisions
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] Architectural Design Decisions for Machine Learning Deployment  <->  Real-Time ML and LLM Optimization: Orchestrating Scalable Workflows in Distributed Commerce Environments
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] Anunnaki: A Modular Framework for Developing Trusted Artificial Intelligence  <->  Artifact and reference models for generative machine learning frameworks and build systems
+      - Quigley et al. (2009): ROS: An open-source robot operating system
+[1] Smart manufacturing: MLOps-enabled event-driven architecture for enhanced control in steel production  <->  Artifact and reference models for generative machine learning frameworks and build systems
+      - Mnih et al. (2015): Human-level control through deep reinforcement learning
+[1] Smart manufacturing: MLOps-enabled event-driven architecture for enhanced control in steel production  <->  Real-Time ML and LLM Optimization: Orchestrating Scalable Workflows in Distributed Commerce Environments
+      - Schulman et al. (2017): Proximal policy optimization algorithms
+[1] Modyn: Data-Centric Machine Learning Pipeline Orchestration  <->  MLIoT: An End-to-End Machine Learning System for the Internet-of-Things
+      - Modi et al. (2017): TFX: A TensorFlow-Based Production-Scale Machine Learning Platform
+[1] Artifact and reference models for generative machine learning frameworks and build systems  <->  SEDAR: A Semantic Data Reservoir for Heterogeneous Datasets
+      - Zaharia et al. (2018): Accelerating the Machine Learning Lifecycle with MLflow
+[1] Artifact and reference models for generative machine learning frameworks and build systems  <->  Software Design Patterns for AI-Systems
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+[1] Artifact and reference models for generative machine learning frameworks and build systems  <->  Security Patterns for Machine Learning: The Data-Oriented Stages
+      - Zaharia et al. (2018): Accelerating the Machine Learning Lifecycle with MLflow
+[1] SEDAR: A Semantic Data Reservoir for Heterogeneous Datasets  <->  MLIoT: An End-to-End Machine Learning System for the Internet-of-Things
+      - Zaharia et al. (2018): Accelerating the machine learning lifecycle with mlflow
+[1] SEDAR: A Semantic Data Reservoir for Heterogeneous Datasets  <->  Security Patterns for Machine Learning: The Data-Oriented Stages
+      - Zaharia et al. (2018): Accelerating the machine learning lifecycle with mlflow
+[1] Software Design Patterns for AI-Systems  <->  Looper: An End-to-End ML Platform for Product Decisions
+      - Sculley (2015): Hidden Technical Debt in Machine Learning Systems
+[1] Software Design Patterns for AI-Systems  <->  Real-Time ML and LLM Optimization: Orchestrating Scalable Workflows in Distributed Commerce Environments
+      - Sculley (2015): Hidden Technical Debt in Machine Learning Systems
+[1] MLIoT: An End-to-End Machine Learning System for the Internet-of-Things  <->  Novel Contract-based Runtime Explainability Framework for End-to-End Ensemble Machine Learning Serving
+      - Crankshaw (2017): Clipper: A Low-Latency Online Prediction Serving System
+[1] MLIoT: An End-to-End Machine Learning System for the Internet-of-Things  <->  Towards A Platform and Benchmark Suite for Model Training on Dynamic Datasets
+      - Baylor (2017): TFX: A TensorFlow-Based Production-Scale Machine Learning Platform
+[1] MLIoT: An End-to-End Machine Learning System for the Internet-of-Things  <->  Real-Time ML and LLM Optimization: Orchestrating Scalable Workflows in Distributed Commerce Environments
+      - Abadi (2016): TensorFlow: A System for Large-Scale Machine Learning
+[1] MLIoT: An End-to-End Machine Learning System for the Internet-of-Things  <->  Security Patterns for Machine Learning: The Data-Oriented Stages
+      - Zaharia (2018): Accelerating the Machine Learning Lifecycle with MLflow
+
+=== Genau 2 gemeinsame Referenz(en): 62 Paare ===
+[2] Engineering AI Systems: A Research Agenda  <->  Architecting ML-enabled systems: Challenges, best practices, and design decisions
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+[2] Engineering AI Systems: A Research Agenda  <->  A model-driven, metrics-based approach to assessing support for quality aspects in MLOps system architectures
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+[2] Engineering AI Systems: A Research Agenda  <->  Atomic Design for MLOps: A Modular Approach to Scalable and Reusable ML Pipelines
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+[2] Engineering AI Systems: A Research Agenda  <->  Architectural Design Decisions for Machine Learning Deployment
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Lwakatare et al. (2019): A taxonomy of software engineering challenges for machine learning systems: An empirical investigation
+[2] Engineering AI Systems: A Research Agenda  <->  Looper: An End-to-End ML Platform for Product Decisions
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+[2] Facilitating and Managing Machine Learning and Data Analysis Tasks in Big Data Environments using Web and Microservice Technologies  <->  A Meta Learning Approach for Automating Model Selection in Big Data Environments using Microservice and Container Virtualization Technologies
+      - Sebastiani (2002): Machine learning in automated text categorization
+      - Voyant et al. (2017): Machine learning methods for solar radiation forecasting: A review
+[2] Identifying Architectural Design Decisions for Achieving Green ML Serving  <->  MLOps pipeline generation for reinforcement learning: A low-code approach using large language models
+      - Kumara et al. (2022): Requirements and Reference Architecture for MLOps: Insights from Industry
+      - John et al. (2022): Architectural design decisions for machine learning deployment
+[2] Identifying Architectural Design Decisions for Achieving Green ML Serving  <->  Component-based Approach to Software Engineering of Machine Learning-enabled Systems
+      - Lwakatare et al. (2019): A taxonomy of software engineering challenges for machine learning systems: An empirical investigation
+      - John et al. (2022): Architectural design decisions for machine learning deployment
+[2] Identifying Architectural Design Decisions for Achieving Green ML Serving  <->  A model-driven, metrics-based approach to assessing support for quality aspects in MLOps system architectures
+      - John et al. (2022): Architectural design decisions for machine learning deployment
+      - John et al. (2022): Architectural design decisions for machine learning deployment: Dataset and code
+[2] Identifying Architectural Design Decisions for Achieving Green ML Serving  <->  Architectural Design Decisions for Machine Learning Deployment
+      - Lwakatare et al. (2019): A taxonomy of software engineering challenges for machine learning systems: An empirical investigation
+      - John et al. (2022): Architectural design decisions for machine learning deployment: Dataset and code
+[2] Machine Learning System Architectural Pattern for Improving Operational Stability  <->  Architecting ML-enabled systems: Challenges, best practices, and design decisions
+      - Abadi et al. (2016): TensorFlow: A System for Large-scale Machine Learning
+      - Baylor et al. (2017): TFX: A TensorFlow-Based Production-Scale Machine Learning Platform
+[2] Machine Learning System Architectural Pattern for Improving Operational Stability  <->  MLGuard: Defend Your Machine Learning Model!
+      - Breck et al. (2017): The ML Test Score: A Rubric for ML Production Readiness and Technical Debt Reduction
+      - Baylor et al. (2017): TFX: A TensorFlow-Based Production-Scale Machine Learning Platform
+[2] Machine Learning System Architectural Pattern for Improving Operational Stability  <->  MLIoT: An End-to-End Machine Learning System for the Internet-of-Things
+      - Abadi et al. (2016): TensorFlow: A System for Large-scale Machine Learning
+      - Sparks et al. (2017): KeystoneML: Optimizing Pipelines for Large-Scale Advanced Analytics
+[2] Machine Learning System Architectural Pattern for Improving Operational Stability  <->  Looper: An End-to-End ML Platform for Product Decisions
+      - Abadi et al. (2016): TensorFlow: A System for Large-scale Machine Learning
+      - Breck et al. (2017): The ML Test Score: A Rubric for ML Production Readiness and Technical Debt Reduction
+[2] Software engineering patterns for machine learning applications (SEP4MLA): part 2  <->  Component-based Approach to Software Engineering of Machine Learning-enabled Systems
+      - Sculley et al. (2015): Hidden Technical Debt in Machine Learning Systems
+      - Rahman et al. (2019): Machine Learning Software Engineering in Practice: An Industrial Case Study
+[2] Software engineering patterns for machine learning applications (SEP4MLA): part 2  <->  A model-driven, metrics-based approach to assessing support for quality aspects in MLOps system architectures
+      - Sculley et al. (2015): Hidden Technical Debt in Machine Learning Systems
+      - Rahman et al. (2019): Machine Learning Software Engineering in Practice: An Industrial Case Study
+[2] Software Engineering Patterns for Machine Learning Applications (SEP4MLA) - Part 4 - ML Gateway Routing Architecture  <->  Studying Software Engineering Patterns for Designing Machine Learning Systems
+      - Kläs et al. (2018): Uncertainty in Machine Learning Applications: A Practice-Driven Classification of Uncertainty
+      - Gollapudi (2016): Practical Machine Learning
+[2] Architecting Federated Learning Systems: A Requirement-Driven Approach  <->  Responsible AI Pattern Catalogue: A Collection of Best Practices for AI Governance and Engineering
+      - Lo et al. (2021): FLRA: A reference architecture for federated learning systems
+      - Lo et al. (2022): Architectural patterns for the design of federated learning systems
+[2] Zeki: A Containerized Pipeline for Deep Learning Deployment for Edge-based Structural Health Monitoring  <->  Automating machine learning: A meta-synthesis of MLOps tools, frameworks and architectures
+      - Min et al. (2023): SensiX++: Bringing MLOps and Multi-tenant Model Serving to Sensory Edge Devices
+      - Peltonen et al. (2023): LinkEdge: Open-sourced MLOps Integration with IoT Edge
+[2] Software engineering for responsible AI: an empirical study and operationalised patterns  <->  Architecting ML-enabled systems: Challenges, best practices, and design decisions
+      - Sculley (2015): Hidden Technical Debt in Machine Learning Systems
+      - Muccini et al. (2021): Software Architecture for ML-based Systems: What Exists and What Lies Ahead
+[2] Software engineering for responsible AI: an empirical study and operationalised patterns  <->  Operationalizing Machine Learning: An Interview Study
+      - Sculley (2015): Hidden Technical Debt in Machine Learning Systems
+      - Madaio (2020): Co-designing checklists to understand organizational challenges and opportunities around fairness in AI
+[2] TENSAI - Practical and Responsible Observability for Data Quality-aware Large-scale Analytics  <->  Modyn: Data-Centric Machine Learning Pipeline Orchestration
+      - Lu et al. (2019): Learning under concept drift: A review
+      - Looveren et al. (2019): Alibi Detect: Algorithms for Outlier, Adversarial and Drift Detection
+[2] MLOps pipeline generation for reinforcement learning: A low-code approach using large language models  <->  A Joint Study of the Challenges, Opportunities, and Roadmap of MLOps and AIOps: A Systematic Survey
+      - John et al. (2021): Towards MLOps: a framework and maturity model
+      - Li et al. (2022): RLOps: Development life-cycle of reinforcement learning aided open RAN
+[2] MLOps pipeline generation for reinforcement learning: A low-code approach using large language models  <->  Operationalizing Machine Learning: An Interview Study
+      - John et al. (2021): Towards MLOps: a framework and maturity model
+      - Polyzotis et al. (2017): Data management challenges in production machine learning
+[2] MLOps pipeline generation for reinforcement learning: A low-code approach using large language models  <->  Architectural Design Decisions for Machine Learning Deployment
+      - Humble et al. (2010): Continuous Delivery: Reliable Software Releases through Build, Test, and Deployment Automation
+      - Warnett et al. (2022): Architectural design decisions for the machine learning workflow
+[2] Architecting ML-enabled systems: Challenges, best practices, and design decisions  <->  Studying Software Engineering Patterns for Designing Machine Learning Systems
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Washizaki et al. (2019): Landscape of IoT patterns
+[2] Architecting ML-enabled systems: Challenges, best practices, and design decisions  <->  A model-driven, metrics-based approach to assessing support for quality aspects in MLOps system architectures
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+[2] Architecting ML-enabled systems: Challenges, best practices, and design decisions  <->  Towards a roadmap on software engineering for responsible AI
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+      - Serban (2019): Designing safety critical software systems to manage inherent uncertainty
+[2] Architecting ML-enabled systems: Challenges, best practices, and design decisions  <->  Responsible AI Pattern Catalogue: A Collection of Best Practices for AI Governance and Engineering
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+      - Muccini et al. (2021): Software architecture for ml-based systems: what exists and what lies ahead
+[2] Architecting ML-enabled systems: Challenges, best practices, and design decisions  <->  Operationalizing Machine Learning: An Interview Study
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+[2] Architecting ML-enabled systems: Challenges, best practices, and design decisions  <->  Atomic Design for MLOps: A Modular Approach to Scalable and Reusable ML Pipelines
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+[2] Architecting ML-enabled systems: Challenges, best practices, and design decisions  <->  Architectural Design Decisions for Machine Learning Deployment
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Washizaki et al. (2019): Studying software engineering patterns for designing machine learning systems
+[2] Architecting ML-enabled systems: Challenges, best practices, and design decisions  <->  Software Design Patterns for AI-Systems
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Washizaki et al. (2019): Studying software engineering patterns for designing machine learning systems
+[2] Architecting ML-enabled systems: Challenges, best practices, and design decisions  <->  Real-Time ML and LLM Optimization: Orchestrating Scalable Workflows in Distributed Commerce Environments
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Abadi et al. (2016): {TensorFlow}: a system for {large-scale} machine learning
+[2] Streamlining ML Training in Kubernetes: An MLOps Architecture with Kubeflow  <->  MLOps Pipeline Development: The OSSARA Use Case
+      - Tamburri (2020): Sustainable MLOps: Trends and Challenges
+      - Zhou et al. (2020): Towards MLOps: A Case Study of ML Pipeline Platform
+[2] Studying Software Engineering Patterns for Designing Machine Learning Systems  <->  Component-based Approach to Software Engineering of Machine Learning-enabled Systems
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Rahman et al. (1906): Machine learning software engineering in practice: An industrial case study
+[2] Studying Software Engineering Patterns for Designing Machine Learning Systems  <->  A model-driven, metrics-based approach to assessing support for quality aspects in MLOps system architectures
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Rahman et al. (1906): Machine learning software engineering in practice: An industrial case study
+[2] Studying Software Engineering Patterns for Designing Machine Learning Systems  <->  Software Design Patterns for AI-Systems
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Gamma et al. (1994): Design Patterns -Elements of Reusable Object-Oriented Software, 1st ed
+[2] Component-based Approach to Software Engineering of Machine Learning-enabled Systems  <->  A Joint Study of the Challenges, Opportunities, and Roadmap of MLOps and AIOps: A Systematic Survey
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+      - Lwakatare et al. (2020): Large-scale machine learning systems in real-world industrial settings: A review of challenges and solutions
+[2] Component-based Approach to Software Engineering of Machine Learning-enabled Systems  <->  Architectural Design Decisions for Machine Learning Deployment
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Lwakatare et al. (2019): A taxonomy of software engineering challenges for machine learning systems: An empirical investigation
+[2] Component-based Approach to Software Engineering of Machine Learning-enabled Systems  <->  Looper: An End-to-End ML Platform for Product Decisions
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+[2] A Joint Study of the Challenges, Opportunities, and Roadmap of MLOps and AIOps: A Systematic Survey  <->  Towards a roadmap on software engineering for responsible AI
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+      - Keele (2007): Guidelines for Performing Systematic Literature Reviews in Software Engineering
+[2] A Joint Study of the Challenges, Opportunities, and Roadmap of MLOps and AIOps: A Systematic Survey  <->  Responsible AI Pattern Catalogue: A Collection of Best Practices for AI Governance and Engineering
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+      - Keele (2007): Guidelines for Performing Systematic Literature Reviews in Software Engineering
+[2] A Joint Study of the Challenges, Opportunities, and Roadmap of MLOps and AIOps: A Systematic Survey  <->  LinkEdge: Open-sourced MLOps Integration with IoT Edge
+      - Meenu et al. (2021): Towards MLOps: A framework and maturity model
+      - Symeonidis et al. (2022): MLOps-definitions, tools and challenges
+[2] e-SparX: A Graph-Based Artifact Exchange Platform to Accelerate Machine Learning Research in the Energy Systems Community  <->  Modyn: Data-Centric Machine Learning Pipeline Orchestration
+      - Chen et al. (2020): Developments in MLflow: A System to Accelerate the Machine Learning Lifecycle
+      - Deng et al. (2009): Imagenet: A large-scale hierarchical image database
+[2] e-SparX: A Graph-Based Artifact Exchange Platform to Accelerate Machine Learning Research in the Energy Systems Community  <->  Artifact and reference models for generative machine learning frameworks and build systems
+      - Devlin (2018): Bert: Pre-training of deep bidirectional transformers for language understanding
+      - Vaswani et al. (2017): Attention is all you need
+[2] e-SparX: A Graph-Based Artifact Exchange Platform to Accelerate Machine Learning Research in the Energy Systems Community  <->  Towards A Platform and Benchmark Suite for Model Training on Dynamic Datasets
+      - Chen et al. (2020): Developments in MLflow: A System to Accelerate the Machine Learning Lifecycle
+      - Deng et al. (2009): Imagenet: A large-scale hierarchical image database
+[2] MLGuard: Defend Your Machine Learning Model!  <->  Responsible AI Pattern Catalogue: A Collection of Best Practices for AI Governance and Engineering
+      - Gebru et al. (2021): Datasheets for datasets
+      - Mitchell et al. (2019): Model cards for model reporting
+[2] A model-driven, metrics-based approach to assessing support for quality aspects in MLOps system architectures  <->  Atomic Design for MLOps: A Modular Approach to Scalable and Reusable ML Pipelines
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+[2] Towards a roadmap on software engineering for responsible AI  <->  Operationalizing Machine Learning: An Interview Study
+      - Amershi (2019): Software engineering for machine learning: A case study
+      - M. A. Madaio, L. Stark, J. Wortman Vaughan, and H. Wallach, "Co-designing checklists to understand organiza- tional challenges and opportunities around fairness in ai," in CHI '20, 2020, p. 1-14.
+[2] Operationalizing Machine Learning: An Interview Study  <->  Atomic Design for MLOps: A Modular Approach to Scalable and Reusable ML Pipelines
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+[2] Operationalizing Machine Learning: An Interview Study  <->  Artifact and reference models for generative machine learning frameworks and build systems
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Zaharia (2018): Accelerating the machine learning lifecycle with mlflow
+[2] Operationalizing Machine Learning: An Interview Study  <->  SEDAR: A Semantic Data Reservoir for Heterogeneous Datasets
+      - Zaharia (2018): Accelerating the machine learning lifecycle with mlflow
+      - Sridhar et al. (2021): What is mlops?
+[2] Operationalizing Machine Learning: An Interview Study  <->  MLIoT: An End-to-End Machine Learning System for the Internet-of-Things
+      - Zaharia (2018): Accelerating the machine learning lifecycle with mlflow
+      - Crankshaw et al. (2017): Clipper: A {Low-Latency} online prediction serving system
+[2] Operationalizing Machine Learning: An Interview Study  <->  Novel Contract-based Runtime Explainability Framework for End-to-End Ensemble Machine Learning Serving
+      - Crankshaw et al. (2017): Clipper: A {Low-Latency} online prediction serving system
+      - Shankar et al. (2022): Towards observability for production machine learning pipelines
+[2] Atomic Design for MLOps: A Modular Approach to Scalable and Reusable ML Pipelines  <->  Looper: An End-to-End ML Platform for Product Decisions
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+[2] Agentic AI Implementation in Healthcare Insurance Industry: A Comprehensive Framework for Automated Claims Processing and Risk Assessment  <->  Artifact and reference models for generative machine learning frameworks and build systems
+      - Brown (2020): Language models are few-shot learners
+      - Devlin (2019): BERT: Pre-training of deep bidirectional transformers for language understanding
+[2] Architectural Design Decisions for Machine Learning Deployment  <->  Software Design Patterns for AI-Systems
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Washizaki et al. (2019): Studying software engineering patterns for designing machine learning systems
+[2] Artifact and reference models for generative machine learning frameworks and build systems  <->  Looper: An End-to-End ML Platform for Product Decisions
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Abadi et al. (2016): Tensorflow: A system for large-scale machine learning
+[2] Artifact and reference models for generative machine learning frameworks and build systems  <->  Real-Time ML and LLM Optimization: Orchestrating Scalable Workflows in Distributed Commerce Environments
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Abadi et al. (2016): Tensorflow: A system for large-scale machine learning
+[2] MLIoT: An End-to-End Machine Learning System for the Internet-of-Things  <->  Looper: An End-to-End ML Platform for Product Decisions
+      - Abadi (2016): TensorFlow: A System for Large-Scale Machine Learning
+      - Jeremy Hermann and others. 2020. Meet Michelangelo: Uber's Machine Learning Platform. https://eng.uber.com/michelangelo-machine-learning-platform/.
+[2] Looper: An End-to-End ML Platform for Product Decisions  <->  Real-Time ML and LLM Optimization: Orchestrating Scalable Workflows in Distributed Commerce Environments
+      - Sculley (2015): Hidden technical debt in machine learning systems
+      - Abadi (2016): TensorFlow: A System for Large-Scale Machine Learning
+
+=== Genau 3 gemeinsame Referenz(en): 18 Paare ===
+[3] Engineering AI Systems: A Research Agenda  <->  Component-based Approach to Software Engineering of Machine Learning-enabled Systems
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+      - Lwakatare et al. (2019): A taxonomy of software engineering challenges for machine learning systems: An empirical investigation
+[3] Engineering AI Systems: A Research Agenda  <->  Operationalizing Machine Learning: An Interview Study
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+      - Lwakatare et al. (2019): A taxonomy of software engineering challenges for machine learning systems: An empirical investigation
+[3] ExeKG: Executable Knowledge Graph System for User-friendly Data Analytics  <->  SemFE: Facilitating ML Pipeline Development with Semantics
+      - Svetashova et al. (2020): Ontology-Enhanced Machine Learning: a Bosch Use Case of Welding Quality Monitoring
+      - Baader et al. (2003): The description logic handbook: Theory, implementation and applications
+      - Hitzler et al. (2009): OWL 2 web ontology language primer. W3C recommendation
+[3] ExeKG: Executable Knowledge Graph System for User-friendly Data Analytics  <->  SemML: Facilitating development of ML models for condition monitoring with semantics
+      - Svetashova et al. (2020): Ontology-Enhanced Machine Learning: a Bosch Use Case of Welding Quality Monitoring
+      - Zhou et al. (2020): Predicting Quality of Automated Welding with Machine Learning and Semantics: a Bosch Case Study
+      - Skjæveland et al. (2018): Practical ontology pattern instantiation, discovery, and maintenance with reasonable ontology templates
+[3] Marcelle: Composing Interactive Machine Learning Workflows and Interfaces  <->  MLIoT: An End-to-End Machine Learning System for the Internet-of-Things
+      - Abadi et al. (2016): TensorFlow: A System for Large-Scale Machine Learning
+      - Mcinnes et al. (2018): UMAP: Uniform Manifold Approximation and Projection
+      - Pedregosa et al. (2011): Scikit-learn: Machine learning in Python
+[3] MLOps for Medical Imaging: A Cloud-Edge architecture for Experiment Tracking and Model Evaluation  <->  A model-driven, metrics-based approach to assessing support for quality aspects in MLOps system architectures
+      - Kreuzberger et al. (2023): Machine learning operations (mlops): Overview, definition, and architecture
+      - Paleyes et al. (2022): Challenges in deploying machine learning: a survey of case studies
+      - Ruf et al. (2021): Demystifying mlops and presenting a recipe for the selection of open-source tools
+[3] MLOps for Medical Imaging: A Cloud-Edge architecture for Experiment Tracking and Model Evaluation  <->  Operationalizing Machine Learning: An Interview Study
+      - Zaharia et al. (2018): Accelerating the machine learning lifecycle with mlflow
+      - Kreuzberger et al. (2023): Machine learning operations (mlops): Overview, definition, and architecture
+      - Paleyes et al. (2022): Challenges in deploying machine learning: a survey of case studies
+[3] Software engineering patterns for machine learning applications (SEP4MLA): part 2  <->  Software Engineering Patterns for Machine Learning Applications (SEP4MLA) - Part 4 - ML Gateway Routing Architecture
+      - Kläs et al. (2018): Uncertainty in Machine Learning Applications: A Practice-Driven Classification of Uncertainty
+      - Gollapudi (2016): Practical Machine Learning
+      - Washizaki et al. (2020): Software Engineering Patterns for Machine Learning Applications (SEP4MLA)
+[3] Architecting ML-enabled systems: Challenges, best practices, and design decisions  <->  Component-based Approach to Software Engineering of Machine Learning-enabled Systems
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+      - Wan et al. (2019): How does machine learning change software development practices?
+[3] Architecting ML-enabled systems: Challenges, best practices, and design decisions  <->  Artifact and reference models for generative machine learning frameworks and build systems
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Abadi et al. (2016): {TensorFlow}: a system for {large-scale} machine learning
+      - Kusmenko et al. (2019): Modeling and training of neural processing systems
+[3] Architecting ML-enabled systems: Challenges, best practices, and design decisions  <->  Looper: An End-to-End ML Platform for Product Decisions
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Abadi et al. (2016): {TensorFlow}: a system for {large-scale} machine learning
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+[3] Software Architecture Best Practices for Enterprise Artificial Intelligence  <->  Looper: An End-to-End ML Platform for Product Decisions
+      - Sculley et al. (2015): Hidden Technical Debt in Machine Learning Systems
+      - Hermann et al. (2017): Meet Michelangeloȷ Uber's Machine learning platform
+      - Hazelwood et al. (2018): Applied Machine Learning at Facebookȷ A Datacenter Infrastructure Perspective
+[3] Component-based Approach to Software Engineering of Machine Learning-enabled Systems  <->  Operationalizing Machine Learning: An Interview Study
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+      - Lwakatare et al. (2019): A taxonomy of software engineering challenges for machine learning systems: An empirical investigation
+[3] Component-based Approach to Software Engineering of Machine Learning-enabled Systems  <->  Atomic Design for MLOps: A Modular Approach to Scalable and Reusable ML Pipelines
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+      - Arcaya et al. (2023): A joint study of the challenges, opportunities, and roadmap of mlops and aiops: A systematic survey
+[3] A Joint Study of the Challenges, Opportunities, and Roadmap of MLOps and AIOps: A Systematic Survey  <->  Atomic Design for MLOps: A Modular Approach to Scalable and Reusable ML Pipelines
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+      - Dang et al. (2019): AIOps: Real-world challenges and research innovations
+      - Rijal et al. (2022): AIOps: A multivocal literature review
+[3] A model-driven, metrics-based approach to assessing support for quality aspects in MLOps system architectures  <->  Looper: An End-to-End ML Platform for Product Decisions
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+      - Paleyes et al. (2020): Challenges in deploying machine learning: A survey of case studies
+[3] Operationalizing Machine Learning: An Interview Study  <->  Architectural Design Decisions for Machine Learning Deployment
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Mäkinen et al. (2021): Who needs mlops: What data scientists seek to accomplish and how can mlops help?
+      - Lwakatare et al. (2019): A taxonomy of software engineering challenges for machine learning systems: An empirical investigation
+[3] Artifact and reference models for generative machine learning frameworks and build systems  <->  MLIoT: An End-to-End Machine Learning System for the Internet-of-Things
+      - Abadi et al. (2016): Tensorflow: A system for large-scale machine learning
+      - Lecun et al. (2010): MNIST handwritten digit database
+      - Zaharia et al. (2018): Accelerating the Machine Learning Lifecycle with MLflow
+
+=== Genau 4 gemeinsame Referenz(en): 2 Paare ===
+[4] Component-based Approach to Software Engineering of Machine Learning-enabled Systems  <->  A model-driven, metrics-based approach to assessing support for quality aspects in MLOps system architectures
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+      - John et al. (2022): Architectural design decisions for machine learning deployment
+      - Rahman et al. (2019): Machine learning software engineering in practice: An industrial case study
+[4] Operationalizing Machine Learning: An Interview Study  <->  Looper: An End-to-End ML Platform for Product Decisions
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+      - Paleyes et al. (2022): Challenges in deploying machine learning: A survey of case studies
+      - Sambasivan et al. (2021): everyone wants to do the model work, not the data work": Data cascades in high-stakes ai
+
+=== Genau 5 gemeinsame Referenz(en): 4 Paare ===
+[5] MLOps pipeline generation for reinforcement learning: A low-code approach using large language models  <->  A model-driven, metrics-based approach to assessing support for quality aspects in MLOps system architectures
+      - Warnett et al. (2022): Architectural design decisions for machine learning deployment
+      - Bass et al. (2015): DevOps: A Software Architect's Perspective
+      - Humble et al. (2010): Continuous Delivery: Reliable Software Releases through Build, Test, and Deployment Automation
+      - Warnett et al. (2022): Architectural design decisions for the machine learning workflow
+      - Zhou et al. (2020): Towards MLOps: a case study of ML pipeline platform
+[5] A Joint Study of the Challenges, Opportunities, and Roadmap of MLOps and AIOps: A Systematic Survey  <->  A model-driven, metrics-based approach to assessing support for quality aspects in MLOps system architectures
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+      - Kreuzberger et al. (2023): Machine learning operations (MLOps): Overview, definition, and architecture
+      - Lima et al. (2022): MLOps: Practices, maturity models, roles, tools, and challenges-a systematic literature review
+      - Symeonidis et al. (2022): MLOps-definitions, tools and challenges
+      - Tamburri (2020): Sustainable MLOps: Trends and challenges
+[5] A Joint Study of the Challenges, Opportunities, and Roadmap of MLOps and AIOps: A Systematic Survey  <->  Operationalizing Machine Learning: An Interview Study
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+      - Meenu et al. (2021): Towards MLOps: A framework and maturity model
+      - Kreuzberger et al. (2023): Machine learning operations (MLOps): Overview, definition, and architecture
+      - Mäkinen et al. (2021): Who needs MLOps: What data scientists seek to accomplish and how can MLOps help?
+      - Polyzotis et al. (2018): Data lifecycle challenges in production machine learning: A survey
+[5] A model-driven, metrics-based approach to assessing support for quality aspects in MLOps system architectures  <->  Operationalizing Machine Learning: An Interview Study
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Amershi et al. (2019): Software engineering for machine learning: A case study
+      - Kreuzberger et al. (2023): Machine learning operations (MLOps): Overview, definition, and architecture
+      - Paleyes et al. (2020): Challenges in deploying machine learning: A survey of case studies
+      - Garg et al. (2021): On continuous integration / continuous delivery for automated deployment of machine learning models using MLOps
+
+=== Genau 7 gemeinsame Referenz(en): 1 Paare ===
+[7] A model-driven, metrics-based approach to assessing support for quality aspects in MLOps system architectures  <->  Architectural Design Decisions for Machine Learning Deployment
+      - Sculley et al. (2015): Hidden technical debt in machine learning systems
+      - Warnett et al. (2022): Architectural design decisions for machine learning deployment: Dataset and code
+      - Corbin et al. (1990): Grounded theory research: Procedures, canons, and evaluative criteria
+      - Glaser et al. (1967): The Discovery of Grounded Theory: Strategies for Qualitative Research
+      - Humble et al. (2010): Continuous Delivery: Reliable Software Releases through Build, Test, and Deployment Automation
+      - Strauss et al. (1998): Basics of Qualitative Research: Techniques and Procedures for Developing Grounded Theory
+      - Warnett et al. (2022): Architectural design decisions for the machine learning workflow
+
+=== Genau 15 gemeinsame Referenz(en): 1 Paare ===
+[15] Software engineering patterns for machine learning applications (SEP4MLA): part 2  <->  Studying Software Engineering Patterns for Designing Machine Learning Systems
+      - Sculley et al. (2015): Hidden Technical Debt in Machine Learning Systems
+      - Wu et al. (2019): Machine Learning at Facebook: Understanding Inference at the Edge
+      - Kläs et al. (2018): Uncertainty in Machine Learning Applications: A Practice-Driven Classification of Uncertainty
+      - Yokoyama (2019): Machine Learning System Architectural Pattern for Improving Operational Stability
+      - Google (2017): Federated Learning: Collaborative Machine Learning without Centralized Training Data
+      - Blog (2018): A Design Pattern for Explainability and Reproducibility in Production ML
+      - Menon (2017): Demystifying Data Lake Architecture
+      - Smith (2017): Exploring Development Patterns in Data Science
+      - Singh (2019): Architecture of Data Lake
+      - Tyagi (2017): From Insights to Value -Building a Modern Logical Data Lake to Drive User Adoption and Business Value
+      - Packt (2017): Lambda Architecture Pattern
+      - Rahman et al. (2019): Machine Learning Software Engineering in Practice: An Industrial Case Study
+      - Amershi et al. (2019): Software engineering for machine learning: a case study
+      - Gollapudi (2016): Practical Machine Learning
+      - Basak (2017): Stream Analytics with Microsoft Azure: Real-time data processing for quick insights using Azure Stream Analytics
+
+=== Genau 16 gemeinsame Referenz(en): 3 Paare ===
+[16] SemFE: Facilitating ML Pipeline Development with Semantics  <->  SemML: Facilitating development of ML models for condition monitoring with semantics
+      - Kagermann (2015): Change through digitization -value creation in the age of industry 4.0. In Management of Permanent Change
+      - Chand et al. (2010): What is smart manufacturing
+      - Wuest (2016): Machine Learning in Manufacturing: Advantages, Challenges, and Applications
+      - Mikhaylov et al. (2019): High accuracy beam splitting using SLM combined with ML algorithms
+      - Zhou et al. (2019): Improving root cause analysis by detecting and removing transient changes in oscillatory time series with application to a 1,3-butadiene process
+      - Svetashova et al. (2020): Ontology-enhanced machine learning: a Bosch use case of welding quality monitoring
+      - Kharlamov et al. (2016): Capturing industrial information models with ontologies and constraints
+      - Kharlamov et al. (2019): An ontology-mediated analytics-aware approach to support monitoring and diagnostics of static and streaming data
+      - Kharlamov et al. (2017): Ontology based data access in statoil
+      - Kharlamov et al. (2017): Semantic access to streaming and static data at Siemens
+      - Horrocks et al. (2016): Using semantic technology to tame the data variety challenge
+      - Soylu et al. (2018): OptiqueVQS: A visual query system over ontologies for industry
+      - Ringsquandl et al. (2018): Eventenhanced learning for KG completion
+      - Kharlamov et al. (2019): Semantically-enhanced rule-based diagnostics for industrial Internet of Things: The SDRL language and case study for Siemens trains and turbines
+      - Fayyad et al. (1996): From data mining to knowledge discovery in databases
+      - Mikut (2006): Data mining in medical time series
+[16] Software engineering for responsible AI: an empirical study and operationalised patterns  <->  Towards a roadmap on software engineering for responsible AI
+      - Caldas (2019): LEAF: A Benchmark for Federated Settings
+      - Avizienis (2004): Basic Concepts and Taxonomy of Dependable and Secure Computing
+      - Aws (2019): Amazon SageMaker Model Monitor
+      - Baidu (2018): Baidu Apollo minibus
+      - Bosch (2019): From Efficiency to Effectiveness: Delivering Business Value Through Software
+      - Falco et al. (2020): A Distributed "Black Box" Audit Trail Design Specification for Connected and Automated Vehicle Data and Software Assurance
+      - Falco (2021): Governing AI safety through independent audits
+      - Fjeld (2020): Principled artificial intelligence: Mapping consensus in ethical and rights-based approaches to principles for AI
+      - Jobin et al. (2019): The global landscape of AI ethics guidelines
+      - Kubeflow (2018): Kubeflow
+      - Lima et al. (2021): Human Perceptions on Moral Responsibility of AI
+      - Madaio (2020): Co-designing checklists to understand organizational challenges and opportunities around fairness in AI
+      - Mehrabi (2021): A Survey on Bias and Fairness in Machine Learning
+      - Tesla (2015): Tesla autopilot
+      - The United States Department of Commerce. 2021. The Minimum Elements For a Software Bill of Materials (SBOM). https://www.ntia.doc.gov/files/ntia/publications/sbom_minimum_elements_report. pdf
+      - Winfield et al. (2017): The Case for an Ethical Black Box
+[16] Software engineering for responsible AI: an empirical study and operationalised patterns  <->  Responsible AI Pattern Catalogue: A Collection of Best Practices for AI Governance and Engineering
+      - Sin et al. (2021): FLRA: A Reference Architecture for Federated Learning Systems
+      - Muccini et al. (2021): Software Architecture for ML-based Systems: What Exists and What Lies Ahead
+      - A (2019): Black Box Fairness Testing of Machine Learning Models
+      - A (2021): Legal requirements on explainability in machine learning
+      - Dosovitskiy (2017): CARLA: An Open Urban Driving Simulator
+      - Falco et al. (2020): A Distributed "Black Box" Audit Trail Design Specification for Connected and Automated Vehicle Data and Software Assurance
+      - Falco (2021): Governing AI safety through independent audits
+      - Fjeld (2020): Principled artificial intelligence: Mapping consensus in ethical and rights-based approaches to principles for AI
+      - Gebru (2020): Datasheets for Datasets
+      - Jobin et al. (2019): The global landscape of AI ethics guidelines
+      - Arnold (2019): FactSheets: Increasing trust in AI services through supplier's declarations of conformity
+      - Mehrabi (2021): A Survey on Bias and Fairness in Machine Learning
+      - OECD. 2021. Tools for trustworthy AI. https://www.oecd-ilibrary.org/content/paper/008232ec-en
+      - The United States Department of Commerce. 2021. The Minimum Elements For a Software Bill of Materials (SBOM). https://www.ntia.doc.gov/files/ntia/publications/sbom_minimum_elements_report. pdf
+      - Winfield et al. (2017): The Case for an Ethical Black Box
+      - Xie et al. (2020): Fairness Testing of Machine Learning Models Using Deep Reinforcement Learning
+
+=== Genau 52 gemeinsame Referenz(en): 1 Paare ===
+[52] Towards a roadmap on software engineering for responsible AI  <->  Responsible AI Pattern Catalogue: A Collection of Best Practices for AI Governance and Engineering
+      - Amershi (2019): Software engineering for machine learning: A case study
+      - Kitchenham et al. (2007): Guidelines for performing systematic literature reviews in software engineering
+      - Falco et al. (2020): A distributed 'black box'audit trail design specification for connected and automated vehicle data and software assurance
+      - Falco (2021): Governing ai safety through independent audits
+      - Fjeld (2020): Principled artificial intelligence: Mapping consensus in ethical and rights-based approaches to principles for ai
+      - Jobin et al. (2019): The global landscape of ai ethics guidelines
+      - Mehrabi et al. (2019): A survey on bias and fairness in machine learning
+      - The United States Department of Commerce, "The minimum elements for a software bill of materials (sbom)," 2021. [Online]. Available: https://www.ntia.doc.gov/files/ntia/publications/sbom minimum elements report.pdf
+      - Winfield et al. (2017): The case for an ethical black box
+      - Shneiderman (2020): Bridging the gap between ethics and practice: Guidelines for reliable, safe, and trustworthy human-centered ai systems
+      - Borg (2021): Four investment areas for ethical ai: Transdisciplinary opportunities to close the publication-topractice gap
+      - Ibáñez et al. (2021): Operationalising ai ethics: how are companies bridging the gap between practice and principles? an exploratory study
+      - Zicari (2021): Z-inspection®: A process to assess trustworthy ai
+      - S (2019): Towards an artificial intelligence maturity model: From science fiction to business facts
+      - P (2021): Developing an artificial intelligence maturity model for auditing
+      - Cihon et al. (2021): Ai certification: Advancing ethical practice by reducing information asymmetries
+      - Eitel-Porter (2021): Beyond the promise: implementing ethical ai
+      - A. Jacovi, A. Marasović, T. Miller, and Y. Goldberg, "Formalizing trust in artificial intelligence: Prerequisites, causes and goals of human trust in ai," in FAccT '21, 2021, p. 624-635.
+      - M. S. A. Lee and J. Singh, "Risk identification questionnaire for detecting unintended bias in the machine learning development lifecycle," in AIES'21, 2021, p. 704-714.
+      - B (2021): The ethics of artificial intelligence in pathology and laboratory medicine: Principles and practice
+      - W (2021): How can human values be addressed in agile methods? a case study on safe
+      - Papagiannidis (2021): Deploying ai governance practices: A revelatory case study
+      - B (2020): Towards accountability for machine learning datasets: Practices from software engineering and infrastructure
+      - Chu (2021): A decentralized approach towards responsible ai in social ecosystems
+      - Society et al. (2014): Guide to the software engineering body of knowledge (swebok (r))
+      - Halme (2021): How to write ethical user stories? impacts of the eccola method
+      - Vogelsang et al. (2019): Requirements engineering for machine learning: Perspectives from data scientists
+      - Ebert et al. (2019): Validation of autonomous systems
+      - Bilstrup (2020): Staging Reflections on Ethical Dilemmas in Machine Learning: A Card-Based Design Workshop for High School Students
+      - Umbrello (2021): The role of engineers in harmonising human values for ai systems design
+      - M (2019): Accountable system design architecture for embodied ai: a focus on physical human support robots
+      - Fish et al. (2021): Reflexive design for fairness and other human values in formal models
+      - Naja et al. (2021): A semantic framework to support ai system accountability and audit
+      - Sekiguchi et al. (2020): Organic and dynamic tool for use with knowledge base of ai ethics for promoting engineers' practice of ethical ai design
+      - Anderson et al. (2014): Geneth: a general ethical dilemma analyzer
+      - S. et. al., "Simulation driven design and test for safety of ai based autonomous vehicles," in CVPRW'21, 2021, pp. 122-128.
+      - Q (2021): Question-driven design process for explainable ai user experiences
+      - Larasati et al. (2021): Ai healthcare system interface: Explanation design for non-expert user trust
+      - Jentzsch (2019): Conversational interfaces for explainable ai: a human-centred approach
+      - Luxton (2014): Recommendations for the ethical use and design of artificial intelligent care providers
+      - Six et al. (2022): Saiaas: A blockchain-based solution for secure artificial intelligence as-a-service
+      - A. Chattopadhyay, A. Ali, and D. Thaxton, "Assessing the alignment of social robots with trustworthy ai design guidelines: A preliminary research study," in CODASPY'21, 2021, p. 325-327.
+      - Yap (2021): Towards certifying trustworthy machine learning systems
+      - Gauerhof et al. (2020): Assuring the safety of machine learning for pedestrian detection at crossings
+      - Barclay et al. (2019): Towards traceability in data ecosystems using a bill of materials model
+      - Martínez-Fernández et al. (2021): Developing and operating artificial intelligence models in trustworthy autonomous systems
+      - Vassilakopoulou (2020): Sociotechnical approach for accountability by design in ai systems
+      - Lavaei et al. (2021): Towards trustworthy ai: safe-visor architecture for uncertified controllers in stochastic cyber-physical systems
+      - Dai (2021): More reliable ai solution: Breast ultrasound diagnosis using multi-ai combination
+      - M. Nafreen, S. Bhattacharya, and L. Fiondella, "Architecture-based software reliability incorporating fault tolerant machine learning," in RAMS'20, 2020, pp. 1-6.
+      - Miguel et al. (2021): Putting accountability of ai systems into practice
+      - M (2020): Opening the software engineering toolbox for the assessment of trustworthy ai
+
+=== Genau 57 gemeinsame Referenz(en): 1 Paare ===
+[57] Modyn: Data-Centric Machine Learning Pipeline Orchestration  <->  Towards A Platform and Benchmark Suite for Model Training on Dynamic Datasets
+      - Modi et al. (2017): TFX: A TensorFlow-Based Production-Scale Machine Learning Platform
+      - Aljundi et al. (2019): Online Continual Learning with Maximal Interfered Retrieval
+      - Aljundi et al. (2019): Gradient based sample selection for online continual learning
+      - Amazon. 2023. Amazon SageMaker. https://docs.aws.amazon.com/sagemaker/index.html.
+      - Bang et al. (2021): Rainbow Memory: Continual Learning with a Memory of Diverse Samples
+      - Baylor et al. (2019): Continuous Training for Production ML in the TensorFlow Extended (TFX) Platform
+      - Bentoml (2023): BentoML: Github Organization
+      - Bhardwaj et al. (2022): Ekya: Continuous Learning of Video Analytics Models on Edge Compute Servers
+      - Biewald (2020): Experiment Tracking with Weights and Biases
+      - Bourtoule et al. (2021): Machine Unlearning
+      - Carbone et al. (2015): Apache Flink™: Stream and Batch Processing in a Single Engine
+      - Cauwenberghs et al. (2000): Incremental and Decremental Support Vector Machine Learning
+      - Chen et al. (2020): Developments in MLflow: A System to Accelerate the Machine Learning Lifecycle
+      - Criteo (2013): Download Terabyte Click Logs
+      - Deng et al. (2009): ImageNet: A large-scale hierarchical image database
+      - Diethe et al. (2018): Continual Learning in Practice
+      - Egg (2021): Online Learning for Recommendations at Grubhub
+      - European Union. 2016. Art. 17 GDPR: Right to erasure ('right to be forgotten'). https://gdpr.eu/article-17-right-to-be- forgotten/.
+      - Farabet et al. (2020): Presentation: Inside NVIDIA's AI Infrastructure for Self-driving Cars
+      - Hazelwood et al. (2018): Applied Machine Learning at Facebook: A Datacenter Infrastructure Perspective
+      - He et al. (2014): Practical Lessons from Predicting Clicks on Ads at Facebook
+      - Huyen (2020): Machine learning is going real-time
+      - Huyen (2022): Designing Machine Learning Systems
+      - Huyen (2022): Real-time machine learning: challenges and solutions
+      - Jia et al. (2021): Scalability vs. Utility: Do We Have to Sacrifice One for the Other in Data Importance Quantification
+      - Katharopoulos et al. (2018): Not All Samples Are Created Equal: Deep Learning with Importance Sampling
+      - Koh et al. (2022): Online Continual Learning on Class Incremental Blurry Task Configuration with Anytime Inference
+      - Krizhevsky et al. (2009): Learning multiple layers of features from tiny images
+      - Lazaridou et al. (2021): Mind the Gap: Assessing Temporal Generalization in Neural Language Models
+      - Lecun et al. (1998): Gradient-based learning applied to document recognition
+      - Li et al. (2021): Detecting and Adapting to Irregular Distribution Shifts in Bayesian Online Learning
+      - Lopez et al. (2017): Gradient Episodic Memory for Continual Learning
+      - Mindermann et al. (2022): Prioritized Training on Points that are Learnable, Worth Learning, and not yet Learnt
+      - Mirzasoleiman et al. (2020): Coresets for Data-efficient Training of Machine Learning Models
+      - Naumov et al. (2019): Deep Learning Recommendation Model for Personalization and Recommendation Systems
+      - Neptune (2023): Neptune.ai ML Metadata Store
+      - Nvidia (2024): NVIDIA DLRM Example Implementation
+      - Nvidia (2023): NVIDIA Triton Inference Server
+      - Paleyes et al. (2022): Challenges in Deploying Machine Learning: A Survey of Case Studies
+      - Polikar et al. (2001): Learn++: an incremental learning algorithm for supervised neural networks
+      - Pooladzandi et al. (2022): Adaptive Second Order Coresets for Dataefficient Machine Learning
+      - Prabhu et al. (2020): GDumb: A Simple Approach that Questions Our Progress in Continual Learning
+      - Rabanser et al. (2019): Failing Loudly: An Empirical Study of Methods for Detecting Dataset Shift
+      - Shankar et al. (2022): Rethinking Streaming Machine Learning Evaluation
+      - Sima et al. (2022): Ekko: A Large-Scale Deep Learning Recommender System with Low-Latency Model Update
+      - State of California, USA. 2018. Section 1798.130 CCPA. https://ccpa-info.com/california-consumer-privacy-act-full- text/.
+      - Strassenburg et al. (2023): Efficient Multi-Model Management
+      - Strassenburg et al. (2022): Efficiently Managing Deep Learning Models in a Distributed Environment
+      - Tahmasbi et al. (2021): DriftSurf: Stable-State / Reactive-State Learning under Concept Drift
+      - Tesla (2019): Tesla Autonomy Day
+      - Tobin (2021): Toward continual learning systems
+      - Vela et al. (2022): Temporal quality degradation in AI models
+      - Wu et al. (2022): A survey of human-in-theloop for machine learning
+      - Wu et al. (2019): Large Scale Incremental Learning
+      - Yao et al. (2022): Wild-Time: A Benchmark of in-the-Wild Distribution Shift over Time
+      - Zaharia et al. (2016): Apache Spark: a unified engine for big data processing
+      - Zhao et al. (2022): Understanding Data Storage and Ingestion for Large-Scale Deep Recommendation Model Training
+

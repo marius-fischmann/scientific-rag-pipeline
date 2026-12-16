@@ -2,7 +2,7 @@
 
 # Corpus Pipeline
 
-The pipeline turns the PDFs into the canonical representation of the corpus. It does not perform any RAG steps. Two variants exist side by side: [docling/](../corpus_creation_pipeline/docling/) and [grobid/](../corpus_creation_pipeline/grobid/). They share the input data, but each has its own scripts, its own `corpus_common.py`, and its own folders `data/interim/<variant>/` and `data/processed/<variant>/`.
+The pipeline turns the PDFs into the canonical representation of the corpus. It does not perform any RAG steps. Two variants exist side by side: [docling/](../corpus_pipeline/docling/) and [grobid/](../corpus_pipeline/grobid/). They share the input data, but each has its own scripts, its own `corpus_common.py`, and its own folders `data/interim/corpus_pipeline/<variant>/` and `data/processed/corpus_pipeline/<variant>/`.
 
 ```mermaid
 flowchart LR
@@ -17,12 +17,12 @@ flowchart LR
     s3["03_merge_*.py"]
     s4["04_review_hints.py"]
 
-    subgraph interim["data/interim/<variant> (intermediate)"]
+    subgraph interim["data/interim/corpus_pipeline/<variant> (intermediate)"]
         raw_json["*.json<br/>(raw parser output)"]
         docs["parsed_documents.jsonl<br/>(cleaned text and structure)"]
     end
 
-    subgraph processed["data/processed/<variant> (result)"]
+    subgraph processed["data/processed/corpus_pipeline/<variant> (result)"]
         corpus["canonical_corpus.jsonl<br/>(text + merged metadata)"]
     end
 
@@ -40,17 +40,17 @@ flowchart LR
 
 | Script | Input | Output | Purpose |
 |---|---|---|---|
-| `corpus_creation_pipeline/docling/01_extract_docling.py` | `data/raw/pdfs/` | `data/interim/docling/*.json` | Convert PDFs into Docling documents. Formula enrichment (formulas as LaTeX), code enrichment, and table structure recognition are enabled. |
-| `corpus_creation_pipeline/docling/02_parse_docling.py` | `data/interim/docling/*.json`, `data/raw/manual/docling_fixes.json` | `data/interim/docling/parsed_documents.jsonl` | Build the section hierarchy, assign stable `paragraph_id`s, and clean the text. Captions are placed at the figure or table position. Manual corrections are applied at the end. The details are listed below. |
-| `corpus_creation_pipeline/docling/03_merge_docling.py` | `data/interim/docling/parsed_documents.jsonl`, `data/raw/zotero/zotero_corpus.csv` | `data/processed/docling/canonical_corpus.jsonl` | Take abstracts and metadata from Zotero, with the parser filling only missing title or DOI. Matching by DOI, otherwise by normalized title. |
-| `corpus_creation_pipeline/docling/04_review_hints.py` | `data/processed/docling/canonical_corpus.jsonl` | `data/interim/docling/logs/review_hints.log` | Flag spots that should be checked manually, including words split by a space (`T HE`, `Inferen ce`) detected with the `pyspellchecker` word list. The data stays unchanged. |
-| `corpus_creation_pipeline/docling/00_run_all.py` | - | - | Runs steps 01 to 04 in order and stops on the first error. |
+| `corpus_pipeline/docling/01_extract_docling.py` | `data/raw/pdfs/` | `data/interim/corpus_pipeline/docling/*.json` | Convert PDFs into Docling documents. Formula enrichment (formulas as LaTeX), code enrichment, and table structure recognition are enabled. |
+| `corpus_pipeline/docling/02_parse_docling.py` | `data/interim/corpus_pipeline/docling/*.json`, `data/raw/manual/docling_fixes.json` | `data/interim/corpus_pipeline/docling/parsed_documents.jsonl` | Build the section hierarchy, assign stable `paragraph_id`s, and clean the text. Captions are placed at the figure or table position. Manual corrections are applied at the end. The details are listed below. |
+| `corpus_pipeline/docling/03_merge_docling.py` | `data/interim/corpus_pipeline/docling/parsed_documents.jsonl`, `data/raw/zotero/zotero_corpus.csv` | `data/processed/corpus_pipeline/docling/canonical_corpus.jsonl` | Take abstracts and metadata from Zotero, with the parser filling only missing title or DOI. Matching by DOI, otherwise by normalized title. |
+| `corpus_pipeline/docling/04_review_hints.py` | `data/processed/corpus_pipeline/docling/canonical_corpus.jsonl` | `data/interim/corpus_pipeline/docling/logs/review_hints.log` | Flag spots that should be checked manually, including words split by a space (`T HE`, `Inferen ce`) detected with the `pyspellchecker` word list. The data stays unchanged. |
+| `corpus_pipeline/docling/00_run_all.py` | - | - | Runs steps 01 to 04 in order and stops on the first error. |
 
 The scripts run from the repository root because the paths are relative. Shared logic (doc_id, document structure, Zotero matching and merge) lives in `corpus_common.py` of each variant.
 
 ## Steps (GROBID variant)
 
-The GROBID variant uses the same step layout with `grobid` in the file names. Step 01 sends each PDF to a GROBID server (`processFulltextDocument`, consolidation off, raw citations on) and stores the returned JSON under `data/interim/grobid/`. The server runs from `docker/compose.yaml` (image `grobid/grobid:0.9.1-crf`, port 8070). Its address can be set with `GROBID_SERVER`. Step 02 builds the same section hierarchy and cleaning as the Docling parse. It also links citations to the bibliography entries by their `b<n>` target, and the references list is written to the corpus.
+The GROBID variant uses the same step layout with `grobid` in the file names. Step 01 sends each PDF to a GROBID server (`processFulltextDocument`, consolidation off, raw citations on) and stores the returned JSON under `data/interim/corpus_pipeline/grobid/`. The server runs from `docker/compose.yaml` (image `grobid/grobid:0.9.1-crf`, port 8070). Its address can be set with `GROBID_SERVER`. Step 02 builds the same section hierarchy and cleaning as the Docling parse. It also links citations to the bibliography entries by their `b<n>` target, and the references list is written to the corpus.
 
 Manual corrections for this variant are read from `data/raw/manual/grobid_fixes.json`, with the same format as the Docling file.
 
@@ -58,23 +58,23 @@ Manual corrections for this variant are read from `data/raw/manual/grobid_fixes.
 
 ```bash
 uv sync
-uv run python corpus_creation_pipeline/docling/00_run_all.py
+uv run python corpus_pipeline/docling/00_run_all.py
 ```
 
 For GROBID, start the server first and then run:
 
 ```bash
 docker compose -f docker/compose.yaml up -d grobid
-uv run python corpus_creation_pipeline/grobid/00_run_all.py
+uv run python corpus_pipeline/grobid/00_run_all.py
 ```
 
 To run the Docling steps individually:
 
 ```bash
-uv run python corpus_creation_pipeline/docling/01_extract_docling.py
-uv run python corpus_creation_pipeline/docling/02_parse_docling.py
-uv run python corpus_creation_pipeline/docling/03_merge_docling.py
-uv run python corpus_creation_pipeline/docling/04_review_hints.py
+uv run python corpus_pipeline/docling/01_extract_docling.py
+uv run python corpus_pipeline/docling/02_parse_docling.py
+uv run python corpus_pipeline/docling/03_merge_docling.py
+uv run python corpus_pipeline/docling/04_review_hints.py
 ```
 
 Step 01 takes about 60 to 70 minutes on CPU for 10 PDFs in the Docling variant. Its output is reused, so run it again only when the PDFs change or the Docling options change.
@@ -89,19 +89,19 @@ Manual corrections are read from `data/raw/manual/docling_fixes.json`, keyed by 
 The GROBID parse uses the same junk section list, heading levels from the numbering, and manual corrections. Running headers are not removed, because the GROBID JSON has no page coordinates.
 
 
-## Document links (benchmark_creation)
+## Document links (benchmark_pipeline)
 
-`benchmark_creation/01_link_documents.py` is not part of the corpus pipeline. It is the first step of the later benchmark creation and is kept separate on purpose. It reads `data/processed/grobid/canonical_corpus.jsonl` and writes `data/processed/benchmark_creation/document_links.jsonl`, one row per (source, target) pair. A reference of a source document is matched to a corpus document by DOI first, then by normalized title. Self-links are skipped. `citation_count` counts the in-text citations of that reference (recursive over all sections). A link with `citation_count` 0 is listed in the bibliography but not cited in the text.
+`benchmark_pipeline/01_link_documents.py` is not part of the corpus pipeline. It is the first step of the benchmark construction and is kept separate on purpose. It reads `data/processed/corpus_pipeline/grobid/canonical_corpus.jsonl` and writes `data/processed/benchmark_pipeline/document_links.jsonl`, one row per (source, target) pair. A reference of a source document is matched to a corpus document by DOI first, then by normalized title. Self-links are skipped. `citation_count` counts the in-text citations of that reference (recursive over all sections). A link with `citation_count` 0 is listed in the bibliography but not cited in the text.
 
 Corpus documents without a Zotero match are not in the canonical corpus and therefore cannot be a link target.
 
-Bibliographic coupling is written to `data/processed/benchmark_creation/bibliographic_coupling.jsonl`, one row per unordered pair of corpus documents. Two documents are paired if they cite the same reference, identified by the same key as above (DOI, then normalized title). `shared_references` lists the reference titles and `shared_count` is their number. Coupling is independent of the direct links, so a pair can appear in one file, the other, or both. Because the reference lists are extracted automatically, a long list (for example 123 references for one paper) can include noise, so the shared references should be checked before they are used as benchmark evidence.
+Bibliographic coupling is written to `data/processed/benchmark_pipeline/bibliographic_coupling.jsonl`, one row per unordered pair of corpus documents. Two documents are paired if they cite the same reference, identified by the same key as above (DOI, then normalized title). `shared_references` lists the reference titles and `shared_count` is their number. Coupling is independent of the direct links, so a pair can appear in one file, the other, or both. Because the reference lists are extracted automatically, a long list (for example 123 references for one paper) can include noise, so the shared references should be checked before they are used as benchmark evidence.
 
 ## Evidence extraction prototype
 
-`benchmark_creation/02_extract_evidence.py` is a separate benchmark-creation
+`benchmark_pipeline/02_extract_evidence.py` is a separate benchmark-creation
 step for Level-3 evidence candidates. It reads
-`data/processed/grobid/canonical_corpus.jsonl` and processes each paper
+`data/processed/corpus_pipeline/grobid/canonical_corpus.jsonl` and processes each paper
 independently.
 
 ```text
@@ -117,7 +117,7 @@ canonical_corpus.jsonl
 The default command is limited to the three prototype documents:
 
 ```bash
-uv run python benchmark_creation/02_extract_evidence.py
+uv run python benchmark_pipeline/02_extract_evidence.py
 ```
 
 The extractor requires the official `copilot` command to be installed and
@@ -127,11 +127,11 @@ invalid responses or failed/timeout requests. Outputs are written to:
 
 | Data | Path |
 |---|---|
-| per-document results | `data/processed/evidence_extraction/documents/<doc_id>.json` |
-| flattened evidence catalog | `data/processed/evidence_extraction/evidence_catalog.jsonl` |
-| per-paper summary (status, focus, counts, AI credits, errors) | `data/processed/evidence_extraction/paper_summary.jsonl` |
-| raw prompts and CLI responses | `data/interim/evidence_extraction/raw/<prompt-version>/` |
-| processing log | `data/interim/evidence_extraction/logs/evidence_extraction.log` |
+| per-document results (git-ignored, detail record only) | `data/processed/benchmark_pipeline/evidence_extraction/full_v4/documents/<doc_id>.json` |
+| flattened evidence catalog (also the cache) | `data/processed/benchmark_pipeline/evidence_extraction/full_v4/evidence_catalog.jsonl` |
+| per-paper summary (status, focus, counts, AI credits, errors; also the cache) | `data/processed/benchmark_pipeline/evidence_extraction/full_v4/paper_summary.jsonl` |
+| raw prompts and CLI responses (git-ignored) | `data/interim/benchmark_pipeline/evidence_extraction/raw/<prompt-version>/` |
+| processing log (git-ignored) | `data/interim/benchmark_pipeline/evidence_extraction/logs/evidence_extraction.log` |
 
 Every catalog row carries `entity_corpus_doc_counts`: for each entity string,
 the number of corpus papers in which it occurs as a whole, case-insensitive
@@ -174,25 +174,25 @@ generate queries, or run the full 92-row corpus.
 
 ## Query composition prototype
 
-`benchmark_creation/03_compose_queries.py` composes one multi-document query per
+`benchmark_pipeline/03_compose_queries.py` composes one multi-document query per
 bridge pair. It reads the bridges with `manual_status` `pilot` from
-`data/interim/benchmark_creation/bridge_candidates.tsv`, looks up the two claims
+`data/raw/manual/bridge_candidates.tsv`, looks up the two claims
 in the v4 evidence catalog, and sends only these two claims to the Copilot CLI
-with `benchmark_creation/query_composition/prompts/query_composition_v2.txt`
+with `benchmark_pipeline/query_composition/prompts/query_composition_v2.txt`
 (default model `claude-haiku-5.5`). Results are written to
-`data/interim/benchmark_creation/composed_queries.jsonl` unless `--output` is set.
+`data/processed/benchmark_pipeline/composed_queries.jsonl` unless `--output` is set.
 Use `--prompt-version` and `--output` to keep runs with different prompts or models
 apart. The queries are not yet checked against the retrieval index or reviewed by hand.
 
 ```bash
-uv run python benchmark_creation/03_compose_queries.py
-uv run python benchmark_creation/03_compose_queries.py --model claude-sonnet-5.5 \
-  --prompt-version query-composition-v2 --output data/interim/benchmark_creation/composed_queries_v2_sonnet55.jsonl
+uv run python benchmark_pipeline/03_compose_queries.py
+uv run python benchmark_pipeline/03_compose_queries.py --model claude-sonnet-5.5 \
+  --prompt-version query-composition-v2 --output data/processed/benchmark_pipeline/composed_queries_v2_sonnet55.jsonl
 ```
 
 ## Single-source test prototype
 
-`benchmark_creation/04_single_source_test.py` runs the query through `shared/retrieval.py`
+`benchmark_pipeline/04_single_source_test.py` runs the query through `shared/retrieval.py`
 (top 10 chunks, full index). A paper covers a sub-need when one of its retrieved chunks
 contains the claim's `paragraph_id` or its verbatim `supporting_quote`. The verdicts are:
 
@@ -202,12 +202,12 @@ contains the claim's `paragraph_id` or its verbatim `supporting_quote`. The verd
   signal, not a failed query.
 
 ```bash
-uv run python benchmark_creation/04_single_source_test.py
+uv run python benchmark_pipeline/04_single_source_test.py
 ```
 
 ## Optional retrieval pipeline
 
-`rag_retrieval/` consumes the canonical GROBID corpus after corpus creation. It
+`retrieval_pipeline/` consumes the canonical GROBID corpus after corpus creation. It
 is a separate indexing layer and does not change the canonical corpus:
 
 ```mermaid
@@ -226,16 +226,26 @@ creation step also needs it. `03_search.py` only adds the command line interface
 Run the index build and a search from the repository root:
 
 ```bash
-uv run python rag_retrieval/00_run_all.py
-uv run python rag_retrieval/03_search.py "Which papers evaluate concept drift detection?"
+uv run python retrieval_pipeline/00_run_all.py
+uv run python retrieval_pipeline/03_search.py "Which papers evaluate concept drift detection?"
 ```
 
 The complete pipeline must be rerun after the canonical corpus changes. Papers
 are chunked rather than embedded as whole documents, because whole-paper
 embeddings lose topic specificity and exceed the practical context length of a
-small CPU embedding model. See [rag_retrieval/README.md](../rag_retrieval/README.md)
+small CPU embedding model. See [retrieval_pipeline/README.md](../retrieval_pipeline/README.md)
 for details.
 
 ## Data folder
 
-`data/` is ignored in `.gitignore`, with exceptions for `data/raw/manual/grobid_fixes.json` and the two link results in `data/processed/benchmark_creation/`. The files contain full text and metadata from third-party publications, so everything else, including retrieval chunks and vector data, stays out of git. The scripts regenerate everything, so nothing of your own is lost. The exception is the Zotero export: it has to be exported again from Zotero manually.
+Paths are grouped by pipeline: `data/{raw,interim,processed}/<pipeline>/`, where `<pipeline>` is `corpus_pipeline`, `benchmark_pipeline`, or `retrieval_pipeline`. Hand-made inputs live in `data/raw/manual/`.
+
+Git-ignored (not in the repository):
+
+- `data/raw/` apart from `data/raw/manual/`. This holds the paper PDFs in `data/raw/pdfs/`, which are copyrighted third-party publications, and the Zotero CSV export in `data/raw/zotero/`. Put them there after a fresh clone. Export the Zotero CSV again from Zotero (with `Abstract Note`), because `03_merge_docling.py` and `03_merge_grobid.py` read it.
+- `data/interim/corpus_pipeline/`: the intermediate Docling and GROBID output. The corpus scripts regenerate it from the PDFs. Exception: `data/interim/corpus_pipeline/docling/review/` (the review audit trail) is committed.
+- `data/processed/benchmark_pipeline/evidence_extraction/full_v4/documents/`: one JSON per paper, a detail record only. Not committed and not read back. The cache comes from the committed `paper_summary.jsonl` and `evidence_catalog.jsonl`, so a fresh clone reuses them without re-running the extraction.
+- `data/interim/benchmark_pipeline/evidence_extraction/`: raw prompts, CLI responses, and the log.
+- `data/scratch/`: ad-hoc probe runs.
+
+Everything else under `data/` is committed. This includes the final results (`data/processed/`), the aggregate evidence catalog and paper summary, and the retrieval chunks and index (`data/interim/retrieval_pipeline/`, `data/processed/retrieval_pipeline/`).

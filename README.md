@@ -5,15 +5,16 @@ Builds the canonical corpus for a RAG benchmark on scientific full-text papers. 
 ## Repository layout
 
 ```
-corpus_creation_pipeline/
+corpus_pipeline/
   docling/               Docling variant: numbered scripts, shared helpers
   grobid/                GROBID variant: numbered scripts, shared helpers
-benchmark_creation/      Later benchmark step: links between corpus documents (separate from the corpus pipeline)
-rag_retrieval/           Optional local CPU retrieval over the canonical corpus
-shared/                  Code used by more than one use case (vector search in retrieval.py)
+benchmark_pipeline/      Benchmark construction: document links, evidence extraction, query composition, single-source test
+retrieval_pipeline/      Optional local CPU retrieval over the canonical corpus
+shared/                  Code used by more than one pipeline (vector search in retrieval.py, Copilot CLI wrapper in copilot_cli.py)
+tests/                   All unit tests
 docker/compose.yaml      GROBID server (needed for the grobid variant only)
 docs/pipeline.md         pipeline diagram, steps, and run commands
-data/                    raw input, intermediate and final results (git-ignored, except the small files listed in docs/pipeline.md)
+data/                    raw input, intermediate and final results per pipeline (see the data policy in docs/pipeline.md)
 AGENTS.md                coding and structure rules for this repository
 ```
 
@@ -43,40 +44,40 @@ The server address can be changed with the environment variable `GROBID_SERVER` 
 Run a whole variant from the repository root:
 
 ```bash
-uv run python corpus_creation_pipeline/docling/00_run_all.py
-uv run python corpus_creation_pipeline/grobid/00_run_all.py
+uv run python corpus_pipeline/docling/00_run_all.py
+uv run python corpus_pipeline/grobid/00_run_all.py
 ```
 
 Or run the steps individually, in this order (shown for Docling; GROBID uses the same step names with `grobid`):
 
 ```bash
-uv run python corpus_creation_pipeline/docling/01_extract_docling.py
-uv run python corpus_creation_pipeline/docling/02_parse_docling.py
-uv run python corpus_creation_pipeline/docling/03_merge_docling.py
-uv run python corpus_creation_pipeline/docling/04_review_hints.py
+uv run python corpus_pipeline/docling/01_extract_docling.py
+uv run python corpus_pipeline/docling/02_parse_docling.py
+uv run python corpus_pipeline/docling/03_merge_docling.py
+uv run python corpus_pipeline/docling/04_review_hints.py
 ```
 
 | Script | Docling output | GROBID output |
 |---|---|---|
 | `00_run_all.py` | runs steps 01 to 04 in order, stops on the first error | same |
-| `01_extract_*.py` | `data/interim/docling/*.json` (raw Docling documents) | `data/interim/grobid/*.json` and `*.grobid.tei.xml` |
-| `02_parse_*.py` | `data/interim/docling/parsed_documents.jsonl` | `data/interim/grobid/parsed_documents.jsonl` |
-| `03_merge_*.py` | `data/processed/docling/canonical_corpus.jsonl` | `data/processed/grobid/canonical_corpus.jsonl` |
-| `04_review_hints.py` | `data/interim/docling/logs/review_hints.log` | `data/interim/grobid/logs/review_hints.log` |
+| `01_extract_*.py` | `data/interim/corpus_pipeline/docling/*.json` (raw Docling documents) | `data/interim/corpus_pipeline/grobid/*.json` and `*.grobid.tei.xml` |
+| `02_parse_*.py` | `data/interim/corpus_pipeline/docling/parsed_documents.jsonl` | `data/interim/corpus_pipeline/grobid/parsed_documents.jsonl` |
+| `03_merge_*.py` | `data/processed/corpus_pipeline/docling/canonical_corpus.jsonl` | `data/processed/corpus_pipeline/grobid/canonical_corpus.jsonl` |
+| `04_review_hints.py` | `data/interim/corpus_pipeline/docling/logs/review_hints.log` | `data/interim/corpus_pipeline/grobid/logs/review_hints.log` |
 
-Inputs: PDFs in `data/raw/pdfs/` (GROBID variant: `data/raw/korpus_paper_pdfs_full/`), the Zotero export `data/raw/zotero/zotero_corpus.csv` (CSV export including `Abstract Note`), and the manual corrections `data/raw/manual/docling_fixes.json` or `data/raw/manual/grobid_fixes.json`.
+Inputs: PDFs in `data/raw/pdfs/` (both variants read the same folder), the Zotero export `data/raw/zotero/zotero_corpus.csv` (CSV export including `Abstract Note`), and the manual corrections `data/raw/manual/docling_fixes.json` or `data/raw/manual/grobid_fixes.json`.
 
 Document links (which corpus papers cite each other) are built from the GROBID canonical corpus after the pipeline has run:
 
 ```bash
-uv run python benchmark_creation/01_link_documents.py
+uv run python benchmark_pipeline/01_link_documents.py
 ```
 
-The outputs are `data/processed/benchmark_creation/document_links.jsonl` (direct citations) and `data/processed/benchmark_creation/bibliographic_coupling.jsonl` (pairs of papers that cite the same reference).
+The outputs are `data/processed/benchmark_pipeline/document_links.jsonl` (direct citations) and `data/processed/benchmark_pipeline/bibliographic_coupling.jsonl` (pairs of papers that cite the same reference).
 
 ## Evidence extraction prototype
 
-`benchmark_creation/02_extract_evidence.py` extracts evidence candidates from
+`benchmark_pipeline/02_extract_evidence.py` extracts evidence candidates from
 individual papers in the GROBID canonical corpus. The default run processes
 exactly three explicitly selected papers and does not generate queries or combine
 evidence across documents.
@@ -85,22 +86,22 @@ The prototype requires the official GitHub Copilot CLI and a completed CLI
 login. It uses `claude-haiku-5.5` explicitly by default and can be invoked with:
 
 ```bash
-uv run python benchmark_creation/02_extract_evidence.py
+uv run python benchmark_pipeline/02_extract_evidence.py
 ```
 
 Use another model or explicit paper IDs if needed:
 
 ```bash
-uv run python benchmark_creation/02_extract_evidence.py \
+uv run python benchmark_pipeline/02_extract_evidence.py \
   --model claude-haiku-5.5 \
   --doc-ids <paper-id-1> <paper-id-2> <paper-id-3>
 ```
 
 Each document result is written below
-`data/processed/evidence_extraction/documents/`. Validated candidates are also
-flattened into `data/processed/evidence_extraction/evidence_catalog.jsonl`.
+`data/processed/benchmark_pipeline/evidence_extraction/full_v4/documents/`. Validated candidates are also
+flattened into `data/processed/benchmark_pipeline/evidence_extraction/full_v4/evidence_catalog.jsonl`.
 Raw CLI responses, prompts, errors, and logs remain under
-`data/interim/evidence_extraction/`. Each raw attempt includes the Copilot CLI
+`data/interim/benchmark_pipeline/evidence_extraction/`. Each raw attempt includes the Copilot CLI
 usage report. Per-document results aggregate token counts, cache usage, API
 duration, premium request cost, and AI credits across all attempts. Existing
 outputs are used as cache entries unless `--force` is supplied. Re-run with
@@ -111,47 +112,47 @@ Use `--prompt` and `--prompt-version` to try another prompt, for example the
 capped v2 prompt:
 
 ```bash
-uv run python benchmark_creation/02_extract_evidence.py \
-  --prompt benchmark_creation/evidence_extraction/prompts/evidence_extraction_v2.txt \
+uv run python benchmark_pipeline/02_extract_evidence.py \
+  --prompt benchmark_pipeline/evidence_extraction/prompts/evidence_extraction_v2.txt \
   --prompt-version evidence-extraction-v2 \
   --doc-ids <paper-id-1> <paper-id-2>
 ```
 
 ## Query composition prototype
 
-`benchmark_creation/03_compose_queries.py` turns the pilot bridge pairs in
-`data/interim/benchmark_creation/bridge_candidates.tsv` into one query each. Only
+`benchmark_pipeline/03_compose_queries.py` turns the pilot bridge pairs in
+`data/raw/manual/bridge_candidates.tsv` into one query each. Only
 the two claims go to the Copilot CLI. The output is
-`data/interim/benchmark_creation/composed_queries.jsonl` by default (prompt v2,
+`data/processed/benchmark_pipeline/composed_queries.jsonl` by default (prompt v2,
 `--model`, `--prompt-version` and `--output` select other runs). The queries have not
 been checked by the single-source test yet.
 
 ## Single-source test prototype
 
-`benchmark_creation/04_single_source_test.py` checks each composed query against the
+`benchmark_pipeline/04_single_source_test.py` checks each composed query against the
 chunk index (top 10). A query is `discard_single_source` if one paper covers both
 sub-needs, `missing_aspect` if a sub-need is not retrieved, and `pass` otherwise.
-Results go to `data/interim/benchmark_creation/single_source_test.jsonl`.
+Results go to `data/processed/benchmark_pipeline/single_source_test.jsonl`.
 
 ```bash
-uv run python benchmark_creation/04_single_source_test.py
+uv run python benchmark_pipeline/04_single_source_test.py
 ```
 
 ## Optional retrieval
 
-The separate `rag_retrieval/` pipeline chunks the canonical GROBID corpus, builds
+The separate `retrieval_pipeline/` pipeline chunks the canonical GROBID corpus, builds
 a local CPU embedding index with LanceDB, and supports semantic search. It is not
 part of corpus creation or benchmark construction:
 
 ```bash
-uv run python rag_retrieval/00_run_all.py
-uv run python rag_retrieval/03_search.py "What approaches reduce GPU memory usage during training?"
+uv run python retrieval_pipeline/00_run_all.py
+uv run python retrieval_pipeline/03_search.py "What approaches reduce GPU memory usage during training?"
 ```
 
 Search results are printed to the terminal and saved as readable JSON under
-`data/interim/rag_retrieval/last_retrieval.json`.
+`data/interim/retrieval_pipeline/last_retrieval.json`.
 
-See [rag_retrieval/README.md](rag_retrieval/README.md) for the chunking model,
+See [retrieval_pipeline/README.md](retrieval_pipeline/README.md) for the chunking model,
 outputs, and practical considerations.
 
 Details, the flow diagram, and the data policy are in [docs/pipeline.md](docs/pipeline.md). Coding rules are in [AGENTS.md](AGENTS.md).
