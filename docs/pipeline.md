@@ -89,6 +89,38 @@ Manual corrections are read from `data/raw/manual/docling_fixes.json`, keyed by 
 The GROBID parse uses the same junk section list, heading levels from the numbering, and manual corrections. Running headers are not removed, because the GROBID JSON has no page coordinates.
 
 
+## Benchmark construction process
+
+The benchmark asks for queries that need evidence from at least two papers. Natural information needs usually share a specific topic, so the process first finds paper pairs that are likely to be thematically close, then looks for shared anchors in those pairs, and only then builds queries. Every step is automated first. Manual steps are added later, where experiments show they are needed.
+
+```mermaid
+flowchart TD
+    corpus["canonical_corpus.jsonl<br/>(GROBID variant)"]
+    s1["1. Pair finding<br/>01_link_documents.py<br/>(implemented)"]
+    s2["2. Anchor identification<br/>benchmark_pipeline/anchor_identification/<br/>(planned)"]
+    s3["3. Evidence extraction per anchor<br/>02_extract_evidence.py<br/>(to be steered by anchors)"]
+    s4["4. Single-paper queries<br/>from anchor evidence<br/>(planned)"]
+    s5["5. Multi-document queries<br/>03_compose_queries.py<br/>(to be based on anchors)"]
+    s6["6. Single-source test<br/>04_single_source_test.py<br/>(validates step 5)"]
+
+    corpus --> s1
+    s1 -->|"pairs: coupling and direct links"| s2
+    s2 -->|"anchors per pair, with claims"| s3
+    s3 -->|"evidence per anchor and paper"| s4
+    s4 -->|"building blocks"| s5
+    s2 --> s5
+    s5 -->|"composed queries"| s6
+```
+
+1. **Pair finding.** Paper pairs are taken from bibliographic coupling (shared references) and direct links. Coupling is computed before the anchors. It is a cheap, broad filter that raises the chance of thematically close pairs. Details are in the next section.
+2. **Anchor identification (planned, name agreed).** For each pair, find the shared anchors. An anchor is a specific concept that both papers refer to: a research object, a method, a result, or a specific shared topic. It is not a generic term such as "scalability" alone. For each anchor, find the claims in each paper that relate to it. Output: anchors per pair, each with the claims from both papers.
+3. **Evidence extraction per anchor.** Text passages that support the anchor claims are identified in each paper. This step is currently run per paper without anchors (see [Evidence extraction prototype](#evidence-extraction-prototype)). It will be steered by the anchors, so that the evidence is thematically connected across the pair.
+4. **Single-paper queries (planned).** Queries that one paper can answer are built from the anchor evidence. They are the building blocks for the multi-document queries in step 5.
+5. **Multi-document queries.** Single-paper queries of a pair are combined into a query that needs evidence from both papers. The anchors are the basis for this combination. The current composition step still uses the pilot bridge pairs from [bridge_candidates.tsv](../data/raw/manual/bridge_candidates.tsv) and a verbatim shared-entity check. Both are placeholders until the anchor step replaces them.
+6. **Single-source test (validation).** Runs last, on the composed multi-document queries from step 5. It checks that each query really needs two papers: a query is discarded if one paper covers both sub-needs. This makes sure that only true multi-document queries remain in the benchmark.
+
+Open decisions are made by experiment: which steps stay automated, where a manual review step is inserted, and the folder layout. The anchor step starts in its own folder `benchmark_pipeline/anchor_identification/` with data under `data/processed/benchmark_pipeline/anchor_identification/`. The layout is revised when a different structure works better.
+
 ## Document links (benchmark_pipeline)
 
 `benchmark_pipeline/01_link_documents.py` is not part of the corpus pipeline. It is the first step of the benchmark construction and is kept separate on purpose. It reads `data/processed/corpus_pipeline/grobid/canonical_corpus.jsonl` and writes `data/processed/benchmark_pipeline/document_links.jsonl`, one row per (source, target) pair. A reference of a source document is matched to a corpus document by DOI first, then by normalized title. Self-links are skipped. `citation_count` counts the in-text citations of that reference (recursive over all sections). A link with `citation_count` 0 is listed in the bibliography but not cited in the text.

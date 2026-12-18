@@ -2,6 +2,32 @@
 
 Rules for changes in this repository. The goal is a uniform codebase with clear patterns.
 
+## Project goal
+
+Goal: an evaluation benchmark for RAG systems in the context of scientific literature analysis.
+
+Focus: the benchmark evaluates retrieval performance when user queries require evidence from AT LEAST TWO different scientific papers.
+
+Components of the benchmark:
+
+1. **Corpus**
+   - About 100 scientific papers.
+   - Canonical corpus representation (S2ORC-like format).
+   - Structured, granular text blocks (title, abstract, sections, etc.).
+2. **Queries**
+   - Complex comparative queries that integrate knowledge from at least 2 papers.
+   - Example format: "Compare [method/concept A from paper X] with [method/concept B from paper Y]. What are the differences?"
+3. **Ground truth**
+   - For each query: the set of relevant text passages (passage IDs + paper IDs).
+   - At least 2 papers per query, some with several passages per paper.
+   - Each passage annotated with a relevance grade (required / supporting).
+4. **Evaluation metrics and scripts**
+   - Scripts that score retrieval results against the ground truth.
+   - Metrics such as Recall@k, Precision@k, MRR, nDCG.
+   - Specific to multi-document queries, e.g. "retrieves at least 1 passage from paper A AND at least 1 from paper B".
+
+Output: JSON/CSV with results, metrics per query, and aggregated statistics.
+
 ## Scope
 
 This repository builds the canonical corpus for a RAG benchmark: PDF → Docling or GROBID → parsing → Zotero merge → `canonical_corpus.jsonl`. It also contains the steps that build and check the benchmark itself: evidence extraction, multi-document query creation, and the retrieval used for the single-source test. Keep these steps grouped by use case in separate folders (`corpus_pipeline/`, `benchmark_pipeline/`, `retrieval_pipeline/`), so each folder has one purpose. Code for one use case must not import from another. The exception is `shared/`, which holds only code that several use cases need (the vector search in `shared/retrieval.py` and the Copilot CLI wrapper in `shared/copilot_cli.py`). It must not depend on any use-case folder. All tests live in `tests/`.

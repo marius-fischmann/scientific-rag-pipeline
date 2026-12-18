@@ -8,7 +8,7 @@ Builds the canonical corpus for a RAG benchmark on scientific full-text papers. 
 corpus_pipeline/
   docling/               Docling variant: numbered scripts, shared helpers
   grobid/                GROBID variant: numbered scripts, shared helpers
-benchmark_pipeline/      Benchmark construction: document links, evidence extraction, query composition, single-source test
+benchmark_pipeline/      Benchmark construction: document links, anchor identification (planned), evidence extraction, query composition, single-source test
 retrieval_pipeline/      Optional local CPU retrieval over the canonical corpus
 shared/                  Code used by more than one pipeline (vector search in retrieval.py, Copilot CLI wrapper in copilot_cli.py)
 tests/                   All unit tests
@@ -74,6 +74,8 @@ uv run python benchmark_pipeline/01_link_documents.py
 ```
 
 The outputs are `data/processed/benchmark_pipeline/document_links.jsonl` (direct citations) and `data/processed/benchmark_pipeline/bibliographic_coupling.jsonl` (pairs of papers that cite the same reference).
+
+These pairs are the first step of the benchmark construction. The full process (pair finding, anchor identification, evidence extraction, single-paper queries, multi-document queries) is described in [docs/pipeline.md](docs/pipeline.md#benchmark-construction-process).
 
 ## Evidence extraction prototype
 
